@@ -588,5 +588,46 @@
       "close": "esc إغلاق",
       "label": "قائمة الأوامر"
     }
+  },
+  "mono": {
+    "volume": "المجلد الرابع",
+    "year": "٢٠٢٦",
+    "portfolio": "ملف الأعمال",
+    "contents": "المحتويات",
+    "scroll": "افتح الكتاب",
+    "seal": "FULL-STACK SOFTWARE DEVELOPER · MOBILE + BACKEND · ",
+    "chapters": {
+      "profile": "نبذة",
+      "method": "المنهج",
+      "works": "أعمال مختارة",
+      "catalogue": "أعمال أخرى",
+      "instruments": "الأدوات",
+      "positions": "المناصب",
+      "correspondence": "المراسلة"
+    },
+    "profileLang": "اللغات",
+    "methodIntro": "سبع طبقات لمنتج واحد، من الشاشة في يد المستخدم إلى الأنظمة التي تقف خلفها. كل طبقة منها بنيتها بنفسي.",
+    "worksIntro": "أربعة منتجات، كل منها معروض كلوحة: ما هو، ومواصفاته، وشكل يوضّح كيف يعمل.",
+    "plate": "لوحة",
+    "fig": "شكل",
+    "spec": {
+      "discipline": "المجال",
+      "stack": "التقنيات",
+      "capabilities": "القدرات"
+    },
+    "cat": {
+      "no": "رقم",
+      "work": "العمل",
+      "discipline": "المجال",
+      "stack": "التقنيات"
+    },
+    "corrTitle": "لنبنِ شيئًا متينًا.",
+    "corrLead": "منفتح على الفرص المهنية. البريد الإلكتروني أسرع طريقة للتواصل معي.",
+    "dossier": "تحميل الملف (PDF بالإنجليزية)",
+    "colophon": "خاتمة الطبع",
+    "colophonText": "صُفّ بخطوط Instrument Serif وInter Tight وIBM Plex Mono، ومعها Amiri وIBM Plex Sans Arabic للنسخة العربية. مبني بـ Next.js كموقع ثابت ومستضاف على GitHub Pages. بلا تتبّع.",
+    "edition": "النسخة العربية",
+    "otherEdition": "English edition",
+    "top": "العودة إلى الغلاف"
   }
 }

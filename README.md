@@ -3,7 +3,11 @@
 Personal portfolio and CV site for **Zuhair Saleh**, Full-Stack Software Developer (Mobile + Backend).
 Live at https://apex28i.github.io/ (English) and https://apex28i.github.io/ar/ (Arabic).
 
-**Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV.
+**Stack:** Next.js 15 (static export), React 19, TypeScript, plain CSS, pdfkit for the CV. No animation or 3D libraries.
+
+**Design (Volume IV, "The Monograph"):** the portfolio is laid out as a printed book: a black cover with the contents, then chapters on ivory paper with Roman numerals, a running head, project "plates" with a hallmark seal, a specification table and an engraved figure, a catalogue table for further work, and a colophon. The only continuous motion is the slowly turning seal on the cover.
+
+The previous animated design (3D journey) is kept on the `archive/v3-cinematic-journey` branch.
 
 ## Setup
 
@@ -36,21 +40,15 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 
 | Piece | File |
 | --- | --- |
-| Page assembly (both languages) | `src/components/Site.tsx` |
-| The 3D journey: phone with floating app icons, dive through the screen, layer stack | `src/components/Journey.tsx` |
-| Loads three.js only when the device will run the journey | `src/components/JourneyLoader.tsx` |
-| Projects: stacked case studies and the "Other work" index | `src/components/Projects.tsx` |
-| Command menu (⌘K / Ctrl K) | `src/components/CommandPalette.tsx` |
-| Cursor and magnetic buttons | `src/components/Cursor.tsx` |
-| First-visit intro | `src/components/Intro.tsx` |
-| Architecture sketches on project cards | `src/components/Diagrams.tsx` |
+| Page assembly and all chapters (both languages) | `src/components/Site.tsx` |
+| Cover with contents | `src/components/Cover.tsx` |
+| Running head (current chapter) | `src/components/RunningHead.tsx` |
+| Chapter opener | `src/components/Chapter.tsx` |
+| Hallmark seal | `src/components/Seal.tsx` |
+| Architecture figures | `src/components/Diagrams.tsx` |
 | CV generator | `scripts/generate-cv.mjs` |
 
-The journey maps scroll position to a "chapter time" measured from the real section positions, and the camera travels through the scene along it. Rendering stops once the visitor scrolls past the anatomy section.
-
-### Accessibility and fallbacks
-
-A small script in `src/app/layout.tsx` runs before first paint. It sets `lang`/`dir` for `/ar`, and turns the WebGL journey off when the visitor prefers reduced motion, WebGL is unavailable, or the device reports 2 CPU cores or fewer. With the journey off, static SVG/DOM versions of the hero and the layer stack are shown, and the intro, smooth scrolling and custom cursor are disabled.
+A tiny script in `src/app/layout.tsx` sets `lang`/`dir` for `/ar` before first paint. Everything else is static HTML and CSS; the only client-side code is the running head and the copy-email button.
 
 ## Notes
 

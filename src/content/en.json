@@ -588,5 +588,46 @@
       "close": "esc close",
       "label": "Command menu"
     }
+  },
+  "mono": {
+    "volume": "Volume IV",
+    "year": "MMXXVI",
+    "portfolio": "Portfolio",
+    "contents": "Contents",
+    "scroll": "Open the book",
+    "seal": "FULL-STACK SOFTWARE DEVELOPER · MOBILE + BACKEND · ",
+    "chapters": {
+      "profile": "Profile",
+      "method": "Method",
+      "works": "Selected Works",
+      "catalogue": "Further Work",
+      "instruments": "Instruments",
+      "positions": "Positions",
+      "correspondence": "Correspondence"
+    },
+    "profileLang": "Languages",
+    "methodIntro": "Seven layers of one product, from the screen in someone's hand to the systems behind it. Each is a layer I have built.",
+    "worksIntro": "Four products, each presented as a plate: what it is, the specification, and a figure of how it works.",
+    "plate": "Plate",
+    "fig": "Fig.",
+    "spec": {
+      "discipline": "Discipline",
+      "stack": "Stack",
+      "capabilities": "Capabilities"
+    },
+    "cat": {
+      "no": "No.",
+      "work": "Work",
+      "discipline": "Discipline",
+      "stack": "Stack"
+    },
+    "corrTitle": "Let's build something solid.",
+    "corrLead": "Open to professional opportunities. Email is the fastest way to reach me.",
+    "dossier": "Download the dossier (PDF)",
+    "colophon": "Colophon",
+    "colophonText": "Set in Instrument Serif, Inter Tight and IBM Plex Mono, with Amiri and IBM Plex Sans Arabic for the Arabic edition. Built with Next.js as a static site and hosted on GitHub Pages. No tracking.",
+    "edition": "English edition",
+    "otherEdition": "النسخة العربية",
+    "top": "Back to the cover"
   }
 }
