@@ -1,0 +1,136 @@
+{
+  "name": "Apex",
+  "title": "Full-Stack Software Developer",
+  "positioning": "Mobile + Backend",
+  "tagline": "I build mobile applications and backend systems, with experience across product development, APIs, databases, integrations, and deployment workflows.",
+  "about": [
+    "I'm a full-stack software developer focused on mobile and backend. I build real products end to end: the app people hold in their hands, and the API, data model and integrations that sit behind it.",
+    "My work spans commerce, logistics, retail operations, education and booking platforms. Most of it involves several user roles, payments or wallets, notifications, and third-party services that have to work together reliably."
+  ],
+  "contact": {
+    "email": "Hamzelongo32wz@gmail.com",
+    "phone": "+9647763720852",
+    "phoneDisplay": "+964 776 372 0852",
+    "github": "https://github.com/apex28i",
+    "linkedin": "https://www.linkedin.com/in/apex28dev"
+  },
+  "skills": [
+    { "group": "Mobile", "items": ["Flutter", "Dart", "Kotlin", "Swift"] },
+    { "group": "Languages", "items": ["TypeScript", "JavaScript", "Python"] },
+    { "group": "Backend", "items": ["Node.js", "NestJS"] },
+    { "group": "Databases", "items": ["PostgreSQL", "MongoDB"] },
+    { "group": "Cloud & Delivery", "items": ["Firebase", "Docker", "CI/CD"] },
+    { "group": "APIs & Collaboration", "items": ["REST APIs", "GraphQL", "Git"] }
+  ],
+  "featured": [
+    {
+      "id": "mabiaati",
+      "name": "Mabiaati",
+      "arabic": "مبيعاتي",
+      "lead": "One platform for sales, commissions and money movement.",
+      "summary": "A wholesale and retail commerce platform connecting merchants, marketers and suppliers. It supports product sales, commissions, earnings, wallets, withdrawals and referrals.",
+      "capabilities": [
+        "Modular backend architecture",
+        "Shipping integrations through webhooks, including Hi Express and PrimeIQ",
+        "Firebase Cloud Messaging notifications",
+        "OTP authentication and session management"
+      ],
+      "stack": ["NestJS", "Flutter", "TypeScript", "Prisma", "MySQL", "Firebase", "Docker", "Google Cloud"],
+      "hue": 268
+    },
+    {
+      "id": "darahim-box",
+      "name": "Darahim Box",
+      "arabic": "درهم بوكس",
+      "lead": "Delivery built around flexible driver offers and live tracking.",
+      "summary": "A transportation and delivery platform connecting customers and drivers through bidding and counter-offers, with live trip tracking and order and financial operations.",
+      "capabilities": [
+        "Real-time trip tracking",
+        "Double-entry accounting ledger",
+        "Idempotency keys and audit logs",
+        "Presigned S3 uploads",
+        "Integration, end-to-end and contract testing"
+      ],
+      "stack": ["Flutter", "Backend APIs", "Supabase Realtime", "AWS S3", "OpenAPI", "Finon payments"],
+      "hue": 192
+    },
+    {
+      "id": "glambox",
+      "name": "Glambox",
+      "arabic": "",
+      "lead": "A mobile commerce experience for beauty and skincare shopping.",
+      "summary": "A beauty and skincare e-commerce store with product browsing, cart, orders, address management and phone authentication.",
+      "capabilities": [
+        "Flutter app with Cubit state management",
+        "Express.js and Prisma API with a Next.js dashboard",
+        "Android AAB and iOS IPA release builds produced (v1.0.2 to 1.0.5)"
+      ],
+      "stack": ["Flutter", "Cubit", "Express.js", "TypeScript", "Prisma", "Next.js", "REST APIs"],
+      "hue": 330
+    },
+    {
+      "id": "raf",
+      "name": "Raf",
+      "arabic": "رف",
+      "lead": "Retail sales and management workflows in one place.",
+      "summary": "An ERP/POS platform for retail shops covering sales, inventory, customers, suppliers, employees, cash, expenses and subscriptions, built as a multi-tenant system.",
+      "capabilities": [
+        "OpenAPI contract with Orval-generated client",
+        "Zod validation",
+        "JWT authentication with Redis-based token revocation",
+        "Desktop application support"
+      ],
+      "stack": ["React", "Express 5", "Prisma", "MySQL", "Redis", "Docker", "Tauri"],
+      "hue": 38
+    }
+  ],
+  "other": [
+    {
+      "name": "Rakaz",
+      "arabic": "ركاز",
+      "summary": "A school transportation platform with live bus tracking and parent notifications. Includes driver and parent applications plus an admin dashboard.",
+      "stack": ["React Native", "Expo", "React", "Vite", "NestJS"]
+    },
+    {
+      "name": "Khatta",
+      "arabic": "خطى",
+      "summary": "An educational and student-tracking platform for teachers, administrators and parents, including a classroom smart board.",
+      "stack": ["Next.js", "NestJS", "Prisma", "MySQL", "Flutter", "Arabic RTL"]
+    },
+    {
+      "name": "Tap",
+      "arabic": "تاب",
+      "summary": "A collection and invoicing platform for consumer-goods companies. Sales representatives collect payments from customers, with a customer portal and multi-tenant subdomains. Android release build and Google Play Data Safety documentation prepared.",
+      "stack": ["Flutter", "Backend services", "Dashboard"]
+    },
+    {
+      "name": "Thabetly",
+      "arabic": "ثبتلي",
+      "summary": "A multi-provider booking platform for service units, shifts and add-on services, with a commission ledger, subscriptions, coupons and offers, support tickets, and payment links.",
+      "stack": ["Flutter", "Firebase", "Localization"]
+    },
+    {
+      "name": "Sakani+ / Usra",
+      "arabic": "سكني+ / أسرة",
+      "summary": "A residential services platform with separate API, dashboard and mobile repositories. API deployed on Render and dashboard on Vercel.",
+      "stack": ["React", "Vite", "Tailwind CSS", "shadcn/ui", "Docker", "MySQL"]
+    },
+    {
+      "name": "Asas",
+      "arabic": "أساس",
+      "summary": "A digital print library where students upload documents, pay, and collect print orders without visiting the print shop. Admin dashboard and API are built; the mobile app is planned.",
+      "stack": ["NestJS", "Prisma", "MySQL", "Next.js", "Swagger"]
+    }
+  ],
+  "experience": [
+    { "company": "Watan Al Sultan", "role": "Co-Founder" },
+    { "company": "Fyntra Tech", "role": "Head of Mobile Development" },
+    { "company": "Green Hills Tech", "role": "Mobile Developer" },
+    { "company": "Kapita Tech", "role": "Mobile Developer" },
+    { "company": "Divwall Solutions", "role": "Mobile Application Developer" }
+  ],
+  "languages": [
+    { "name": "Arabic", "level": "Native" },
+    { "name": "English", "level": "Intermediate" }
+  ]
+}
