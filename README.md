@@ -37,16 +37,16 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 | Piece | File |
 | --- | --- |
 | Page assembly (both languages) | `src/components/Site.tsx` |
-| The 3D journey: phone, services, layer stack, particle tunnel and ring | `src/components/Journey.tsx` |
+| The 3D journey: phone with floating app icons, dive through the screen, layer stack | `src/components/Journey.tsx` |
 | Loads three.js only when the device will run the journey | `src/components/JourneyLoader.tsx` |
-| Terminal (`help`, `projects`, `open <name>`, `sudo hire-me`, …) | `src/components/Playground.tsx` |
+| Projects: stacked case studies and the "Other work" index | `src/components/Projects.tsx` |
 | Command menu (⌘K / Ctrl K) | `src/components/CommandPalette.tsx` |
-| Custom cursor and magnetic buttons | `src/components/Cursor.tsx` |
+| Cursor and magnetic buttons | `src/components/Cursor.tsx` |
 | First-visit intro | `src/components/Intro.tsx` |
 | Architecture sketches on project cards | `src/components/Diagrams.tsx` |
 | CV generator | `scripts/generate-cv.mjs` |
 
-The journey maps scroll position to a "chapter time" (0 = hero … 7 = contact) measured from the real section positions, and the camera travels through the scene along it.
+The journey maps scroll position to a "chapter time" measured from the real section positions, and the camera travels through the scene along it. Rendering stops once the visitor scrolls past the anatomy section.
 
 ### Accessibility and fallbacks
 

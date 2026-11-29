@@ -7,7 +7,6 @@ import Anatomy from "./Anatomy";
 import Skills from "./Skills";
 import Projects from "./Projects";
 import Experience from "./Experience";
-import Playground from "./Playground";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import Reveal from "./Reveal";
@@ -47,7 +46,6 @@ export default function Site({ locale }: { locale: Locale }) {
         <Skills c={c} />
         <Projects c={c} />
         <Experience c={c} />
-        <Playground c={c} locale={locale} />
         <Contact c={c} />
       </main>
       <Footer c={c} />

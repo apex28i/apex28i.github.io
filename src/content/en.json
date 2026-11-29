@@ -88,7 +88,8 @@
       "hue": 32,
       "alt": "مبيعاتي",
       "logo": "/logos/mabiaati.png",
-      "tile": "fill"
+      "tile": "fill",
+      "kind": "Commerce"
     },
     {
       "id": "darahim-box",
@@ -113,7 +114,8 @@
       "hue": 208,
       "alt": "درهم بوكس",
       "logo": "/logos/darahim-box.png",
-      "tile": "light"
+      "tile": "light",
+      "kind": "Logistics"
     },
     {
       "id": "glambox",
@@ -137,7 +139,8 @@
       "hue": 350,
       "alt": "",
       "logo": "/logos/glambox.png",
-      "tile": "fill"
+      "tile": "fill",
+      "kind": "E-commerce"
     },
     {
       "id": "raf",
@@ -162,7 +165,8 @@
       "hue": 150,
       "alt": "رف",
       "logo": "/logos/raf.png",
-      "tile": "fill"
+      "tile": "fill",
+      "kind": "ERP / POS"
     }
   ],
   "other": [
@@ -179,7 +183,8 @@
       "alt": "ركاز",
       "logo": "/logos/rakaz.png",
       "tile": "fill",
-      "id": "rakaz"
+      "id": "rakaz",
+      "kind": "School transport"
     },
     {
       "name": "Khatta",
@@ -195,7 +200,8 @@
       "alt": "خطى",
       "logo": "/logos/khatta.png",
       "tile": "fill",
-      "id": "khatta"
+      "id": "khatta",
+      "kind": "Education"
     },
     {
       "name": "Tap",
@@ -208,7 +214,8 @@
       "alt": "تاب",
       "logo": "/logos/tap.png",
       "tile": "fill",
-      "id": "tap"
+      "id": "tap",
+      "kind": "Collections & invoicing"
     },
     {
       "name": "Thabetly",
@@ -221,7 +228,8 @@
       "alt": "ثبتلي",
       "logo": "/logos/thabetly.png",
       "tile": "fill",
-      "id": "thabetly"
+      "id": "thabetly",
+      "kind": "Bookings"
     },
     {
       "name": "Sakani+ / Usra",
@@ -237,7 +245,8 @@
       "alt": "سكني+ / أسرة",
       "logo": "/logos/usra.png",
       "tile": "fill",
-      "id": "usra"
+      "id": "usra",
+      "kind": "Residential services"
     },
     {
       "name": "Asas",
@@ -252,7 +261,8 @@
       "alt": "أساس",
       "logo": "/logos/asas.png",
       "tile": "light",
-      "id": "asas"
+      "id": "asas",
+      "kind": "Printing services"
     }
   ],
   "experience": [
@@ -488,7 +498,6 @@
       "about": "About",
       "anatomy": "How I build",
       "projects": "Projects",
-      "playground": "Terminal",
       "contact": "Contact",
       "cv": "Download CV",
       "menuOpen": "Open menu",
@@ -497,7 +506,8 @@
       "langHref": "/ar/",
       "langName": "Arabic version",
       "palette": "Open command menu",
-      "top": "Apex, back to top"
+      "top": "Apex, back to top",
+      "experience": "Experience"
     },
     "hero": {
       "open": "Open to opportunities",
@@ -539,21 +549,17 @@
       "title": "Four products, end to end.",
       "lede": "Platforms with several user roles, real money flows and third-party integrations.",
       "other": "Other work",
-      "tech": "technology"
+      "tech": "technology",
+      "otherLede": "Smaller platforms and products. Select one to read more.",
+      "count": "{n} projects",
+      "open": "Show details"
     },
     "experience": {
       "kicker": "05 / Experience",
       "title": "Where I've worked."
     },
-    "playground": {
-      "kicker": "06 / Terminal",
-      "title": "Talk to the terminal.",
-      "lede": "Type help to see what it knows. Try projects, stack, or sudo hire-me.",
-      "placeholder": "type a command…",
-      "label": "Terminal command"
-    },
     "contact": {
-      "kicker": "07 / Contact",
+      "kicker": "06 / Contact",
       "title": "Let's build something solid.",
       "lede": "I'm open to professional opportunities. The fastest way to reach me is by email.",
       "email": "Email",
@@ -581,64 +587,6 @@
       "select": "↵ select",
       "close": "esc close",
       "label": "Command menu"
-    },
-    "term": {
-      "welcome": "Apex terminal. Type help and press Enter.",
-      "notFound": "command not found: {x}. Type help.",
-      "cv": "Downloading CV…",
-      "hire": "Permission granted. Opening your mail app…",
-      "lang": "Switching language…",
-      "openUsage": "usage: open <project>  e.g. open raf",
-      "noProject": "No project named \"{x}\". Try: projects",
-      "projectsHint": "Tip: open <name> for details.",
-      "featured": "Selected",
-      "other": "Other",
-      "help": [
-        [
-          "whoami",
-          "who I am"
-        ],
-        [
-          "about",
-          "a short intro"
-        ],
-        [
-          "skills",
-          "technologies by area"
-        ],
-        [
-          "projects",
-          "selected and other work"
-        ],
-        [
-          "open <name>",
-          "details for one project"
-        ],
-        [
-          "stack",
-          "the layers I build"
-        ],
-        [
-          "experience",
-          "where I've worked"
-        ],
-        [
-          "contact",
-          "how to reach me"
-        ],
-        [
-          "cv",
-          "download my CV"
-        ],
-        [
-          "lang",
-          "switch language"
-        ],
-        [
-          "clear",
-          "clear the screen"
-        ]
-      ]
     }
   }
 }

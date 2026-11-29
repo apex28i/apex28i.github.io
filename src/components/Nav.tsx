@@ -8,7 +8,7 @@ export default function Nav({ c }: { c: Content }) {
     [n.about, "#about"],
     [n.anatomy, "#anatomy"],
     [n.projects, "#projects"],
-    [n.playground, "#playground"],
+    [n.experience, "#experience"],
     [n.contact, "#contact"],
   ] as const;
   const [open, setOpen] = useState(false);

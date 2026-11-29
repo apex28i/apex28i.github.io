@@ -88,7 +88,8 @@
       "hue": 32,
       "alt": "Mabiaati",
       "logo": "/logos/mabiaati.png",
-      "tile": "fill"
+      "tile": "fill",
+      "kind": "تجارة"
     },
     {
       "id": "darahim-box",
@@ -113,7 +114,8 @@
       "hue": 208,
       "alt": "Darahim Box",
       "logo": "/logos/darahim-box.png",
-      "tile": "light"
+      "tile": "light",
+      "kind": "نقل وتوصيل"
     },
     {
       "id": "glambox",
@@ -137,7 +139,8 @@
       "hue": 350,
       "alt": "",
       "logo": "/logos/glambox.png",
-      "tile": "fill"
+      "tile": "fill",
+      "kind": "متجر إلكتروني"
     },
     {
       "id": "raf",
@@ -162,7 +165,8 @@
       "hue": 150,
       "alt": "Raf",
       "logo": "/logos/raf.png",
-      "tile": "fill"
+      "tile": "fill",
+      "kind": "نقاط بيع وإدارة"
     }
   ],
   "other": [
@@ -179,7 +183,8 @@
       "alt": "Rakaz",
       "logo": "/logos/rakaz.png",
       "tile": "fill",
-      "id": "rakaz"
+      "id": "rakaz",
+      "kind": "نقل مدرسي"
     },
     {
       "name": "خطى",
@@ -195,7 +200,8 @@
       "alt": "Khatta",
       "logo": "/logos/khatta.png",
       "tile": "fill",
-      "id": "khatta"
+      "id": "khatta",
+      "kind": "تعليم"
     },
     {
       "name": "تاب",
@@ -208,7 +214,8 @@
       "alt": "Tap",
       "logo": "/logos/tap.png",
       "tile": "fill",
-      "id": "tap"
+      "id": "tap",
+      "kind": "تحصيل وفواتير"
     },
     {
       "name": "ثبتلي",
@@ -221,7 +228,8 @@
       "alt": "Thabetly",
       "logo": "/logos/thabetly.png",
       "tile": "fill",
-      "id": "thabetly"
+      "id": "thabetly",
+      "kind": "حجوزات"
     },
     {
       "name": "سكني+ / أسرة",
@@ -237,7 +245,8 @@
       "alt": "Sakani+ / Usra",
       "logo": "/logos/usra.png",
       "tile": "fill",
-      "id": "usra"
+      "id": "usra",
+      "kind": "خدمات سكنية"
     },
     {
       "name": "أساس",
@@ -252,7 +261,8 @@
       "alt": "Asas",
       "logo": "/logos/asas.png",
       "tile": "light",
-      "id": "asas"
+      "id": "asas",
+      "kind": "خدمات طباعة"
     }
   ],
   "experience": [
@@ -488,7 +498,6 @@
       "about": "عنّي",
       "anatomy": "كيف أبني",
       "projects": "المشاريع",
-      "playground": "الطرفية",
       "contact": "تواصل",
       "cv": "تحميل السيرة",
       "menuOpen": "فتح القائمة",
@@ -497,7 +506,8 @@
       "langHref": "/",
       "langName": "English version",
       "palette": "فتح قائمة الأوامر",
-      "top": "Apex، العودة للأعلى"
+      "top": "Apex، العودة للأعلى",
+      "experience": "الخبرة"
     },
     "hero": {
       "open": "متاح لفرص جديدة",
@@ -539,21 +549,17 @@
       "title": "أربعة منتجات، من البداية للنهاية.",
       "lede": "منصات بأدوار مستخدمين متعددة، وحركة أموال حقيقية، وتكاملات مع أطراف خارجية.",
       "other": "أعمال أخرى",
-      "tech": "التقنيات"
+      "tech": "التقنيات",
+      "otherLede": "منصات ومنتجات أخرى. اختر واحدًا لقراءة المزيد.",
+      "count": "{n} مشاريع",
+      "open": "عرض التفاصيل"
     },
     "experience": {
       "kicker": "05 / الخبرة",
       "title": "أين عملت."
     },
-    "playground": {
-      "kicker": "06 / الطرفية",
-      "title": "تحدّث مع الطرفية.",
-      "lede": "اكتب help لترى ما تعرفه. جرّب projects أو stack أو sudo hire-me.",
-      "placeholder": "اكتب أمرًا…",
-      "label": "أمر الطرفية"
-    },
     "contact": {
-      "kicker": "07 / تواصل",
+      "kicker": "06 / تواصل",
       "title": "لنبنِ شيئًا متينًا.",
       "lede": "أنا منفتح على الفرص المهنية. أسرع طريقة للتواصل هي البريد الإلكتروني.",
       "email": "البريد",
@@ -581,64 +587,6 @@
       "select": "↵ اختيار",
       "close": "esc إغلاق",
       "label": "قائمة الأوامر"
-    },
-    "term": {
-      "welcome": "طرفية Apex. اكتب help ثم اضغط Enter.",
-      "notFound": "الأمر غير موجود: {x}. اكتب help.",
-      "cv": "جارٍ تحميل السيرة الذاتية…",
-      "hire": "تم منح الصلاحية. جارٍ فتح تطبيق البريد…",
-      "lang": "جارٍ تبديل اللغة…",
-      "openUsage": "الاستخدام: open <project>  مثال: open raf",
-      "noProject": "لا يوجد مشروع باسم \"{x}\". جرّب: projects",
-      "projectsHint": "تلميح: اكتب open <name> للتفاصيل.",
-      "featured": "مختارة",
-      "other": "أخرى",
-      "help": [
-        [
-          "whoami",
-          "من أنا"
-        ],
-        [
-          "about",
-          "نبذة قصيرة"
-        ],
-        [
-          "skills",
-          "التقنيات حسب المجال"
-        ],
-        [
-          "projects",
-          "المشاريع المختارة والأخرى"
-        ],
-        [
-          "open <name>",
-          "تفاصيل مشروع واحد"
-        ],
-        [
-          "stack",
-          "الطبقات التي أبنيها"
-        ],
-        [
-          "experience",
-          "أين عملت"
-        ],
-        [
-          "contact",
-          "طرق التواصل"
-        ],
-        [
-          "cv",
-          "تحميل سيرتي الذاتية"
-        ],
-        [
-          "lang",
-          "تبديل اللغة"
-        ],
-        [
-          "clear",
-          "مسح الشاشة"
-        ]
-      ]
     }
   }
 }

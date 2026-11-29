@@ -30,7 +30,6 @@ export default function CommandPalette({ c }: { c: Content }) {
       sec("skills", c.ui.skills.kicker.split("/ ")[1] ?? "Skills"),
       sec("projects", n.projects),
       sec("experience", c.ui.experience.kicker.split("/ ")[1] ?? "Experience"),
-      sec("playground", n.playground),
       sec("contact", n.contact),
       { id: "cv", label: p.cv, hint: "PDF", run: downloadCv },
       { id: "copy", label: p.copy, hint: k.email, run: () => { navigator.clipboard?.writeText(k.email); } },

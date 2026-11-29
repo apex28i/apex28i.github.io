@@ -15,7 +15,7 @@ import type { Content } from "@/content";
    Rendering stops once the visitor scrolls past the anatomy section.
    ------------------------------------------------------------------------------------------ */
 
-const SECTIONS = ["top", "about", "anatomy", "skills", "projects", "experience", "playground", "contact"];
+const SECTIONS = ["top", "about", "anatomy", "skills", "projects", "experience", "contact"];
 const SP = 0.9; // vertical spacing between anatomy layers
 const STACK_Z = -20;
 const RING_Z = -45;
