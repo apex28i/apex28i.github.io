@@ -5,12 +5,12 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <div data-reveal className="reveal">
-          <p className="kicker">02 / Skills</p>
+          <p className="kicker">03 / Skills</p>
           <h2 className="h2">Tools I build with.</h2>
         </div>
         <div className="skills-grid">
           {data.skills.map((g, i) => (
-            <div key={g.group} className="skill-card reveal" data-reveal style={{ ["--d" as string]: `${i * 60}ms` }}>
+            <div key={g.group} data-spot className="skill-card reveal" data-reveal style={{ ["--d" as string]: `${i * 60}ms` }}>
               <h3>{g.group}</h3>
               <ul>
                 {g.items.map((s) => (

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 const links = [
   ["About", "#about"],
+  ["How I build", "#anatomy"],
   ["Skills", "#skills"],
   ["Projects", "#projects"],
   ["Experience", "#experience"],
@@ -12,7 +13,9 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mac, setMac] = useState(false);
   useEffect(() => {
+    setMac(/Mac|iPhone|iPad/.test(navigator.platform));
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -29,6 +32,14 @@ export default function Nav() {
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
+          <button
+            type="button"
+            className="kbd-btn"
+            onClick={() => { setOpen(false); window.dispatchEvent(new Event("open-palette")); }}
+            aria-label="Open command menu"
+          >
+            <kbd>{mac ? "⌘" : "Ctrl"}</kbd><kbd>K</kbd>
+          </button>
           <a className="btn btn-sm btn-ghost" href="/Apex-CV.pdf" download>Download CV</a>
         </nav>
         <button

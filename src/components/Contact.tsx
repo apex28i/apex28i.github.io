@@ -1,4 +1,5 @@
 import data from "@/content/data.json";
+import CopyEmail from "./CopyEmail";
 
 export default function Contact() {
   const c = data.contact;
@@ -12,7 +13,7 @@ export default function Contact() {
     <section id="contact" className="section contact">
       <div className="wrap">
         <div data-reveal className="reveal">
-          <p className="kicker">05 / Contact</p>
+          <p className="kicker">06 / Contact</p>
           <h2 className="h2 h2-xl">Let's build something solid.</h2>
           <p className="lede">I'm open to professional opportunities. The fastest way to reach me is by email.</p>
         </div>
@@ -30,7 +31,10 @@ export default function Contact() {
             </li>
           ))}
         </ul>
-        <a className="btn btn-primary" href="/Apex-CV.pdf" download>Download CV (PDF)</a>
+        <div className="contact-cta">
+          <a className="btn btn-primary" href="/Apex-CV.pdf" download>Download CV (PDF)</a>
+          <CopyEmail email={c.email} />
+        </div>
       </div>
     </section>
   );

@@ -15,12 +15,53 @@
     "linkedin": "https://www.linkedin.com/in/apex28dev"
   },
   "skills": [
-    { "group": "Mobile", "items": ["Flutter", "Dart", "Kotlin", "Swift"] },
-    { "group": "Languages", "items": ["TypeScript", "JavaScript", "Python"] },
-    { "group": "Backend", "items": ["Node.js", "NestJS"] },
-    { "group": "Databases", "items": ["PostgreSQL", "MongoDB"] },
-    { "group": "Cloud & Delivery", "items": ["Firebase", "Docker", "CI/CD"] },
-    { "group": "APIs & Collaboration", "items": ["REST APIs", "GraphQL", "Git"] }
+    {
+      "group": "Mobile",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Kotlin",
+        "Swift"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "NestJS"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "group": "Cloud & Delivery",
+      "items": [
+        "Firebase",
+        "Docker",
+        "CI/CD"
+      ]
+    },
+    {
+      "group": "APIs & Collaboration",
+      "items": [
+        "REST APIs",
+        "GraphQL",
+        "Git"
+      ]
+    }
   ],
   "featured": [
     {
@@ -35,7 +76,16 @@
         "Firebase Cloud Messaging notifications",
         "OTP authentication and session management"
       ],
-      "stack": ["NestJS", "Flutter", "TypeScript", "Prisma", "MySQL", "Firebase", "Docker", "Google Cloud"],
+      "stack": [
+        "NestJS",
+        "Flutter",
+        "TypeScript",
+        "Prisma",
+        "MySQL",
+        "Firebase",
+        "Docker",
+        "Google Cloud"
+      ],
       "hue": 268
     },
     {
@@ -51,7 +101,14 @@
         "Presigned S3 uploads",
         "Integration, end-to-end and contract testing"
       ],
-      "stack": ["Flutter", "Backend APIs", "Supabase Realtime", "AWS S3", "OpenAPI", "Finon payments"],
+      "stack": [
+        "Flutter",
+        "Backend APIs",
+        "Supabase Realtime",
+        "AWS S3",
+        "OpenAPI",
+        "Finon payments"
+      ],
       "hue": 192
     },
     {
@@ -65,7 +122,15 @@
         "Express.js and Prisma API with a Next.js dashboard",
         "Android AAB and iOS IPA release builds produced (v1.0.2 to 1.0.5)"
       ],
-      "stack": ["Flutter", "Cubit", "Express.js", "TypeScript", "Prisma", "Next.js", "REST APIs"],
+      "stack": [
+        "Flutter",
+        "Cubit",
+        "Express.js",
+        "TypeScript",
+        "Prisma",
+        "Next.js",
+        "REST APIs"
+      ],
       "hue": 330
     },
     {
@@ -80,7 +145,15 @@
         "JWT authentication with Redis-based token revocation",
         "Desktop application support"
       ],
-      "stack": ["React", "Express 5", "Prisma", "MySQL", "Redis", "Docker", "Tauri"],
+      "stack": [
+        "React",
+        "Express 5",
+        "Prisma",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "Tauri"
+      ],
       "hue": 38
     }
   ],
@@ -89,48 +162,194 @@
       "name": "Rakaz",
       "arabic": "ركاز",
       "summary": "A school transportation platform with live bus tracking and parent notifications. Includes driver and parent applications plus an admin dashboard.",
-      "stack": ["React Native", "Expo", "React", "Vite", "NestJS"]
+      "stack": [
+        "React Native",
+        "Expo",
+        "React",
+        "Vite",
+        "NestJS"
+      ]
     },
     {
       "name": "Khatta",
       "arabic": "خطى",
       "summary": "An educational and student-tracking platform for teachers, administrators and parents, including a classroom smart board.",
-      "stack": ["Next.js", "NestJS", "Prisma", "MySQL", "Flutter", "Arabic RTL"]
+      "stack": [
+        "Next.js",
+        "NestJS",
+        "Prisma",
+        "MySQL",
+        "Flutter",
+        "Arabic RTL"
+      ]
     },
     {
       "name": "Tap",
       "arabic": "تاب",
       "summary": "A collection and invoicing platform for consumer-goods companies. Sales representatives collect payments from customers, with a customer portal and multi-tenant subdomains. Android release build and Google Play Data Safety documentation prepared.",
-      "stack": ["Flutter", "Backend services", "Dashboard"]
+      "stack": [
+        "Flutter",
+        "Backend services",
+        "Dashboard"
+      ]
     },
     {
       "name": "Thabetly",
       "arabic": "ثبتلي",
       "summary": "A multi-provider booking platform for service units, shifts and add-on services, with a commission ledger, subscriptions, coupons and offers, support tickets, and payment links.",
-      "stack": ["Flutter", "Firebase", "Localization"]
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "Localization"
+      ]
     },
     {
       "name": "Sakani+ / Usra",
       "arabic": "سكني+ / أسرة",
       "summary": "A residential services platform with separate API, dashboard and mobile repositories. API deployed on Render and dashboard on Vercel.",
-      "stack": ["React", "Vite", "Tailwind CSS", "shadcn/ui", "Docker", "MySQL"]
+      "stack": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Docker",
+        "MySQL"
+      ]
     },
     {
       "name": "Asas",
       "arabic": "أساس",
       "summary": "A digital print library where students upload documents, pay, and collect print orders without visiting the print shop. Admin dashboard and API are built; the mobile app is planned.",
-      "stack": ["NestJS", "Prisma", "MySQL", "Next.js", "Swagger"]
+      "stack": [
+        "NestJS",
+        "Prisma",
+        "MySQL",
+        "Next.js",
+        "Swagger"
+      ]
     }
   ],
   "experience": [
-    { "company": "Watan Al Sultan", "role": "Co-Founder" },
-    { "company": "Fyntra Tech", "role": "Head of Mobile Development" },
-    { "company": "Green Hills Tech", "role": "Mobile Developer" },
-    { "company": "Kapita Tech", "role": "Mobile Developer" },
-    { "company": "Divwall Solutions", "role": "Mobile Application Developer" }
+    {
+      "company": "Watan Al Sultan",
+      "role": "Co-Founder"
+    },
+    {
+      "company": "Fyntra Tech",
+      "role": "Head of Mobile Development"
+    },
+    {
+      "company": "Green Hills Tech",
+      "role": "Mobile Developer"
+    },
+    {
+      "company": "Kapita Tech",
+      "role": "Mobile Developer"
+    },
+    {
+      "company": "Divwall Solutions",
+      "role": "Mobile Application Developer"
+    }
   ],
   "languages": [
-    { "name": "Arabic", "level": "Native" },
-    { "name": "English", "level": "Intermediate" }
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate"
+    }
+  ],
+  "statement": "I build the app in your hands and the system behind it. Flutter on the front, NestJS on the back, and everything in between: APIs, data, payments, notifications and deployment.",
+  "rotating": [
+    "Flutter apps",
+    "NestJS APIs",
+    "Realtime tracking",
+    "Wallets and payments",
+    "Webhooks and integrations",
+    "Docker and CI/CD"
+  ],
+  "anatomy": [
+    {
+      "label": "App",
+      "title": "The part people touch.",
+      "text": "Flutter apps for Android and iOS, with clear state management using Cubit.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Cubit",
+        "Kotlin",
+        "Swift"
+      ]
+    },
+    {
+      "label": "API",
+      "title": "A contract the app can trust.",
+      "text": "NestJS and Express services behind REST APIs, with OpenAPI contracts and Zod validation so client and server agree on every response.",
+      "tags": [
+        "NestJS",
+        "Express",
+        "REST",
+        "GraphQL",
+        "OpenAPI",
+        "Zod"
+      ]
+    },
+    {
+      "label": "Identity",
+      "title": "Knowing who is calling.",
+      "text": "OTP authentication, session refresh, and JWT with Redis-backed token revocation.",
+      "tags": [
+        "OTP",
+        "JWT",
+        "Sessions",
+        "Redis"
+      ]
+    },
+    {
+      "label": "Data",
+      "title": "Orders and money that add up.",
+      "text": "Prisma over PostgreSQL and MySQL. A double-entry ledger, idempotency keys and audit logs for financial flows.",
+      "tags": [
+        "PostgreSQL",
+        "MySQL",
+        "Prisma",
+        "Ledger",
+        "Audit logs"
+      ]
+    },
+    {
+      "label": "Integrations",
+      "title": "Other people's systems.",
+      "text": "Shipping webhooks with Hi Express and PrimeIQ, Finon payment integration, and presigned S3 uploads.",
+      "tags": [
+        "Webhooks",
+        "Finon",
+        "AWS S3"
+      ]
+    },
+    {
+      "label": "Realtime",
+      "title": "Things that move.",
+      "text": "Live trip tracking with Supabase Realtime, and Firebase Cloud Messaging notifications.",
+      "tags": [
+        "Supabase Realtime",
+        "Firebase",
+        "FCM"
+      ]
+    },
+    {
+      "label": "Delivery",
+      "title": "Out the door.",
+      "text": "Docker, CI/CD and cloud deployments on Google Cloud, Render and Vercel, plus Android AAB and iOS IPA release builds.",
+      "tags": [
+        "Docker",
+        "CI/CD",
+        "Google Cloud",
+        "Render",
+        "Vercel"
+      ]
+    }
   ]
 }

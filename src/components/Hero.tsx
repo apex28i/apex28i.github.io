@@ -2,6 +2,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import data from "@/content/data.json";
+import HeroFallback from "./HeroFallback";
+import Rotator from "./Rotator";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
@@ -25,9 +27,12 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero">
-      <div className="hero-bg" aria-hidden="true" />
-      <div className={`hero-visual ${scene ? "has-scene" : ""}`} aria-hidden="true">
-        {scene ? <HeroScene /> : <div className="gem-fallback"><i /><i /><i /></div>}
+      <div className="hero-bg" aria-hidden="true">
+        <i className="aurora a1" />
+        <i className="aurora a2" />
+      </div>
+      <div className="hero-visual" aria-hidden={scene ? true : undefined}>
+        {scene ? <HeroScene /> : <HeroFallback />}
       </div>
 
       <div className="wrap hero-grid">
@@ -40,8 +45,11 @@ export default function Hero() {
             <span className="role-title">{data.title}</span>
             <span className="accent">{data.positioning}</span>
           </p>
-          <p className="hero-intro rise" style={{ ["--d" as string]: "240ms" }}>{data.tagline}</p>
-          <div className="hero-cta rise" style={{ ["--d" as string]: "320ms" }}>
+          <p className="hero-line rise" style={{ ["--d" as string]: "230ms" }}>
+            <span className="prompt">&gt;</span> I build <Rotator items={data.rotating} />
+          </p>
+          <p className="hero-intro rise" style={{ ["--d" as string]: "290ms" }}>{data.tagline}</p>
+          <div className="hero-cta rise" style={{ ["--d" as string]: "360ms" }}>
             <a className="btn btn-primary" href="#projects">View Projects</a>
             <a className="btn btn-ghost" href="/Apex-CV.pdf" download>Download CV</a>
             <a className="btn btn-link" href="#contact">Contact <span aria-hidden="true">→</span></a>

@@ -5,7 +5,7 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="wrap">
         <div data-reveal className="reveal">
-          <p className="kicker">04 / Experience</p>
+          <p className="kicker">05 / Experience</p>
           <h2 className="h2">Where I've worked.</h2>
         </div>
         <ol className="exp">
