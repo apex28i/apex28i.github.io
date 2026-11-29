@@ -71,7 +71,7 @@ function makeLabel(title: string, sub: string, color: string, w = 512, h = 160) 
   c.height = h;
   const x = c.getContext("2d")!;
   rr(x, 6, 6, w - 12, h - 12, 30);
-  x.fillStyle = "rgba(11, 17, 30,0.84)";
+  x.fillStyle = "rgba(255,255,255,0.96)";
   x.fill();
   x.lineWidth = 3;
   x.strokeStyle = color;
@@ -82,11 +82,11 @@ function makeLabel(title: string, sub: string, color: string, w = 512, h = 160) 
   x.beginPath();
   x.arc(44, 56, 11, 0, Math.PI * 2);
   x.fill();
-  x.fillStyle = "#ffffff";
+  x.fillStyle = "#111111";
   x.font = "600 52px 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif";
   x.textBaseline = "alphabetic";
   x.fillText(title, 72, 74);
-  x.fillStyle = "#aaa79f";
+  x.fillStyle = "#6B6B6B";
   x.font = "400 30px ui-monospace, Menlo, monospace";
   x.fillText(sub, 34, 122);
   return tex(c);
@@ -430,7 +430,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     const all = [...c.featured, ...c.other];
     return TILES.map((t) => all.find((x) => x.id === t.id)?.tile === "light");
   }, [c]);
-  const glowTex = useMemo(() => makeGlow("200,169,110"), []);
+  const glowTex = useMemo(() => makeGlow("17,24,39"), []);
 
   useEffect(
     () => () => {
@@ -486,8 +486,8 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
 
   return (
     <group ref={root}>
-      <sprite position={[0, 0, -1]} scale={[7, 7, 1]}>
-        <spriteMaterial map={glowTex} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      <sprite position={[0.25, -0.35, -1.2]} scale={[5.2, 5.6, 1]}>
+        <spriteMaterial map={glowTex} transparent depthWrite={false} opacity={0.5} />
       </sprite>
       {TILES.map((tl, i) => (
         <group key={tl.id} ref={(el) => { tiles.current[i] = el; }}>
@@ -539,7 +539,7 @@ void main(){
   col = mix(col, uA, smoothstep(0.25, 0.85, n1) * 0.85);
   col = mix(col, uB, smoothstep(0.35, 0.9, n2) * 0.7);
   float v = smoothstep(1.3, 0.2, length(vec2((vUv.x - 0.5) * uAsp * 0.7, vUv.y - 0.5)));
-  col *= 0.8 + 0.28 * v;
+  col *= 0.975 + 0.025 * v;
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -555,9 +555,9 @@ function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) 
     () => ({
       uTime: { value: 0 },
       uAsp: { value: 1.6 },
-      uA: { value: new THREE.Color("#1d3157") },
-      uB: { value: new THREE.Color("#14213d") },
-      uBase: { value: new THREE.Color("#0b1322") },
+      uA: { value: new THREE.Color("#F1EFEA") },
+      uB: { value: new THREE.Color("#EEF0F3") },
+      uBase: { value: new THREE.Color("#FAFAF8") },
     }),
     []
   );
@@ -572,20 +572,20 @@ function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) 
     const i0 = Math.floor(pf);
     const h = lerp(hues[i0], hues[Math.min(i0 + 1, hues.length - 1)], pf - i0) / 360;
     // projects: the navy takes a faint tint of each project colour
-    const pA = new THREE.Color(0x1d3157).lerp(new THREE.Color().setHSL(((h % 1) + 1) % 1, 0.35, 0.22), 0.3).getHex();
+    const pA = new THREE.Color(0xF1EFEA).lerp(new THREE.Color().setHSL(((h % 1) + 1) % 1, 0.35, 0.88), 0.45).getHex();
     // [T, colour A, colour B]
     const keys: [number, number, number][] = [
-      [0, 0x1d3157, 0x14213d],
-      [1, 0x22335a, 0x1a2440],
-      [1.8, 0x1b3a52, 0x14213d],
-      [3, 0x1b3a52, 0x14213d],
-      [3.4, 0x1d3157, 0x14213d],
-      [3.95, pA, 0x14213d],
-      [5, pA, 0x14213d],
-      [5.4, 0x1d3157, 0x14213d],
-      [5.9, 0x1a3a40, 0x14213d],
-      [6.35, 0x1a3a40, 0x14213d],
-      [6.8, 0x26315a, 0x1a2440],
+      [0, 0xF1EFEA, 0xEEF0F3],
+      [1, 0xEFEDE7, 0xF2F0EB],
+      [1.8, 0xEDF0F2, 0xF1EFEA],
+      [3, 0xEDF0F2, 0xF1EFEA],
+      [3.4, 0xF1EFEA, 0xEEF0F3],
+      [3.95, pA, 0xF1EFEA],
+      [5, pA, 0xF1EFEA],
+      [5.4, 0xF1EFEA, 0xEEF0F3],
+      [5.9, 0xEFF1EE, 0xF1EFEA],
+      [6.35, 0xEFF1EE, 0xF1EFEA],
+      [6.8, 0xF2EFE9, 0xEEF0F3],
     ];
     const T = s.T;
     let a = keys[keys.length - 1][1], b = keys[keys.length - 1][2];
@@ -611,7 +611,9 @@ function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) 
 
 /* ---------------- chapter 2: the stack of layers ---------------- */
 
-const LAYER_COLORS = ["#c8a96a", "#8fa9c4", "#a8737a", "#b08d6a", "#d4c28f", "#8fb896", "#9aa3b5"];
+const SLAB_IDLE = new THREE.Color("#F4F3EF");
+const SLAB_ON = new THREE.Color("#1F2A44");
+const LAYER_COLORS = ["#1F2A44", "#A8865A", "#1F2A44", "#A8865A", "#1F2A44", "#A8865A", "#1F2A44"];
 
 function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   const root = useRef<THREE.Group>(null);
@@ -628,7 +630,7 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     () => c.anatomy.map((a, i) => makeLabel(`${String(i + 1).padStart(2, "0")}  ${a.label}`, a.tags.slice(0, 2).join(" · "), LAYER_COLORS[i % LAYER_COLORS.length])),
     [c]
   );
-  const glow = useMemo(() => makeGlow("200,169,110"), []);
+  const glow = useMemo(() => makeGlow("168,134,90"), []);
   useEffect(() => () => { labels.forEach((l) => l.dispose()); glow.dispose(); }, [labels, glow]);
 
   useFrame((state) => {
@@ -651,7 +653,7 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       sl.position.set((1 - inK) * 4 * s.sign + outK * 6 * s.sign, -i * SP + act * 0.14, 0);
       sl.rotation.set(0.5, -0.55 * s.sign + Math.sin(t * 0.4 + i) * 0.03, 0);
       const m = mats.current[i];
-      if (m) m.emissiveIntensity = 0.08 + act * 0.75;
+      if (m) m.color.copy(SLAB_IDLE).lerp(SLAB_ON, act * 0.92);
       const e = edgeMats.current[i];
       if (e) e.opacity = 0.25 + act * 0.75;
       const l = labelMats.current[i];
@@ -670,14 +672,14 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     <group ref={root}>
       <mesh ref={beam} position={[0, -((c.anatomy.length - 1) * SP) / 2, 0]}>
         <cylinderGeometry args={[0.008, 0.008, (c.anatomy.length - 1) * SP + 1.2, 6]} />
-        <meshBasicMaterial color="#c8a96a" transparent opacity={0.35} />
+        <meshBasicMaterial color="#1F2A44" transparent opacity={0.25} />
       </mesh>
       {c.anatomy.map((a, i) => {
         const col = LAYER_COLORS[i % LAYER_COLORS.length];
         return (
           <group key={a.label} ref={(el) => { slabs.current[i] = el; }}>
             <mesh geometry={slabGeo}>
-              <meshStandardMaterial ref={(m) => { mats.current[i] = m; }} color="#141c2c" emissive={col} emissiveIntensity={0.1} metalness={0.4} roughness={0.35} transparent opacity={0.92} />
+              <meshStandardMaterial ref={(m) => { mats.current[i] = m; }} color="#F4F3EF" metalness={0.05} roughness={0.45} transparent opacity={0.96} />
             </mesh>
             <lineSegments geometry={edges}>
               <lineBasicMaterial ref={(m) => { edgeMats.current[i] = m; }} color={col} transparent opacity={0.5} />
@@ -691,10 +693,10 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       <group ref={packet}>
         <mesh>
           <sphereGeometry args={[0.06, 16, 16]} />
-          <meshBasicMaterial color="#ffffff" />
+          <meshBasicMaterial color="#A8865A" />
         </mesh>
-        <sprite scale={[0.9, 0.9, 1]}>
-          <spriteMaterial map={glow} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+        <sprite scale={[0.7, 0.7, 1]}>
+          <spriteMaterial map={glow} transparent depthWrite={false} />
         </sprite>
       </group>
     </group>
@@ -727,7 +729,7 @@ uniform vec3 uColor; varying float vA;
 void main(){
   vec2 q = gl_PointCoord - 0.5;
   float m = smoothstep(0.5, 0.0, length(q));
-  gl_FragColor = vec4(uColor * (0.55 + 0.6 * m), m * vA * 0.9);
+  gl_FragColor = vec4(uColor, m * vA * 0.75);
   #include <colorspace_fragment>
 }`;
 
@@ -776,7 +778,7 @@ function Particles({ st, c }: { st: React.MutableRefObject<State>; c: Content })
       uGlow: { value: 0.3 },
       uPx: { value: 2.2 * Math.min(1.5, typeof window !== "undefined" ? window.devicePixelRatio : 1) },
       uRingC: { value: new THREE.Vector3(0, 0, RING_Z) },
-      uColor: { value: new THREE.Color("#c8a96a") },
+      uColor: { value: new THREE.Color("#1F2A44") },
     }),
     []
   );
@@ -797,10 +799,10 @@ function Particles({ st, c }: { st: React.MutableRefObject<State>; c: Content })
     const pf = clamp(s.projF, 0, hues.length - 1);
     const i0 = Math.floor(pf);
     const h = lerp(hues[i0], hues[Math.min(i0 + 1, hues.length - 1)], pf - i0);
-    const proj = tmp.setHSL(((h % 360) + 360) % 360 / 360, 0.3, 0.7).getHex();
+    const proj = tmp.setHSL(((h % 360) + 360) % 360 / 360, 0.35, 0.35).getHex();
     const keys: [number, number][] = [
-      [0, 0xc8a96a], [1, 0xd9c7a0], [1.8, 0x9fb6cc], [3, 0x9fb6cc], [3.4, 0xc8a96a],
-      [3.95, proj], [5, proj], [5.4, 0xc8a96a], [5.9, 0x8fb896], [6.35, 0x8fb896], [6.8, 0xe6d3a8],
+      [0, 0x1F2A44], [1, 0x1F2A44], [1.8, 0x1F2A44], [3, 0x1F2A44], [3.4, 0x1F2A44],
+      [3.95, proj], [5, proj], [5.4, 0x1F2A44], [5.9, 0x1F2A44], [6.35, 0x1F2A44], [6.8, 0xA8865A],
     ];
     let target = keys[keys.length - 1][1];
     for (let i = 0; i < keys.length - 1; i++) {
@@ -815,7 +817,7 @@ function Particles({ st, c }: { st: React.MutableRefObject<State>; c: Content })
 
   return (
     <points geometry={geo} frustumCulled={false}>
-      <shaderMaterial ref={mat} vertexShader={VERT} fragmentShader={FRAG} uniforms={uniforms} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      <shaderMaterial ref={mat} vertexShader={VERT} fragmentShader={FRAG} uniforms={uniforms} transparent depthWrite={false} blending={THREE.NormalBlending} />
     </points>
   );
 }
