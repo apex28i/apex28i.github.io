@@ -598,6 +598,21 @@
       "close": "esc close",
       "label": "Command menu"
     },
-    "companies": "Experience at"
+    "companies": "Experience at",
+    "bot": {
+      "label": "Bit, the site robot. Opens the command menu",
+      "hi": "Hi, I'm Bit 👋 Click me to jump anywhere.",
+      "hint": "Click me for shortcuts, or press ⌘K.",
+      "experience": "Here's where Zuhair has worked.",
+      "about": "Meet the human behind the code.",
+      "anatomy": "This is how he builds, step by step.",
+      "skills": "His toolbox. Mine is just a screwdriver.",
+      "projects": "Pick a product to look inside.",
+      "contact": "Say hello. I'll keep the line open.",
+      "copied": "Copied! Paste it into your mail app.",
+      "cv": "CV downloading. Good choice!",
+      "whoa": "Whoa, slow down!",
+      "wake": "I'm awake! I'm awake!"
+    }
   }
 }

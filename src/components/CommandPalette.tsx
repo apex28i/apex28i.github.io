@@ -32,7 +32,7 @@ export default function CommandPalette({ c }: { c: Content }) {
       sec("experience", c.ui.experience.kicker.split("/ ")[1] ?? "Experience"),
       sec("contact", n.contact),
       { id: "cv", label: p.cv, hint: "PDF", run: downloadCv },
-      { id: "copy", label: p.copy, hint: k.email, run: () => { navigator.clipboard?.writeText(k.email); } },
+      { id: "copy", label: p.copy, hint: k.email, run: () => { navigator.clipboard?.writeText(k.email).then(() => window.dispatchEvent(new CustomEvent("bot", { detail: "copy" }))); } },
       { id: "mail", label: p.mail, hint: p.mailHint, run: () => { window.location.href = `mailto:${k.email}`; } },
       { id: "gh", label: p.gh, hint: "apex28i", run: () => { window.open(k.github, "_blank", "noopener,noreferrer"); } },
       { id: "li", label: p.li, hint: "apex28dev", run: () => { window.open(k.linkedin, "_blank", "noopener,noreferrer"); } },

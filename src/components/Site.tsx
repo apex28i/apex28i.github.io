@@ -12,6 +12,7 @@ import Reveal from "./Reveal";
 import Ambient from "./Ambient";
 import CommandPalette from "./CommandPalette";
 import Cursor from "./Cursor";
+import Bot from "./Bot";
 
 export default function Site({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -45,6 +46,7 @@ export default function Site({ locale }: { locale: Locale }) {
       <Reveal />
       <CommandPalette c={c} />
       <Cursor />
+      <Bot c={c} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );

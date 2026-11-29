@@ -11,4 +11,5 @@ export function downloadCv() {
   a.href = "/Zuhair-Saleh-CV.pdf";
   a.download = "Zuhair-Saleh-CV.pdf";
   a.click();
+  window.dispatchEvent(new CustomEvent("bot", { detail: "cv" }));
 }
