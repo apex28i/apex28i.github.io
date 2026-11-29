@@ -3,7 +3,7 @@
 Personal portfolio and CV site for **Zuhair Saleh**, Full-Stack Software Developer (Mobile + Backend).
 Live at https://apex28i.github.io/ (English) and https://apex28i.github.io/ar/ (Arabic).
 
-**Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV. Type is set in Geist and Geist Mono (IBM Plex Sans Arabic for Arabic).
+**Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV. Type is set in Geist and Geist Mono (IBM Plex Sans Arabic for Arabic). Dark theme: charcoal `#0F1012`, ivory text, one brass accent `#C9A978`.
 
 ## Setup
 
@@ -39,10 +39,10 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 | Page assembly (both languages) | `src/components/Site.tsx` |
 | The 3D journey: phone with floating app icons, dive through the screen, layer stack | `src/components/Journey.tsx` |
 | Loads three.js only when the device will run the journey | `src/components/JourneyLoader.tsx` |
-| Projects: stacked case studies and the "Other work" index | `src/components/Projects.tsx` |
+| Projects: tabbed showcase of the four case studies and the "Other work" index | `src/components/Projects.tsx` |
 | Command menu (⌘K / Ctrl K) | `src/components/CommandPalette.tsx` |
 | Cursor and magnetic buttons | `src/components/Cursor.tsx` |
-| Companies strip under the hero | `src/components/Companies.tsx` |
+| Experience: companies and roles, right under the hero | `src/components/Companies.tsx` |
 | Architecture sketches on project cards | `src/components/Diagrams.tsx` |
 | CV generator | `scripts/generate-cv.mjs` |
 

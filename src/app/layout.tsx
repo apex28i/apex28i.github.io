@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#ECEAE4", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#0F1012", colorScheme: "dark" };
 
 /* Runs before first paint: sets language/direction for /ar, and decides once whether
    the WebGL journey runs (motion allowed, WebGL available, not a very low-end device). */

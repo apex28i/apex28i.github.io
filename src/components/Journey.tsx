@@ -69,7 +69,7 @@ function makeLabel(title: string, sub: string, color: string, w = 512, h = 160) 
   c.height = h;
   const x = c.getContext("2d")!;
   rr(x, 6, 6, w - 12, h - 12, 30);
-  x.fillStyle = "rgba(255,255,255,0.96)";
+  x.fillStyle = "rgba(24,25,28,0.94)";
   x.fill();
   x.lineWidth = 3;
   x.strokeStyle = color;
@@ -80,11 +80,11 @@ function makeLabel(title: string, sub: string, color: string, w = 512, h = 160) 
   x.beginPath();
   x.arc(44, 56, 11, 0, Math.PI * 2);
   x.fill();
-  x.fillStyle = "#111111";
+  x.fillStyle = "#F2F1EE";
   x.font = "600 52px 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif";
   x.textBaseline = "alphabetic";
   x.fillText(title, 72, 74);
-  x.fillStyle = "#6B6B6B";
+  x.fillStyle = "#9A9996";
   x.font = "400 30px ui-monospace, Menlo, monospace";
   x.fillText(sub, 34, 122);
   return tex(c);
@@ -428,7 +428,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     const all = [...c.featured, ...c.other];
     return TILES.map((t) => all.find((x) => x.id === t.id)?.tile === "light");
   }, [c]);
-  const glowTex = useMemo(() => makeGlow("17,24,39"), []);
+  const glowTex = useMemo(() => makeGlow("201,169,120"), []);
 
   useEffect(
     () => () => {
@@ -485,7 +485,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   return (
     <group ref={root}>
       <sprite position={[0.25, -0.35, -1.2]} scale={[5.2, 5.6, 1]}>
-        <spriteMaterial map={glowTex} transparent depthWrite={false} opacity={0.5} />
+        <spriteMaterial map={glowTex} transparent depthWrite={false} opacity={0.32} blending={THREE.AdditiveBlending} />
       </sprite>
       {TILES.map((tl, i) => (
         <group key={tl.id} ref={(el) => { tiles.current[i] = el; }}>
@@ -514,9 +514,9 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
 
 /* ---------------- chapter 2: the stack of layers ---------------- */
 
-const SLAB_IDLE = new THREE.Color("#F4F3EF");
-const SLAB_ON = new THREE.Color("#1F2A44");
-const LAYER_COLORS = ["#1F2A44", "#A8865A", "#1F2A44", "#A8865A", "#1F2A44", "#A8865A", "#1F2A44"];
+const SLAB_IDLE = new THREE.Color("#1D1E22");
+const SLAB_ON = new THREE.Color("#C9A978");
+const LAYER_COLORS = ["#C9A978", "#8E8D8A", "#C9A978", "#8E8D8A", "#C9A978", "#8E8D8A", "#C9A978"];
 
 function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   const root = useRef<THREE.Group>(null);
@@ -575,7 +575,7 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     <group ref={root}>
       <mesh ref={beam} position={[0, -((c.anatomy.length - 1) * SP) / 2, 0]}>
         <cylinderGeometry args={[0.008, 0.008, (c.anatomy.length - 1) * SP + 1.2, 6]} />
-        <meshBasicMaterial color="#1F2A44" transparent opacity={0.25} />
+        <meshBasicMaterial color="#C9A978" transparent opacity={0.3} />
       </mesh>
       {c.anatomy.map((a, i) => {
         const col = LAYER_COLORS[i % LAYER_COLORS.length];

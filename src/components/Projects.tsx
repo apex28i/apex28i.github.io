@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Content } from "@/content";
 import DiagramFrame from "./DiagramFrame";
 import { diagramFor } from "./Diagrams";
@@ -15,85 +15,78 @@ function Logo({ src, tile, name, size = "lg" }: { src: string; tile: string; nam
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Featured case studies stack as you scroll: each card pins, the next one slides over it,
-    and the one underneath settles back slightly. Transform/opacity only. */
-function Cases({ c }: { c: Content }) {
-  const wrap = useRef<HTMLDivElement>(null);
+/** Featured work as a showcase: the four products listed on one side, the selected one in a
+    panel that slides in when it changes. Click or use the arrow keys. No scroll effects. */
+function Showcase({ c }: { c: Content }) {
+  const [sel, setSel] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const list = c.featured;
+  const p = list[sel];
+  const d = diagramFor(p.id, c.dg);
 
-  useEffect(() => {
-    const root = wrap.current;
-    if (!root) return;
-    if (document.documentElement.getAttribute("data-motion") === "reduce") return;
-    const cards = Array.from(root.querySelectorAll<HTMLElement>(".case"));
-    const wide = window.matchMedia("(min-width: 761px)");
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next || !wide.matches) {
-          card.style.transform = "";
-          card.style.setProperty("--dim", "0");
-          return;
-        }
-        const pinTop = parseFloat(getComputedStyle(card).top) || 0;
-        const p = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - pinTop) / (vh * 0.85)));
-        card.style.transform = `scale(${1 - p * 0.05})`;
-        card.style.setProperty("--dim", p.toFixed(3));
-      });
-    };
-    const q = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", q, { passive: true });
-    window.addEventListener("resize", q);
-    return () => {
-      window.removeEventListener("scroll", q);
-      window.removeEventListener("resize", q);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+  const onKey = (e: React.KeyboardEvent) => {
+    const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!next) return;
+    e.preventDefault();
+    const n = (sel + next + list.length) % list.length;
+    setSel(n);
+    tabs.current[n]?.focus();
+  };
 
-  const total = c.featured.length;
   return (
-    <div className="cases" ref={wrap}>
-      {c.featured.map((p, i) => {
-        const d = diagramFor(p.id, c.dg);
-        return (
-          <article key={p.id} className="case" style={{ ["--hue" as string]: p.hue, ["--i" as string]: i }}>
-            <header className="case-top">
-              <span className="case-no" aria-hidden="true">{pad(i + 1)}</span>
-              <Logo src={p.logo} tile={p.tile} name={p.name} />
-              <div className="case-title">
-                <h3>
-                  {p.name}
-                  {p.alt && <span className="alt">{p.alt}</span>}
-                </h3>
-                <span className="case-kind">{p.kind}</span>
-              </div>
-              <span className="case-count" aria-hidden="true">{pad(i + 1)} / {pad(total)}</span>
-            </header>
+    <div className="show" style={{ ["--hue" as string]: p.hue }}>
+      <div className="show-tabs" role="tablist" aria-orientation="vertical" onKeyDown={onKey}>
+        {list.map((x, i) => (
+          <button
+            key={x.id}
+            ref={(el) => { tabs.current[i] = el; }}
+            type="button"
+            role="tab"
+            id={`tab-${x.id}`}
+            aria-selected={i === sel}
+            aria-controls="show-panel"
+            tabIndex={i === sel ? 0 : -1}
+            className={`show-tab ${i === sel ? "on" : ""}`}
+            style={{ ["--hue" as string]: x.hue }}
+            onClick={() => setSel(i)}
+          >
+            <span className="show-no">{String(i + 1).padStart(2, "0")}</span>
+            <Logo src={x.logo} tile={x.tile} name={x.name} size="sm" />
+            <span className="show-tab-txt">
+              <span className="show-name">{x.name}</span>
+              <span className="show-kind">{x.kind}</span>
+            </span>
+          </button>
+        ))}
+      </div>
 
-            <div className="case-grid">
-              <div className="case-viz">
-                <DiagramFrame caption={d.caption}>{d.node}</DiagramFrame>
-              </div>
-              <div className="case-body">
-                <p className="case-lead">{p.lead}</p>
-                <p className="case-sum">{p.summary}</p>
-                <ol className="case-caps">
-                  {p.capabilities.map((x, k) => (
-                    <li key={x}><span aria-hidden="true">{pad(k + 1)}</span>{x}</li>
-                  ))}
-                </ol>
-                <ul className="chips" aria-label={`${p.name} ${c.ui.projects.tech}`} dir="ltr">
-                  {p.stack.map((s) => <li key={s}>{s}</li>)}
-                </ul>
-              </div>
-            </div>
-          </article>
-        );
-      })}
+      <div className="show-panel" role="tabpanel" id="show-panel" aria-labelledby={`tab-${p.id}`} key={p.id}>
+        <header className="show-top">
+          <Logo src={p.logo} tile={p.tile} name={p.name} />
+          <div>
+            <h3 className="show-title">{p.name}{p.alt && <span className="alt">{p.alt}</span>}</h3>
+            <span className="show-pill">{p.kind}</span>
+          </div>
+          <span className="show-count" aria-hidden="true">{String(sel + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}</span>
+        </header>
+        <p className="show-lead">{p.lead}</p>
+        <div className="show-grid">
+          <div className="show-viz">
+            <DiagramFrame caption={d.caption}>{d.node}</DiagramFrame>
+          </div>
+          <div className="show-body">
+            <p className="show-sum">{p.summary}</p>
+            <ol className="show-caps">
+              {p.capabilities.map((x, k) => (
+                <li key={x}><span aria-hidden="true">{String(k + 1).padStart(2, "0")}</span>{x}</li>
+              ))}
+            </ol>
+            <ul className="chips" aria-label={`${p.name} ${c.ui.projects.tech}`} dir="ltr">
+              {p.stack.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -150,7 +143,7 @@ export default function Projects({ c }: { c: Content }) {
           <h2 className="h2">{u.title}</h2>
           <p className="lede">{u.lede}</p>
         </div>
-        <Cases c={c} />
+        <Showcase c={c} />
         <Index c={c} />
       </div>
     </section>
