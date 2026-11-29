@@ -459,9 +459,8 @@ html[data-scene="on"] body { background: #0F1012; }
 .nav-inner {
   width: calc(100% - var(--gutter) * 2); max-width: 1180px; margin: 0 auto;
   padding: 8px 8px 8px 18px; border-radius: 999px;
-  background: rgba(24, 25, 28, 0.84); border: 1px solid var(--line);
+  background: rgba(22, 23, 26, 0.96); border: 1px solid var(--line);
   box-shadow: 0 12px 30px -24px rgba(0, 0, 0, 0.64);
-  backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 [dir="rtl"] .nav-inner { padding: 8px 18px 8px 8px; }
 .nav .btn-ghost { background: var(--accent); color: #141210; border-color: var(--accent); }

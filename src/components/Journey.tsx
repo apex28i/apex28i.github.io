@@ -293,11 +293,10 @@ function Director({ st }: { st: React.MutableRefObject<State> }) {
     const ro = new ResizeObserver(measure);
     ro.observe(document.body);
     window.addEventListener("resize", measure);
-    const id = setInterval(measure, 1500);
+    document.fonts?.ready.then(measure);
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", measure);
-      clearInterval(id);
     };
   }, []);
 
@@ -414,9 +413,10 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
 
   const screen = useMemo(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = 480;
-    canvas.height = 1000;
+    canvas.width = 384;
+    canvas.height = 800;
     const ctx = canvas.getContext("2d")!;
+    ctx.setTransform(0.8, 0, 0, 0.8, 0, 0); // draw in 480x1000 units
     return { canvas, ctx, tex: tex(canvas) };
   }, []);
   const bodyGeo = useMemo(() => new RoundedBoxGeometry(1.08, 2.2, 0.13, 6, 0.16), []);
@@ -460,7 +460,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       phone.current.rotation.x = lerp(Math.sin(t * 0.4) * 0.05, 0, k);
       phone.current.position.y = lerp(Math.sin(t * 0.8) * 0.07, 0, k);
     }
-    if (t - lastDraw.current > 1 / 15) {
+    if (t - lastDraw.current > 1 / 12) {
       lastDraw.current = t;
       drawHome(screen.ctx, 480, 1000, t, apps, c.positioning);
       screen.tex.needsUpdate = true;
@@ -490,7 +490,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       {TILES.map((tl, i) => (
         <group key={tl.id} ref={(el) => { tiles.current[i] = el; }}>
           <mesh geometry={tileBody}>
-            <meshPhysicalMaterial color={tileLight[i] ? "#ffffff" : "#141a26"} metalness={0.2} roughness={0.2} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.1} />
+            <meshStandardMaterial color={tileLight[i] ? "#ffffff" : "#141a26"} metalness={0.2} roughness={0.22} envMapIntensity={1.15} />
           </mesh>
           <mesh geometry={tileFace} position={[0, 0, 0.062]}>
             <meshBasicMaterial map={tileTex[i]} toneMapped={false} transparent />
@@ -499,7 +499,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       ))}
       <group ref={phone} scale={1.22}>
         <mesh geometry={bodyGeo}>
-          <meshPhysicalMaterial color="#111826" metalness={0.85} roughness={0.28} clearcoat={1} clearcoatRoughness={0.2} envMapIntensity={1.1} />
+          <meshStandardMaterial color="#111826" metalness={0.85} roughness={0.26} envMapIntensity={1.2} />
         </mesh>
         <mesh geometry={screenGeo} position={[0, 0, 0.0665]}>
           <meshBasicMaterial map={screen.tex} toneMapped={false} />
@@ -606,12 +606,30 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   );
 }
 
+/** Watches frame time; if the device can't hold ~45 fps, drops the render resolution once. */
+function Perf({ onSlow }: { onSlow: () => void }) {
+  const acc = useRef({ t: 0, n: 0, done: false });
+  useFrame((_, dt) => {
+    const a = acc.current;
+    if (a.done || dt > 0.5) return; // ignore tab switches
+    a.t += dt;
+    a.n += 1;
+    if (a.n === 90) {
+      if (a.t / a.n > 1 / 45) { a.done = true; onSlow(); }
+      a.t = 0;
+      a.n = 0;
+    }
+  });
+  return null;
+}
+
 /* ---------------- the canvas ---------------- */
 
 export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) {
   const [on, setOn] = useState(false);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
+  const [dpr, setDpr] = useState(() => (typeof window === "undefined" ? 1 : Math.min(1.25, window.devicePixelRatio || 1)));
   const st = useRef<State>({ T: 0, stepF: 0, projF: 0, asp: 1.6, mobile: false, sign: dir === "rtl" ? -1 : 1 });
 
   useEffect(() => {
@@ -621,17 +639,20 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
   // Nothing is drawn after the anatomy section, so stop rendering there entirely.
   useEffect(() => {
     if (!on) return;
-    const check = () => {
+    let end = Infinity;
+    const measure = () => {
       const el = document.getElementById("skills");
-      const end = el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
-      setActive(window.scrollY < end + 150);
+      end = el ? el.getBoundingClientRect().top + window.scrollY + 150 : Infinity;
+      check();
     };
-    check();
+    const check = () => setActive(window.scrollY < end);
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    measure();
     window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
     return () => {
+      ro.disconnect();
       window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
     };
   }, [on]);
 
@@ -640,7 +661,7 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
     <div className={`journey ${ready ? "journey-ready" : ""} ${active ? "" : "journey-idle"}`} aria-hidden="true">
       <Canvas
         frameloop={active ? "always" : "never"}
-        dpr={[1, 1.25]}
+        dpr={dpr}
         camera={{ position: [0, 0, 9.5], fov: 36, near: 0.1, far: 80 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         eventSource={typeof document !== "undefined" ? document.body : undefined}
@@ -648,6 +669,7 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
         onCreated={() => setReady(true)}
       >
         <Director st={st} />
+        <Perf onSlow={() => setDpr(1)} />
         <Studio />
         <ambientLight intensity={0.4} />
         <directionalLight position={[3, 4, 5]} intensity={2.2} color="#f2e6cf" />
