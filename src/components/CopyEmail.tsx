@@ -13,8 +13,8 @@ export default function CopyEmail({ email, label, done }: { email: string; label
     }
   };
   return (
-    <button type="button" className="btn btn-ghost btn-sm" onClick={copy} aria-live="polite">
-      {ok ? `✓ ${done}` : label}
+    <button type="button" className="btn btn-ghost" onClick={copy} aria-live="polite" data-magnetic>
+      {ok ? done : label}
     </button>
   );
 }

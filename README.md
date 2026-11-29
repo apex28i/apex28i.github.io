@@ -3,11 +3,7 @@
 Personal portfolio and CV site for **Zuhair Saleh**, Full-Stack Software Developer (Mobile + Backend).
 Live at https://apex28i.github.io/ (English) and https://apex28i.github.io/ar/ (Arabic).
 
-**Stack:** Next.js 15 (static export), React 19, TypeScript, plain CSS, pdfkit for the CV. No animation or 3D libraries.
-
-**Design (v5, Bento):** a light grey canvas of white tiles in a 12-column grid, with one black tile and one signal-orange accent. Tiles: name, positioning, contact, the ten product icons, about, four project tiles (logo, product type, lead, architecture figure, expandable capabilities, stack), more products, stack, how I build, experience, links, and a large contact tile. Motion is limited to a small lift on hover.
-
-Earlier designs are kept on branches: `v4-monograph` (book layout) and `archive/v3-cinematic-journey` (3D journey).
+**Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV.
 
 ## Setup
 
@@ -40,13 +36,21 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 
 | Piece | File |
 | --- | --- |
-| Page and all tiles (both languages) | `src/components/Site.tsx` |
-| Architecture figures | `src/components/Diagrams.tsx` |
-| Copy-email button (the only client component) | `src/components/CopyEmail.tsx` |
-| Styles | `src/app/globals.css` |
+| Page assembly (both languages) | `src/components/Site.tsx` |
+| The 3D journey: phone with floating app icons, dive through the screen, layer stack | `src/components/Journey.tsx` |
+| Loads three.js only when the device will run the journey | `src/components/JourneyLoader.tsx` |
+| Projects: stacked case studies and the "Other work" index | `src/components/Projects.tsx` |
+| Command menu (⌘K / Ctrl K) | `src/components/CommandPalette.tsx` |
+| Cursor and magnetic buttons | `src/components/Cursor.tsx` |
+| First-visit intro | `src/components/Intro.tsx` |
+| Architecture sketches on project cards | `src/components/Diagrams.tsx` |
 | CV generator | `scripts/generate-cv.mjs` |
 
-A tiny script in `src/app/layout.tsx` sets `lang`/`dir` for `/ar` before first paint. Capabilities use native `<details>`, so no JavaScript is needed to open them.
+The journey maps scroll position to a "chapter time" measured from the real section positions, and the camera travels through the scene along it. Rendering stops once the visitor scrolls past the anatomy section.
+
+### Accessibility and fallbacks
+
+A small script in `src/app/layout.tsx` runs before first paint. It sets `lang`/`dir` for `/ar`, and turns the WebGL journey off when the visitor prefers reduced motion, WebGL is unavailable, or the device reports 2 CPU cores or fewer. With the journey off, static SVG/DOM versions of the hero and the layer stack are shown, and the intro, smooth scrolling and custom cursor are disabled.
 
 ## Notes
 
