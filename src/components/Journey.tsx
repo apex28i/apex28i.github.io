@@ -303,7 +303,7 @@ function Director({ st }: { st: React.MutableRefObject<State> }) {
     };
   }, []);
 
-  useFrame((state) => {
+  useFrame((state, dt) => {
     const y = window.scrollY;
     const { starts, max } = L.current;
     let T = 0;
@@ -317,9 +317,11 @@ function Director({ st }: { st: React.MutableRefObject<State> }) {
     }
     const c = y + window.innerHeight / 2;
     const s = st.current;
-    s.T = lerp(s.T, T, 0.2);
-    s.stepF = lerp(s.stepF, frac(c, L.current.steps), 0.15);
-    s.projF = lerp(s.projF, frac(c, L.current.projs), 0.1);
+    // frame-rate independent easing, so slow devices do not lag behind the scroll
+    const ease = (r: number) => 1 - Math.exp(-r * Math.min(dt, 0.1));
+    s.T = lerp(s.T, T, ease(12));
+    s.stepF = lerp(s.stepF, frac(c, L.current.steps), ease(9));
+    s.projF = lerp(s.projF, frac(c, L.current.projs), ease(6));
     s.asp = size.width / size.height;
     s.mobile = s.asp < 0.85;
 
@@ -349,25 +351,50 @@ function Director({ st }: { st: React.MutableRefObject<State> }) {
   return null;
 }
 
-/* ---------------- chapter 0: phone + services ---------------- */
+/* ---------------- chapter 0: the phone, with real app icons floating around it ---------------- */
 
-type NodeDef = { key: string; sub: string; pos: [number, number, number]; color: string };
-const NODES: NodeDef[] = [
-  { key: "API", sub: "REST · GraphQL", pos: [2.15, 1.0, -0.4], color: "#8f6bff" },
-  { key: "Auth", sub: "OTP · JWT", pos: [2.6, -0.3, 0.25], color: "#5ee0ff" },
-  { key: "Database", sub: "PostgreSQL · MySQL", pos: [1.95, -1.5, -0.5], color: "#ff9d57" },
-  { key: "Webhooks", sub: "Shipping · Payments", pos: [-2.0, 1.5, -0.6], color: "#ff6fb5" },
-  { key: "Push", sub: "FCM", pos: [-2.3, 0.05, 0.25], color: "#5af0a0" },
-  { key: "Storage", sub: "S3 uploads", pos: [-1.8, -1.45, -0.4], color: "#ffd36b" },
+type Tile = { id: string; pos: [number, number, number]; size: number };
+const TILES: Tile[] = [
+  { id: "mabiaati", pos: [-2.05, 1.25, -0.7], size: 0.74 },
+  { id: "glambox", pos: [1.95, 1.2, -0.3], size: 0.7 },
+  { id: "darahim-box", pos: [-2.45, -0.35, 0.35], size: 0.82 },
+  { id: "raf", pos: [2.2, -0.45, 0.45], size: 0.82 },
+  { id: "rakaz", pos: [-1.55, -1.65, -1.1], size: 0.6 },
+  { id: "tap", pos: [1.65, -1.75, -0.9], size: 0.62 },
 ];
+
+function iconTexture(src: string, light: boolean) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d")!;
+  const t = tex(c);
+  const draw = (img?: HTMLImageElement) => {
+    x.clearRect(0, 0, 256, 256);
+    rr(x, 0, 0, 256, 256, 58);
+    x.fillStyle = light ? "#ffffff" : "#15121f";
+    x.fill();
+    if (img) {
+      x.save();
+      rr(x, 0, 0, 256, 256, 58);
+      x.clip();
+      const pad = light ? 30 : 0;
+      x.drawImage(img, pad, pad, 256 - pad * 2, 256 - pad * 2);
+      x.restore();
+    }
+    t.needsUpdate = true;
+  };
+  draw();
+  const img = new Image();
+  img.onload = () => draw(img);
+  img.src = src;
+  return t;
+}
 
 function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   const root = useRef<THREE.Group>(null);
   const phone = useRef<THREE.Group>(null);
-  const nodeRefs = useRef<(THREE.Group | null)[]>([]);
-  const packetRefs = useRef<(THREE.Group | null)[]>([]);
+  const tiles = useRef<(THREE.Group | null)[]>([]);
   const lastDraw = useRef(-1);
-  const svc = useRef<THREE.Group>(null);
 
   const apps = useMemo<App[]>(() => {
     const all = [...c.featured, ...c.other];
@@ -376,6 +403,14 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       const img = new Image();
       img.src = p?.logo ?? "";
       return { label, img, light: p?.tile === "light" };
+    });
+  }, [c]);
+
+  const tileTex = useMemo(() => {
+    const all = [...c.featured, ...c.other];
+    return TILES.map((t) => {
+      const p = all.find((x) => x.id === t.id);
+      return iconTexture(p?.logo ?? "", p?.tile === "light");
     });
   }, [c]);
 
@@ -389,33 +424,24 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   const bodyGeo = useMemo(() => new RoundedBoxGeometry(1.08, 2.2, 0.13, 6, 0.16), []);
   const screenGeo = useMemo(() => roundedPlane(0.96, 2.08, 0.12), []);
   const notchGeo = useMemo(() => roundedPlane(0.28, 0.07, 0.035), []);
+  const tileBody = useMemo(() => new RoundedBoxGeometry(1, 1, 0.12, 5, 0.22), []);
+  const tileFace = useMemo(() => roundedPlane(0.985, 0.985, 0.215), []);
+  const tileLight = useMemo(() => {
+    const all = [...c.featured, ...c.other];
+    return TILES.map((t) => all.find((x) => x.id === t.id)?.tile === "light");
+  }, [c]);
   const glowTex = useMemo(() => makeGlow("130,90,255"), []);
-  const labels = useMemo(() => NODES.map((n) => makeLabel(n.key, n.sub, n.color)), []);
-  const curves = useMemo(
-    () =>
-      NODES.map((n) => {
-        const end = new THREE.Vector3(...n.pos);
-        const start = new THREE.Vector3(Math.sign(n.pos[0]) * 0.5, n.pos[1] * 0.25, 0.08);
-        const ctrl = start.clone().lerp(end, 0.5).add(new THREE.Vector3(0, 0.55, 0.45));
-        return new THREE.QuadraticBezierCurve3(start, ctrl, end);
-      }),
-    []
-  );
-  const lineGeos = useMemo(() => curves.map((cv) => new THREE.BufferGeometry().setFromPoints(cv.getPoints(48))), [curves]);
-  const packetGeo = useMemo(() => new THREE.SphereGeometry(0.045, 12, 12), []);
-  const haloGeo = useMemo(() => new THREE.SphereGeometry(0.11, 12, 12), []);
-  const nodeGeo = useMemo(() => new THREE.IcosahedronGeometry(0.14, 0), []);
 
   useEffect(
     () => () => {
       screen.tex.dispose();
       glowTex.dispose();
-      labels.forEach((l) => l.dispose());
+      tileTex.forEach((t) => t.dispose());
     },
-    [screen, glowTex, labels]
+    [screen, glowTex, tileTex]
   );
 
-  useFrame((state, dt) => {
+  useFrame((state) => {
     const s = st.current;
     const g = root.current;
     if (!g) return;
@@ -431,11 +457,6 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     g.scale.setScalar(lerp(hs, 1, k));
     g.rotation.y = lerp(g.rotation.y, state.pointer.x * 0.3 * (1 - k), 0.05);
     g.rotation.x = lerp(g.rotation.x, -state.pointer.y * 0.15 * (1 - k), 0.05);
-    if (svc.current) {
-      const sc = 1 - smooth(0.32, 0.68, s.T);
-      svc.current.scale.setScalar(Math.max(sc, 0.0001));
-      svc.current.visible = sc > 0.01;
-    }
     if (phone.current) {
       phone.current.rotation.y = lerp(Math.sin(t * 0.55) * 0.22 - 0.12 * s.sign, 0, k);
       phone.current.rotation.x = lerp(Math.sin(t * 0.4) * 0.05, 0, k);
@@ -446,59 +467,38 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       drawHome(screen.ctx, 480, 1000, t, apps, c.positioning);
       screen.tex.needsUpdate = true;
     }
-    NODES.forEach((_, i) => {
-      let pulse = 0;
-      for (let p = 0; p < 2; p++) {
-        const f = (t * 0.2 + i * 0.17 + p * 0.5) % 1;
-        const pk = packetRefs.current[i * 2 + p];
-        if (pk) pk.position.copy(curves[i].getPoint(p === 0 ? f : 1 - f));
-        if (p === 0 && f > 0.88) pulse = (f - 0.88) / 0.12;
-      }
-      const n = nodeRefs.current[i];
-      if (n) {
-        n.scale.setScalar(1 + 0.45 * Math.sin(pulse * Math.PI));
-        n.rotation.y += dt * 0.6;
-      }
+    // icons drift slowly; as the camera dives they spread outward and away
+    const spread = 1 + smooth(0.1, 0.7, s.T) * 1.6;
+    const enter = smooth(0, 1, Math.min(1, t / 1.6));
+    TILES.forEach((tl, i) => {
+      const o = tiles.current[i];
+      if (!o) return;
+      const ph = i * 1.7;
+      o.position.set(
+        tl.pos[0] * spread * s.sign,
+        tl.pos[1] * spread + Math.sin(t * 0.6 + ph) * 0.09,
+        tl.pos[2] + Math.cos(t * 0.5 + ph) * 0.06
+      );
+      o.rotation.set(Math.sin(t * 0.45 + ph) * 0.12 - 0.1, Math.sin(t * 0.35 + ph) * 0.3 - tl.pos[0] * 0.12 * s.sign, Math.sin(t * 0.3 + ph) * 0.05);
+      o.scale.setScalar(tl.size * enter);
     });
   });
 
   return (
     <group ref={root}>
-      <sprite position={[0, 0, -1]} scale={[6.5, 6.5, 1]}>
+      <sprite position={[0, 0, -1]} scale={[7, 7, 1]}>
         <spriteMaterial map={glowTex} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
-      <group ref={svc}>
-      {NODES.map((n, i) => (
-        <line key={`l${n.key}`}>
-          <primitive object={lineGeos[i]} attach="geometry" />
-          <lineBasicMaterial color={n.color} transparent opacity={0.4} />
-        </line>
-      ))}
-      {NODES.map((n, i) => (
-        <group key={n.key} position={n.pos}>
-          <group ref={(el) => { nodeRefs.current[i] = el; }}>
-            <mesh geometry={nodeGeo}>
-              <meshPhysicalMaterial color={n.color} emissive={n.color} emissiveIntensity={0.55} metalness={0.2} roughness={0.25} flatShading />
-            </mesh>
-          </group>
-          <sprite position={[0, 0.36, 0]} scale={[1.3, 0.406, 1]}>
-            <spriteMaterial map={labels[i]} transparent depthWrite={false} />
-          </sprite>
+      {TILES.map((tl, i) => (
+        <group key={tl.id} ref={(el) => { tiles.current[i] = el; }}>
+          <mesh geometry={tileBody}>
+            <meshPhysicalMaterial color={tileLight[i] ? "#ffffff" : "#15121f"} metalness={0.2} roughness={0.2} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.1} />
+          </mesh>
+          <mesh geometry={tileFace} position={[0, 0, 0.062]}>
+            <meshBasicMaterial map={tileTex[i]} toneMapped={false} transparent />
+          </mesh>
         </group>
       ))}
-      {NODES.flatMap((n, i) =>
-        [0, 1].map((p) => (
-          <group key={`${n.key}${p}`} ref={(el) => { packetRefs.current[i * 2 + p] = el; }}>
-            <mesh geometry={packetGeo}>
-              <meshBasicMaterial color="#ffffff" />
-            </mesh>
-            <mesh geometry={haloGeo}>
-              <meshBasicMaterial color={n.color} transparent opacity={0.28} depthWrite={false} />
-            </mesh>
-          </group>
-        ))
-      )}
-      </group>
       <group ref={phone} scale={1.22}>
         <mesh geometry={bodyGeo}>
           <meshPhysicalMaterial color="#14122a" metalness={0.85} roughness={0.28} clearcoat={1} clearcoatRoughness={0.2} envMapIntensity={1.1} />
@@ -514,6 +514,100 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   );
 }
 
+/* ---------------- the living backdrop: a slow flowing colour field ---------------- */
+
+const BG_VERT = /* glsl */ `
+varying vec2 vUv;
+void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }`;
+const BG_FRAG = /* glsl */ `
+uniform float uTime; uniform float uAsp; uniform vec3 uA; uniform vec3 uB; uniform vec3 uBase;
+varying vec2 vUv;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+}
+float fbm(vec2 p){ float v = 0.0, a = 0.6; for (int i = 0; i < 2; i++){ v += a * noise(p); p *= 1.9; a *= 0.45; } return v / 0.87; }
+void main(){
+  vec2 p = vec2((vUv.x - 0.5) * uAsp, vUv.y - 0.5) * 0.85;
+  float t = uTime * 0.035;
+  vec2 q = vec2(fbm(p + vec2(t, -t * 0.6)), fbm(p + vec2(-t * 0.8, t * 0.5) + 3.1));
+  float n1 = fbm(p + 1.6 * q + vec2(t * 0.4, 0.0));
+  float n2 = fbm(p * 1.25 - 1.3 * q + vec2(0.0, t * 0.5) + 7.0);
+  vec3 col = uBase;
+  col = mix(col, uA, smoothstep(0.25, 0.85, n1) * 0.58);
+  col = mix(col, uB, smoothstep(0.35, 0.9, n2) * 0.42);
+  float v = smoothstep(1.3, 0.2, length(vec2((vUv.x - 0.5) * uAsp * 0.7, vUv.y - 0.5)));
+  col *= 0.8 + 0.28 * v;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
+  const mat = useRef<THREE.ShaderMaterial>(null);
+  const hues = useMemo(() => c.featured.map((p) => p.hue), [c]);
+  const tA = useMemo(() => new THREE.Color(), []);
+  const tB = useMemo(() => new THREE.Color(), []);
+  const k0 = useMemo(() => new THREE.Color(), []);
+  const k1 = useMemo(() => new THREE.Color(), []);
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uAsp: { value: 1.6 },
+      uA: { value: new THREE.Color("#5b34e6") },
+      uB: { value: new THREE.Color("#2a3fb8") },
+      uBase: { value: new THREE.Color("#110c2e") },
+    }),
+    []
+  );
+
+  useFrame((state) => {
+    const m = mat.current;
+    if (!m) return;
+    const s = st.current;
+    m.uniforms.uTime.value = state.clock.elapsedTime;
+    m.uniforms.uAsp.value = s.asp;
+    const pf = clamp(s.projF, 0, hues.length - 1);
+    const i0 = Math.floor(pf);
+    const h = lerp(hues[i0], hues[Math.min(i0 + 1, hues.length - 1)], pf - i0) / 360;
+    const pA = new THREE.Color().setHSL(((h % 1) + 1) % 1, 0.7, 0.44).getHex();
+    const pB = new THREE.Color().setHSL(((h + 0.12) % 1 + 1) % 1, 0.7, 0.38).getHex();
+    // [T, colour A, colour B]
+    const keys: [number, number, number][] = [
+      [0, 0x5b34e6, 0x2a3fb8],
+      [1, 0x6a36e8, 0xd9468a],
+      [1.8, 0x1898b8, 0x5b34e6],
+      [3, 0x1aa7c9, 0x2a3fb8],
+      [3.4, 0x5b34e6, 0x2a3fb8],
+      [3.95, pA, pB],
+      [5, pA, pB],
+      [5.4, 0x5b34e6, 0xd94a86],
+      [5.9, 0x0f8f6c, 0x2a3fb8],
+      [6.35, 0x0f8f6c, 0x2a3fb8],
+      [6.8, 0x7340ea, 0xd94f95],
+    ];
+    const T = s.T;
+    let a = keys[keys.length - 1][1], b = keys[keys.length - 1][2];
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (T <= keys[i + 1][0]) {
+        const k = clamp((T - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
+        a = k0.set(keys[i][1]).lerp(k1.set(keys[i + 1][1]), k).getHex();
+        b = k0.set(keys[i][2]).lerp(k1.set(keys[i + 1][2]), k).getHex();
+        break;
+      }
+    }
+    m.uniforms.uA.value.lerp(tA.set(a), 0.05);
+    m.uniforms.uB.value.lerp(tB.set(b), 0.05);
+  });
+
+  return (
+    <mesh frustumCulled={false} renderOrder={-10}>
+      <planeGeometry args={[2, 2]} />
+      <shaderMaterial ref={mat} vertexShader={BG_VERT} fragmentShader={BG_FRAG} uniforms={uniforms} depthWrite={false} depthTest={false} />
+    </mesh>
+  );
+}
+
 /* ---------------- chapter 2: the stack of layers ---------------- */
 
 const LAYER_COLORS = ["#8f6bff", "#5ee0ff", "#ff6fb5", "#ff9d57", "#ffd36b", "#5af0a0", "#b9a3ff"];
@@ -525,6 +619,7 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   const edgeMats = useRef<(THREE.LineBasicMaterial | null)[]>([]);
   const labelMats = useRef<(THREE.SpriteMaterial | null)[]>([]);
   const packet = useRef<THREE.Group>(null);
+  const beam = useRef<THREE.Mesh>(null);
 
   const slabGeo = useMemo(() => new RoundedBoxGeometry(2.3, 0.07, 1.5, 3, 0.03), []);
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(2.3, 0.07, 1.5)), []);
@@ -539,7 +634,7 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     const s = st.current;
     const g = root.current;
     if (!g) return;
-    g.visible = s.T > 1.25 && s.T < 3.9;
+    g.visible = s.T > 1.25 && s.T < 3.02;
     if (!g.visible) return;
     const t = state.clock.elapsedTime;
     const d = 12.2 + STACK_Z; // distance camera→stack (negative z offset)
@@ -550,9 +645,9 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       const sl = slabs.current[i];
       if (!sl) return;
       const inK = smooth(1.35 + i * 0.06, 1.95 + i * 0.06, s.T);
-      const outK = smooth(3.05 + i * 0.04, 3.6 + i * 0.04, s.T);
+      const outK = smooth(2.7 + i * 0.02, 2.93 + i * 0.02, s.T);
       const act = Math.max(0, 1 - Math.abs(i - s.stepF));
-      sl.position.set((1 - inK) * 4 * s.sign - outK * 4 * s.sign, -i * SP + act * 0.14, 0);
+      sl.position.set((1 - inK) * 4 * s.sign + outK * 6 * s.sign, -i * SP + act * 0.14, 0);
       sl.rotation.set(0.5, -0.55 * s.sign + Math.sin(t * 0.4 + i) * 0.03, 0);
       const m = mats.current[i];
       if (m) m.emissiveIntensity = 0.08 + act * 0.75;
@@ -563,13 +658,16 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     });
     if (packet.current) {
       packet.current.position.set(0, -s.stepF * SP + 0.42 + Math.sin(t * 3) * 0.03, 0.25);
-      packet.current.visible = s.T > 1.8 && s.T < 3.1;
+      packet.current.visible = s.T > 1.8 && s.T < 2.68;
+    }
+    if (beam.current) {
+      beam.current.visible = s.T < 2.7;
     }
   });
 
   return (
     <group ref={root}>
-      <mesh position={[0, -((c.anatomy.length - 1) * SP) / 2, 0]}>
+      <mesh ref={beam} position={[0, -((c.anatomy.length - 1) * SP) / 2, 0]}>
         <cylinderGeometry args={[0.008, 0.008, (c.anatomy.length - 1) * SP + 1.2, 6]} />
         <meshBasicMaterial color="#5ee0ff" transparent opacity={0.35} />
       </mesh>
@@ -605,7 +703,7 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
 /* ---------------- the particle field (tunnel → nebula → ring) ---------------- */
 
 const VERT = /* glsl */ `
-uniform float uTime; uniform float uMorph; uniform float uPx; uniform vec3 uRingC;
+uniform float uTime; uniform float uMorph; uniform float uPx; uniform vec3 uRingC; uniform float uGlow;
 attribute vec3 aRing; attribute float aSeed; attribute float aIsRing;
 varying float vA;
 void main(){
@@ -621,7 +719,7 @@ void main(){
   gl_Position = projectionMatrix * mv;
   float d = -mv.z;
   gl_PointSize = uPx * (0.55 + aSeed) * (7.0 / max(d, 0.5));
-  vA = smoothstep(55.0, 9.0, d) * smoothstep(0.3, 2.0, d);
+  vA = smoothstep(55.0, 9.0, d) * smoothstep(0.3, 2.0, d) * mix(uGlow, 1.0, uMorph * aIsRing);
 }`;
 const FRAG = /* glsl */ `
 uniform vec3 uColor; varying float vA;
@@ -673,6 +771,7 @@ function Particles({ st, c }: { st: React.MutableRefObject<State>; c: Content })
     () => ({
       uTime: { value: 0 },
       uMorph: { value: 0 },
+      uGlow: { value: 0.3 },
       uPx: { value: 2.2 * Math.min(1.5, typeof window !== "undefined" ? window.devicePixelRatio : 1) },
       uRingC: { value: new THREE.Vector3(0, 0, RING_Z) },
       uColor: { value: new THREE.Color("#8f6bff") },
@@ -687,6 +786,7 @@ function Particles({ st, c }: { st: React.MutableRefObject<State>; c: Content })
     const T = s.T;
     m.uniforms.uTime.value = state.clock.elapsedTime;
     m.uniforms.uMorph.value = smooth(6.05, 6.95, T);
+    m.uniforms.uGlow.value = 0.18 + 0.82 * smooth(0.55, 1.0, T) * (1 - smooth(2.0, 2.6, T));
     const vwR = 2 * 6 * TAN * s.asp;
     m.uniforms.uRingC.value.set(s.mobile ? 0 : s.sign * vwR * 0.25, s.mobile ? 0.95 : 0.1, RING_Z);
     m.uniforms.uPx.value = 2.7 * gl.getPixelRatio();
@@ -745,6 +845,7 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
         <ambientLight intensity={0.4} />
         <directionalLight position={[3, 4, 5]} intensity={2.2} color="#c9b8ff" />
         <directionalLight position={[-4, -1, 3]} intensity={1.2} color="#46d6ff" />
+        <Backdrop st={st} c={c} />
         <Particles st={st} c={c} />
         <Network st={st} c={c} />
         <Stack st={st} c={c} />

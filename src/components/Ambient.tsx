@@ -43,11 +43,7 @@ export default function Ambient() {
   return (
     <>
       <div className="progress" aria-hidden="true" />
-      <div className="ambient" aria-hidden="true">
-        <div className="ambient-dots" />
-        <div className="ambient-light" />
-        <div className="ambient-grain" />
-      </div>
+      <div className="ambient no-scene" aria-hidden="true" />
     </>
   );
 }

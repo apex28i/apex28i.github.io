@@ -498,3 +498,13 @@ html[data-scene="on"] .step.active { opacity: 1; }
   html[data-scene="on"] .hero { align-items: flex-end; padding-top: 50svh; padding-bottom: 96px; }
   html[data-scene="on"] .hero-name { font-size: clamp(64px, 20vw, 110px); margin-block: 16px 12px; }
 }
+
+/* ---------- v3.1: living colour backdrop (CSS version when the WebGL journey is off) ---------- */
+.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 78% 22%, rgba(106, 69, 255, 0.55), transparent 70%),
+    radial-gradient(55% 50% at 12% 78%, rgba(47, 109, 255, 0.38), transparent 70%),
+    radial-gradient(45% 40% at 60% 95%, rgba(255, 79, 154, 0.22), transparent 70%),
+    #110c2e; }
+html[data-scene="on"] .hero-bg { display: none; }
+html[data-scene="on"] body { background: #110c2e; }
