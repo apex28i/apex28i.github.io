@@ -3,7 +3,7 @@
 Personal portfolio and CV site for **Zuhair Saleh**, Full-Stack Software Developer (Mobile + Backend).
 Live at https://apex28i.github.io/ (English) and https://apex28i.github.io/ar/ (Arabic).
 
-**Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV.
+**Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV. Type is set in Geist and Geist Mono (IBM Plex Sans Arabic for Arabic).
 
 ## Setup
 
@@ -42,7 +42,7 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 | Projects: stacked case studies and the "Other work" index | `src/components/Projects.tsx` |
 | Command menu (⌘K / Ctrl K) | `src/components/CommandPalette.tsx` |
 | Cursor and magnetic buttons | `src/components/Cursor.tsx` |
-| First-visit intro | `src/components/Intro.tsx` |
+| Companies strip under the hero | `src/components/Companies.tsx` |
 | Architecture sketches on project cards | `src/components/Diagrams.tsx` |
 | CV generator | `scripts/generate-cv.mjs` |
 

@@ -1,7 +1,7 @@
 import { content, dirOf, type Locale } from "@/content";
 import Nav from "./Nav";
 import Hero from "./Hero";
-import Marquee from "./Marquee";
+import Companies from "./Companies";
 import About from "./About";
 import Anatomy from "./Anatomy";
 import Skills from "./Skills";
@@ -13,7 +13,6 @@ import Reveal from "./Reveal";
 import Ambient from "./Ambient";
 import CommandPalette from "./CommandPalette";
 import Journey from "./JourneyLoader";
-import Intro from "./Intro";
 import Cursor from "./Cursor";
 import SmoothScroll from "./SmoothScroll";
 
@@ -34,13 +33,12 @@ export default function Site({ locale }: { locale: Locale }) {
   return (
     <div className="site" dir={dir} lang={locale}>
       <a className="skip" href="#main">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
-      <Intro />
       <Ambient />
       <Journey c={c} dir={dir} />
       <Nav c={c} />
       <main id="main">
         <Hero c={c} />
-        <Marquee c={c} />
+        <Companies c={c} />
         <About c={c} />
         <Anatomy c={c} />
         <Skills c={c} />

@@ -56,6 +56,11 @@ export default function Hero({ c }: { c: Content }) {
             <a className="btn btn-ghost" href="/Zuhair-Saleh-CV.pdf" download data-magnetic>{h.cv}</a>
             <a className="btn btn-link" href="#contact">{h.contact} <span aria-hidden="true">{h.arrow}</span></a>
           </div>
+          <dl className="hero-facts rise" style={{ ["--d" as string]: "430ms" }}>
+            {[c.phoneApps.length, c.featured.length, c.experience.length].map((n, i) => (
+              <div key={i}><dt>{h.facts[i]}</dt><dd>{String(n).padStart(2, "0")}</dd></div>
+            ))}
+          </dl>
         </div>
       </div>
 

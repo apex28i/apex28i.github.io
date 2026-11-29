@@ -516,7 +516,12 @@
       "cv": "Download CV",
       "contact": "Contact",
       "arrow": "→",
-      "scroll": "Scroll to About"
+      "scroll": "Scroll to About",
+      "facts": [
+        "Products",
+        "Case studies",
+        "Positions"
+      ]
     },
     "about": {
       "kicker": "01 / About",
@@ -569,7 +574,10 @@
       "copied": "Copied ✓"
     },
     "footer": {
-      "built": "Designed and built by Zuhair Saleh"
+      "built": "Designed and built by Zuhair Saleh",
+      "top": "Back to top",
+      "reach": "Get in touch",
+      "elsewhere": "Elsewhere"
     },
     "palette": {
       "placeholder": "Type a command or search…",
@@ -587,6 +595,7 @@
       "select": "↵ select",
       "close": "esc close",
       "label": "Command menu"
-    }
+    },
+    "companies": "Experience at"
   }
 }
