@@ -161,7 +161,7 @@ export default function Playground({ c, locale }: { c: Content; locale: Locale }
           <h2 className="h2">{u.title}</h2>
           <p className="lede">{u.lede}</p>
         </div>
-        <div className="term reveal" data-reveal data-cursor={locale === "ar" ? "اكتب" : "Type"} onClick={() => inputRef.current?.focus()}>
+        <div className="term reveal" data-reveal onClick={() => inputRef.current?.focus()}>
           <div className="term-bar" aria-hidden="true">
             <i /><i /><i />
             <span>apex@portfolio: ~</span>

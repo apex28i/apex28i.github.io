@@ -7,14 +7,12 @@ import * as THREE from "three";
 import type { Content } from "@/content";
 
 /* ------------------------------------------------------------------------------------------
-   The journey: one WebGL world behind the whole page. Scroll position is mapped to a
-   continuous "chapter time" T (0 = hero, 1 = about, 2 = anatomy, … 7 = contact) and the
-   camera travels through the world along it:
-     hero      a phone (home screen with the real app icons) wired to backend services
-     about     the camera dives through the phone screen into a particle tunnel
+   The journey: one WebGL scene behind the top of the page. Scroll position is mapped to a
+   continuous "chapter time" T (0 = hero, 1 = about, 2 = anatomy, …) and the camera moves along it:
+     hero      a phone (home screen with the real app icons) with app icons floating around it
+     about     the camera dives through the phone screen
      anatomy   the system assembles as a stack of layers; the camera descends step by step
-     projects  the field takes each project's colour
-     contact   particles gather into a ring
+   Rendering stops once the visitor scrolls past the anatomy section.
    ------------------------------------------------------------------------------------------ */
 
 const SECTIONS = ["top", "about", "anatomy", "skills", "projects", "experience", "playground", "contact"];
@@ -462,7 +460,7 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
       phone.current.rotation.x = lerp(Math.sin(t * 0.4) * 0.05, 0, k);
       phone.current.position.y = lerp(Math.sin(t * 0.8) * 0.07, 0, k);
     }
-    if (t - lastDraw.current > 1 / 30) {
+    if (t - lastDraw.current > 1 / 15) {
       lastDraw.current = t;
       drawHome(screen.ctx, 480, 1000, t, apps, c.positioning);
       screen.tex.needsUpdate = true;
@@ -511,101 +509,6 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
         </mesh>
       </group>
     </group>
-  );
-}
-
-/* ---------------- the living backdrop: a slow flowing colour field ---------------- */
-
-const BG_VERT = /* glsl */ `
-varying vec2 vUv;
-void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }`;
-const BG_FRAG = /* glsl */ `
-uniform float uTime; uniform float uAsp; uniform vec3 uA; uniform vec3 uB; uniform vec3 uBase;
-varying vec2 vUv;
-float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p){
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
-}
-float fbm(vec2 p){ float v = 0.0, a = 0.6; for (int i = 0; i < 2; i++){ v += a * noise(p); p *= 1.9; a *= 0.45; } return v / 0.87; }
-void main(){
-  vec2 p = vec2((vUv.x - 0.5) * uAsp, vUv.y - 0.5) * 0.85;
-  float t = uTime * 0.035;
-  vec2 q = vec2(fbm(p + vec2(t, -t * 0.6)), fbm(p + vec2(-t * 0.8, t * 0.5) + 3.1));
-  float n1 = fbm(p + 1.6 * q + vec2(t * 0.4, 0.0));
-  float n2 = fbm(p * 1.25 - 1.3 * q + vec2(0.0, t * 0.5) + 7.0);
-  vec3 col = uBase;
-  col = mix(col, uA, smoothstep(0.25, 0.85, n1) * 0.85);
-  col = mix(col, uB, smoothstep(0.35, 0.9, n2) * 0.7);
-  float v = smoothstep(1.3, 0.2, length(vec2((vUv.x - 0.5) * uAsp * 0.7, vUv.y - 0.5)));
-  col *= 0.975 + 0.025 * v;
-  gl_FragColor = vec4(col, 1.0);
-  #include <colorspace_fragment>
-}`;
-
-function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
-  const mat = useRef<THREE.ShaderMaterial>(null);
-  const hues = useMemo(() => c.featured.map((p) => p.hue), [c]);
-  const tA = useMemo(() => new THREE.Color(), []);
-  const tB = useMemo(() => new THREE.Color(), []);
-  const k0 = useMemo(() => new THREE.Color(), []);
-  const k1 = useMemo(() => new THREE.Color(), []);
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uAsp: { value: 1.6 },
-      uA: { value: new THREE.Color("#E6E3DC") },
-      uB: { value: new THREE.Color("#E3E5E8") },
-      uBase: { value: new THREE.Color("#ECEAE4") },
-    }),
-    []
-  );
-
-  useFrame((state) => {
-    const m = mat.current;
-    if (!m) return;
-    const s = st.current;
-    m.uniforms.uTime.value = state.clock.elapsedTime;
-    m.uniforms.uAsp.value = s.asp;
-    const pf = clamp(s.projF, 0, hues.length - 1);
-    const i0 = Math.floor(pf);
-    const h = lerp(hues[i0], hues[Math.min(i0 + 1, hues.length - 1)], pf - i0) / 360;
-    // projects: the navy takes a faint tint of each project colour
-    const pA = new THREE.Color(0xE6E3DC).lerp(new THREE.Color().setHSL(((h % 1) + 1) % 1, 0.3, 0.84), 0.4).getHex();
-    // [T, colour A, colour B]
-    const keys: [number, number, number][] = [
-      [0, 0xE6E3DC, 0xE3E5E8],
-      [1, 0xE5E2DA, 0xE7E4DE],
-      [1.8, 0xE2E5E7, 0xE6E3DC],
-      [3, 0xE2E5E7, 0xE6E3DC],
-      [3.4, 0xE6E3DC, 0xE3E5E8],
-      [3.95, pA, 0xE6E3DC],
-      [5, pA, 0xE6E3DC],
-      [5.4, 0xE6E3DC, 0xE3E5E8],
-      [5.9, 0xE4E6E2, 0xE6E3DC],
-      [6.35, 0xE4E6E2, 0xE6E3DC],
-      [6.8, 0xE7E3DC, 0xE3E5E8],
-    ];
-    const T = s.T;
-    let a = keys[keys.length - 1][1], b = keys[keys.length - 1][2];
-    for (let i = 0; i < keys.length - 1; i++) {
-      if (T <= keys[i + 1][0]) {
-        const k = clamp((T - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
-        a = k0.set(keys[i][1]).lerp(k1.set(keys[i + 1][1]), k).getHex();
-        b = k0.set(keys[i][2]).lerp(k1.set(keys[i + 1][2]), k).getHex();
-        break;
-      }
-    }
-    m.uniforms.uA.value.lerp(tA.set(a), 0.05);
-    m.uniforms.uB.value.lerp(tB.set(b), 0.05);
-  });
-
-  return (
-    <mesh frustumCulled={false} renderOrder={-10}>
-      <planeGeometry args={[2, 2]} />
-      <shaderMaterial ref={mat} vertexShader={BG_VERT} fragmentShader={BG_FRAG} uniforms={uniforms} depthWrite={false} depthTest={false} />
-    </mesh>
   );
 }
 
@@ -703,141 +606,41 @@ function Stack({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
   );
 }
 
-/* ---------------- the particle field (tunnel → nebula → ring) ---------------- */
-
-const VERT = /* glsl */ `
-uniform float uTime; uniform float uMorph; uniform float uPx; uniform vec3 uRingC; uniform float uGlow;
-attribute vec3 aRing; attribute float aSeed; attribute float aIsRing;
-varying float vA;
-void main(){
-  vec3 p = position;
-  float ang = uTime * 0.025 * (0.4 + aSeed);
-  float c = cos(ang), s = sin(ang);
-  p.xy = mat2(c, -s, s, c) * p.xy;
-  float ra = uTime * 0.18;
-  float c2 = cos(ra), s2 = sin(ra);
-  vec3 r = uRingC + vec3(mat2(c2, -s2, s2, c2) * aRing.xy, aRing.z);
-  vec3 fp = mix(p, r, uMorph * aIsRing);
-  vec4 mv = modelViewMatrix * vec4(fp, 1.0);
-  gl_Position = projectionMatrix * mv;
-  float d = -mv.z;
-  gl_PointSize = uPx * (0.55 + aSeed) * (7.0 / max(d, 0.5));
-  vA = smoothstep(55.0, 9.0, d) * smoothstep(0.3, 2.0, d) * mix(uGlow, 1.0, uMorph * aIsRing);
-}`;
-const FRAG = /* glsl */ `
-uniform vec3 uColor; varying float vA;
-void main(){
-  vec2 q = gl_PointCoord - 0.5;
-  float m = smoothstep(0.5, 0.0, length(q));
-  gl_FragColor = vec4(uColor, m * vA * 0.75);
-  #include <colorspace_fragment>
-}`;
-
-function Particles({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
-  const mat = useRef<THREE.ShaderMaterial>(null);
-  const { gl } = useThree();
-  const col = useMemo(() => new THREE.Color(), []);
-  const tmp = useMemo(() => new THREE.Color(), []);
-  const hues = useMemo(() => c.featured.map((p) => p.hue), [c]);
-
-  const geo = useMemo(() => {
-    const n = typeof window !== "undefined" && window.innerWidth < 760 ? 1300 : 2400;
-    const pos = new Float32Array(n * 3);
-    const ring = new Float32Array(n * 3);
-    const seed = new Float32Array(n);
-    const isRing = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      const z = 6 - Math.random() * 62;
-      const r = 1.6 + Math.pow(Math.random(), 0.7) * 8;
-      const a = Math.random() * Math.PI * 2;
-      pos[i * 3] = Math.cos(a) * r;
-      pos[i * 3 + 1] = Math.sin(a) * r * 0.75;
-      pos[i * 3 + 2] = z;
-      seed[i] = Math.random();
-      const on = i % 3 === 0 ? 1 : 0;
-      isRing[i] = on;
-      const ra = Math.random() * Math.PI * 2;
-      const rr2 = 1.35 + (Math.random() - 0.5) * 0.22;
-      ring[i * 3] = Math.cos(ra) * rr2;
-      ring[i * 3 + 1] = Math.sin(ra) * rr2;
-      ring[i * 3 + 2] = (Math.random() - 0.5) * 0.25;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setAttribute("aRing", new THREE.BufferAttribute(ring, 3));
-    g.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
-    g.setAttribute("aIsRing", new THREE.BufferAttribute(isRing, 1));
-    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, -25), 80);
-    return g;
-  }, []);
-
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uMorph: { value: 0 },
-      uGlow: { value: 0.3 },
-      uPx: { value: 2.2 * Math.min(1.5, typeof window !== "undefined" ? window.devicePixelRatio : 1) },
-      uRingC: { value: new THREE.Vector3(0, 0, RING_Z) },
-      uColor: { value: new THREE.Color("#1F2A44") },
-    }),
-    []
-  );
-
-  useFrame((state) => {
-    const m = mat.current;
-    if (!m) return;
-    const s = st.current;
-    const T = s.T;
-    m.uniforms.uTime.value = state.clock.elapsedTime;
-    m.uniforms.uMorph.value = smooth(6.05, 6.95, T);
-    m.uniforms.uGlow.value = 0.18 + 0.82 * smooth(0.55, 1.0, T) * (1 - smooth(2.0, 2.6, T));
-    const vwR = 2 * 6 * TAN * s.asp;
-    m.uniforms.uRingC.value.set(s.mobile ? 0 : s.sign * vwR * 0.25, s.mobile ? 0.95 : 0.1, RING_Z);
-    m.uniforms.uPx.value = 2.7 * gl.getPixelRatio();
-
-    // colour by chapter; projects take each project's hue
-    const pf = clamp(s.projF, 0, hues.length - 1);
-    const i0 = Math.floor(pf);
-    const h = lerp(hues[i0], hues[Math.min(i0 + 1, hues.length - 1)], pf - i0);
-    const proj = tmp.setHSL(((h % 360) + 360) % 360 / 360, 0.35, 0.35).getHex();
-    const keys: [number, number][] = [
-      [0, 0x1F2A44], [1, 0x1F2A44], [1.8, 0x1F2A44], [3, 0x1F2A44], [3.4, 0x1F2A44],
-      [3.95, proj], [5, proj], [5.4, 0x1F2A44], [5.9, 0x1F2A44], [6.35, 0x1F2A44], [6.8, 0xA8865A],
-    ];
-    let target = keys[keys.length - 1][1];
-    for (let i = 0; i < keys.length - 1; i++) {
-      if (T <= keys[i + 1][0]) {
-        const k = clamp((T - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
-        target = col.set(keys[i][1]).lerp(tmp.set(keys[i + 1][1]), k).getHex();
-        break;
-      }
-    }
-    m.uniforms.uColor.value.lerp(tmp.set(target), 0.08);
-  });
-
-  return (
-    <points geometry={geo} frustumCulled={false}>
-      <shaderMaterial ref={mat} vertexShader={VERT} fragmentShader={FRAG} uniforms={uniforms} transparent depthWrite={false} blending={THREE.NormalBlending} />
-    </points>
-  );
-}
-
 /* ---------------- the canvas ---------------- */
 
 export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) {
   const [on, setOn] = useState(false);
   const [ready, setReady] = useState(false);
+  const [active, setActive] = useState(true);
   const st = useRef<State>({ T: 0, stepF: 0, projF: 0, asp: 1.6, mobile: false, sign: dir === "rtl" ? -1 : 1 });
 
   useEffect(() => {
     setOn(document.documentElement.getAttribute("data-scene") === "on");
   }, []);
 
+  // Nothing is drawn after the anatomy section, so stop rendering there entirely.
+  useEffect(() => {
+    if (!on) return;
+    const check = () => {
+      const el = document.getElementById("skills");
+      const end = el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
+      setActive(window.scrollY < end + 150);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [on]);
+
   if (!on) return null;
   return (
-    <div className={`journey ${ready ? "journey-ready" : ""}`} aria-hidden="true">
+    <div className={`journey ${ready ? "journey-ready" : ""} ${active ? "" : "journey-idle"}`} aria-hidden="true">
       <Canvas
-        dpr={[1, 1.5]}
+        frameloop={active ? "always" : "never"}
+        dpr={[1, 1.25]}
         camera={{ position: [0, 0, 9.5], fov: 36, near: 0.1, far: 80 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         eventSource={typeof document !== "undefined" ? document.body : undefined}
@@ -849,8 +652,6 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
         <ambientLight intensity={0.4} />
         <directionalLight position={[3, 4, 5]} intensity={2.2} color="#f2e6cf" />
         <directionalLight position={[-4, -1, 3]} intensity={1.2} color="#9fb6cc" />
-        <Backdrop st={st} c={c} />
-        <Particles st={st} c={c} />
         <Network st={st} c={c} />
         <Stack st={st} c={c} />
       </Canvas>
