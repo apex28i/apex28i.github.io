@@ -85,7 +85,7 @@
         "Docker",
         "Google Cloud"
       ],
-      "hue": 268,
+      "hue": 32,
       "alt": "مبيعاتي",
       "logo": "/logos/mabiaati.png",
       "tile": "fill"
@@ -110,7 +110,7 @@
         "OpenAPI",
         "Finon payments"
       ],
-      "hue": 192,
+      "hue": 208,
       "alt": "درهم بوكس",
       "logo": "/logos/darahim-box.png",
       "tile": "light"
@@ -134,7 +134,7 @@
         "Next.js",
         "REST APIs"
       ],
-      "hue": 330,
+      "hue": 350,
       "alt": "",
       "logo": "/logos/glambox.png",
       "tile": "fill"
@@ -159,7 +159,7 @@
         "Docker",
         "Tauri"
       ],
-      "hue": 38,
+      "hue": 150,
       "alt": "رف",
       "logo": "/logos/raf.png",
       "tile": "fill"
