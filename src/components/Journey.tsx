@@ -555,9 +555,9 @@ function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) 
     () => ({
       uTime: { value: 0 },
       uAsp: { value: 1.6 },
-      uA: { value: new THREE.Color("#F1EFEA") },
-      uB: { value: new THREE.Color("#EEF0F3") },
-      uBase: { value: new THREE.Color("#FAFAF8") },
+      uA: { value: new THREE.Color("#E6E3DC") },
+      uB: { value: new THREE.Color("#E3E5E8") },
+      uBase: { value: new THREE.Color("#ECEAE4") },
     }),
     []
   );
@@ -572,20 +572,20 @@ function Backdrop({ st, c }: { st: React.MutableRefObject<State>; c: Content }) 
     const i0 = Math.floor(pf);
     const h = lerp(hues[i0], hues[Math.min(i0 + 1, hues.length - 1)], pf - i0) / 360;
     // projects: the navy takes a faint tint of each project colour
-    const pA = new THREE.Color(0xF1EFEA).lerp(new THREE.Color().setHSL(((h % 1) + 1) % 1, 0.35, 0.88), 0.45).getHex();
+    const pA = new THREE.Color(0xE6E3DC).lerp(new THREE.Color().setHSL(((h % 1) + 1) % 1, 0.3, 0.84), 0.4).getHex();
     // [T, colour A, colour B]
     const keys: [number, number, number][] = [
-      [0, 0xF1EFEA, 0xEEF0F3],
-      [1, 0xEFEDE7, 0xF2F0EB],
-      [1.8, 0xEDF0F2, 0xF1EFEA],
-      [3, 0xEDF0F2, 0xF1EFEA],
-      [3.4, 0xF1EFEA, 0xEEF0F3],
-      [3.95, pA, 0xF1EFEA],
-      [5, pA, 0xF1EFEA],
-      [5.4, 0xF1EFEA, 0xEEF0F3],
-      [5.9, 0xEFF1EE, 0xF1EFEA],
-      [6.35, 0xEFF1EE, 0xF1EFEA],
-      [6.8, 0xF2EFE9, 0xEEF0F3],
+      [0, 0xE6E3DC, 0xE3E5E8],
+      [1, 0xE5E2DA, 0xE7E4DE],
+      [1.8, 0xE2E5E7, 0xE6E3DC],
+      [3, 0xE2E5E7, 0xE6E3DC],
+      [3.4, 0xE6E3DC, 0xE3E5E8],
+      [3.95, pA, 0xE6E3DC],
+      [5, pA, 0xE6E3DC],
+      [5.4, 0xE6E3DC, 0xE3E5E8],
+      [5.9, 0xE4E6E2, 0xE6E3DC],
+      [6.35, 0xE4E6E2, 0xE6E3DC],
+      [6.8, 0xE7E3DC, 0xE3E5E8],
     ];
     const T = s.T;
     let a = keys[keys.length - 1][1], b = keys[keys.length - 1][2];
