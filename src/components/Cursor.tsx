@@ -31,7 +31,7 @@ export default function Cursor() {
       const t = e.target as HTMLElement;
       const c = el.current;
       if (c) {
-        const text = !!t.closest?.("input, textarea");
+        const text = !!t.closest?.("input, textarea, .bot"); // Koki shows the native grab hand instead
         c.classList.toggle("is-hidden", text);
         c.classList.toggle("is-hover", !text && !!t.closest?.("a, button, [data-cursor], label"));
       }

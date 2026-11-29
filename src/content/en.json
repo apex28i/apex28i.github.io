@@ -600,19 +600,29 @@
     },
     "companies": "Experience at",
     "bot": {
-      "label": "Bit, the site robot. Opens the command menu",
-      "hi": "Hi, I'm Bit 👋 Click me to jump anywhere.",
-      "hint": "Click me for shortcuts, or press ⌘K.",
+      "label": "Koki, the site robot. Tap for a trick, drag to move him",
+      "hi": "Hi! I'm Koki 👋 Koki10 to my friends.",
+      "hint": "Tap me for a trick, or drag me anywhere!",
       "experience": "Here's where Zuhair has worked.",
       "about": "Meet the human behind the code.",
       "anatomy": "This is how he builds, step by step.",
       "skills": "His toolbox. Mine is just a screwdriver.",
       "projects": "Pick a product to look inside.",
-      "contact": "Say hello. I'll keep the line open.",
+      "contact": "Say hello! I'll dance while you type 💃",
       "copied": "Copied! Paste it into your mail app.",
       "cv": "CV downloading. Good choice!",
       "whoa": "Whoa, slow down!",
-      "wake": "I'm awake! I'm awake!"
+      "wake": "I'm awake! I'm awake!",
+      "love": "Aww, I like you too 🥰",
+      "grab": "Wheee! 🎢",
+      "drop": "Thanks for the ride!",
+      "taps": [
+        "Watch this! 💃",
+        "Hehe, that tickles!",
+        "Beep boop ♪",
+        "Backflip time!",
+        "Again? OK!"
+      ]
     }
   }
 }
