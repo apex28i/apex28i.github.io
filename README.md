@@ -5,9 +5,9 @@ Live at https://apex28i.github.io/ (English) and https://apex28i.github.io/ar/ (
 
 **Stack:** Next.js 15 (static export), React 19, TypeScript, plain CSS, pdfkit for the CV. No animation or 3D libraries.
 
-**Design (Volume IV, "The Monograph"):** the portfolio is laid out as a printed book: a black cover with the contents, then chapters on ivory paper with Roman numerals, a running head, project "plates" with a hallmark seal, a specification table and an engraved figure, a catalogue table for further work, and a colophon. The only continuous motion is the slowly turning seal on the cover.
+**Design (v5, Bento):** a light grey canvas of white tiles in a 12-column grid, with one black tile and one signal-orange accent. Tiles: name, positioning, contact, the ten product icons, about, four project tiles (logo, product type, lead, architecture figure, expandable capabilities, stack), more products, stack, how I build, experience, links, and a large contact tile. Motion is limited to a small lift on hover.
 
-The previous animated design (3D journey) is kept on the `archive/v3-cinematic-journey` branch.
+Earlier designs are kept on branches: `v4-monograph` (book layout) and `archive/v3-cinematic-journey` (3D journey).
 
 ## Setup
 
@@ -40,15 +40,13 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 
 | Piece | File |
 | --- | --- |
-| Page assembly and all chapters (both languages) | `src/components/Site.tsx` |
-| Cover with contents | `src/components/Cover.tsx` |
-| Running head (current chapter) | `src/components/RunningHead.tsx` |
-| Chapter opener | `src/components/Chapter.tsx` |
-| Hallmark seal | `src/components/Seal.tsx` |
+| Page and all tiles (both languages) | `src/components/Site.tsx` |
 | Architecture figures | `src/components/Diagrams.tsx` |
+| Copy-email button (the only client component) | `src/components/CopyEmail.tsx` |
+| Styles | `src/app/globals.css` |
 | CV generator | `scripts/generate-cv.mjs` |
 
-A tiny script in `src/app/layout.tsx` sets `lang`/`dir` for `/ar` before first paint. Everything else is static HTML and CSS; the only client-side code is the running head and the copy-email button.
+A tiny script in `src/app/layout.tsx` sets `lang`/`dir` for `/ar` before first paint. Capabilities use native `<details>`, so no JavaScript is needed to open them.
 
 ## Notes
 

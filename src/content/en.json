@@ -629,5 +629,35 @@
     "edition": "English edition",
     "otherEdition": "النسخة العربية",
     "top": "Back to the cover"
+  },
+  "bento": {
+    "nav": {
+      "work": "Work",
+      "stack": "Stack",
+      "experience": "Experience",
+      "contact": "Contact"
+    },
+    "available": "Available for work",
+    "viewWork": "View work",
+    "cv": "Download CV",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "productsTitle": "10 products",
+    "productsSub": "Mobile apps, APIs and dashboards across commerce, logistics, retail, education and bookings.",
+    "work": "Selected work",
+    "workSub": "Four products with several user roles, real money flows and third-party integrations.",
+    "specs": "Capabilities",
+    "more": "More products",
+    "stack": "Stack",
+    "method": "How I build",
+    "methodSub": "One request, seven layers.",
+    "experience": "Experience",
+    "about": "About",
+    "languages": "Languages",
+    "contactTitle": "Let's build something solid.",
+    "contactLead": "Open to professional opportunities. Email is the fastest way to reach me.",
+    "elsewhere": "Elsewhere",
+    "phone": "Phone",
+    "footer": "Designed and built by Zuhair Saleh"
   }
 }

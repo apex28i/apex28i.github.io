@@ -1,27 +1,24 @@
 import { content, dirOf, type Locale } from "@/content";
-import RunningHead from "./RunningHead";
-import Cover, { type Toc } from "./Cover";
-import Chapter from "./Chapter";
-import Seal from "./Seal";
 import CopyEmail from "./CopyEmail";
 import { diagramFor } from "./Diagrams";
-import { roman, pad } from "./roman";
+import { pad } from "./roman";
+
+function Logo({ src, light, name, size = 44 }: { src: string; light: boolean; name: string; size?: number }) {
+  return (
+    <span className={`logo ${light ? "logo-light" : ""}`} style={{ width: size, height: size }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={`${name} logo`} width={size} height={size} loading="lazy" decoding="async" />
+    </span>
+  );
+}
 
 export default function Site({ locale }: { locale: Locale }) {
   const c = content[locale];
-  const m = c.mono;
-  const ch = m.chapters;
-  const dir = dirOf(locale);
-  const toc: Toc = [
-    { id: "profile", n: 1, title: ch.profile },
-    { id: "method", n: 2, title: ch.method },
-    { id: "works", n: 3, title: ch.works },
-    { id: "catalogue", n: 4, title: ch.catalogue },
-    { id: "instruments", n: 5, title: ch.instruments },
-    { id: "positions", n: 6, title: ch.positions },
-    { id: "correspondence", n: 7, title: ch.correspondence },
-  ];
+  const b = c.bento;
   const k = c.contact;
+  const dir = dirOf(locale);
+  const all = [...c.featured, ...c.other];
+  const apps = c.phoneApps.map(([id, label]) => ({ id, label, p: all.find((x) => x.id === id)! }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -33,183 +30,202 @@ export default function Site({ locale }: { locale: Locale }) {
     sameAs: [k.github, k.linkedin],
     knowsAbout: c.skills.flatMap((s) => s.items),
   };
-  const latin = (p: { name: string; alt: string }) => (locale === "ar" ? p.alt || p.name : p.name);
 
   return (
     <div className="site" dir={dir} lang={locale}>
-      <a className="skip" href="#profile">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
-      <RunningHead c={c} />
-      <main>
-        <Cover c={c} toc={toc} />
+      <a className="skip" href="#work">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
 
-        <div className="pages">
-          {/* I. Profile */}
-          <Chapter id="profile" n={1} title={ch.profile}>
-            <div className="profile">
-              <p className="profile-statement">{c.statement}</p>
-              <aside className="profile-side">
-                <dl className="facts">
-                  {c.ui.about.facts.map(([a, b]) => (
-                    <div key={a}><dt>{a}</dt><dd>{b}</dd></div>
-                  ))}
-                  <div>
-                    <dt>{m.profileLang}</dt>
-                    <dd>{c.languages.map((l) => `${l.name} (${l.level})`).join(" · ")}</dd>
-                  </div>
-                </dl>
-              </aside>
-            </div>
-          </Chapter>
-
-          {/* II. Method */}
-          <Chapter id="method" n={2} title={ch.method} intro={m.methodIntro}>
-            <ol className="method">
-              {c.anatomy.map((s, i) => (
-                <li key={s.label}>
-                  <span className="method-n">{pad(i + 1)}</span>
-                  <h3 className="method-l">{s.label}</h3>
-                  <p className="method-t">{s.title}</p>
-                  <p className="method-x">{s.text}</p>
-                  <p className="method-tags" dir="ltr">{s.tags.join(" · ")}</p>
-                </li>
-              ))}
-            </ol>
-          </Chapter>
-
-          {/* III. Selected works */}
-          <Chapter id="works" n={3} title={ch.works} intro={m.worksIntro}>
-            <div className="plates">
-              {c.featured.map((p, i) => {
-                const d = diagramFor(p.id, c.dg);
-                return (
-                  <article key={p.id} className="plate" style={{ ["--hue" as string]: p.hue }}>
-                    <div className="plate-side">
-                      <p className="plate-no">{m.plate} {roman(i + 1)}</p>
-                      <Seal ring={`${latin(p).toUpperCase()} · SELECTED WORK · MMXXVI · `} size={150} id={`seal-${p.id}`}>
-                        <span className={`seal-logo ${p.tile === "light" ? "is-light" : ""}`}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={p.logo} alt={`${p.name} logo`} width={60} height={60} loading="lazy" decoding="async" />
-                        </span>
-                      </Seal>
-                    </div>
-
-                    <div className="plate-main">
-                      <p className="plate-kind">{p.kind}</p>
-                      <h3 className="plate-name">
-                        {p.name}
-                        {p.alt && <span className="plate-alt">{p.alt}</span>}
-                      </h3>
-                      <blockquote className="plate-lead">{p.lead}</blockquote>
-                      <p className="plate-sum">{p.summary}</p>
-                      <dl className="spec">
-                        <div><dt>{m.spec.discipline}</dt><dd>{p.kind}</dd></div>
-                        <div><dt>{m.spec.stack}</dt><dd dir="ltr" className="spec-stack">{p.stack.join(" · ")}</dd></div>
-                        <div>
-                          <dt>{m.spec.capabilities}</dt>
-                          <dd>
-                            <ol className="spec-caps">
-                              {p.capabilities.map((x) => <li key={x}>{x}</li>)}
-                            </ol>
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
-
-                    <figure className="fig">
-                      {d.node}
-                      <figcaption><span>{m.fig} {roman(i + 1)}</span> {d.caption}</figcaption>
-                    </figure>
-                  </article>
-                );
-              })}
-            </div>
-          </Chapter>
-
-          {/* IV. Further work */}
-          <Chapter id="catalogue" n={4} title={ch.catalogue}>
-            <table className="cat">
-              <thead>
-                <tr>
-                  <th scope="col">{m.cat.no}</th>
-                  <th scope="col">{m.cat.work}</th>
-                  <th scope="col">{m.cat.discipline}</th>
-                  <th scope="col">{m.cat.stack}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.other.map((p, i) => (
-                  <tr key={p.id}>
-                    <td className="cat-no">{pad(i + 1)}</td>
-                    <td>
-                      <div className="cat-work">
-                      <span className={`cat-logo ${p.tile === "light" ? "is-light" : ""}`}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.logo} alt="" width={40} height={40} loading="lazy" decoding="async" />
-                      </span>
-                      <span>
-                        <span className="cat-name">{p.name}{p.alt && <span className="cat-alt">{p.alt}</span>}</span>
-                        <span className="cat-sum">{p.summary}</span>
-                      </span>
-                      </div>
-                    </td>
-                    <td className="cat-kind">{p.kind}</td>
-                    <td className="cat-stack" dir="ltr">{p.stack.join(" · ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Chapter>
-
-          {/* V. Instruments */}
-          <Chapter id="instruments" n={5} title={ch.instruments}>
-            <div className="inst">
-              {c.skills.map((g) => (
-                <div key={g.group} className="inst-g">
-                  <h3>{g.group}</h3>
-                  <ul dir="ltr">
-                    {g.items.map((s) => <li key={s}>{s}</li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </Chapter>
-
-          {/* VI. Positions */}
-          <Chapter id="positions" n={6} title={ch.positions}>
-            <ol className="pos">
-              {c.experience.map((e, i) => (
-                <li key={e.company}>
-                  <span className="pos-n">{pad(i + 1)}</span>
-                  <span className="pos-co">{e.company}</span>
-                  <span className="pos-role">{e.role}</span>
-                </li>
-              ))}
-            </ol>
-          </Chapter>
-
-          {/* VII. Correspondence */}
-          <Chapter id="correspondence" n={7} title={ch.correspondence} className="corr">
-            <p className="corr-title">{m.corrTitle}</p>
-            <p className="corr-lead">{m.corrLead}</p>
-            <a className="corr-mail" href={`mailto:${k.email}`} dir="ltr">{k.email}</a>
-            <dl className="corr-list">
-              <div><dt>{c.ui.contact.phone}</dt><dd><a href={`tel:${k.phone}`} dir="ltr">{k.phoneDisplay}</a></dd></div>
-              <div><dt>GitHub</dt><dd><a href={k.github} target="_blank" rel="noopener noreferrer" dir="ltr">github.com/apex28i</a></dd></div>
-              <div><dt>LinkedIn</dt><dd><a href={k.linkedin} target="_blank" rel="noopener noreferrer" dir="ltr">linkedin.com/in/apex28dev</a></dd></div>
-            </dl>
-            <div className="corr-actions">
-              <a className="btn btn-ink" href="/Zuhair-Saleh-CV.pdf" download>{m.dossier}</a>
-              <CopyEmail email={k.email} label={c.ui.contact.copy} done={c.ui.contact.copied} />
-            </div>
-          </Chapter>
-
-          <footer className="colophon">
-            <p className="colophon-h">{m.colophon}</p>
-            <p>{m.colophonText}</p>
-            <p className="colophon-end">© {m.year} {c.name} · <a href={c.ui.nav.langHref}>{m.otherEdition}</a> · <a href="#cover">{m.top} ↑</a></p>
-          </footer>
+      <header className="bar">
+        <a href="#top" className="bar-name">
+          <span className="bar-mark" aria-hidden="true">ZS</span>
+          <span>{c.name}</span>
+        </a>
+        <nav className="bar-links" aria-label="Primary">
+          <a href="#work">{b.nav.work}</a>
+          <a href="#stack">{b.nav.stack}</a>
+          <a href="#experience">{b.nav.experience}</a>
+          <a href="#contact">{b.nav.contact}</a>
+        </nav>
+        <div className="bar-end">
+          <a className="bar-lang" href={c.ui.nav.langHref} hrefLang={c.ui.nav.langHref === "/" ? "en" : "ar"}>{c.ui.nav.lang}</a>
+          <a className="pill-btn" href="/Zuhair-Saleh-CV.pdf" download>{b.cv}</a>
         </div>
+      </header>
+
+      <main className="grid" id="top">
+        {/* ---------- intro band ---------- */}
+        <section className="tile hero" aria-label={c.name}>
+          <span className="tag"><i className="dot" />{b.available}</span>
+          <h1 className="hero-name" dir="ltr">Zuhair<br />Saleh</h1>
+          <p className="hero-title">{c.title}</p>
+          <p className="hero-tag">{c.tagline}</p>
+          <div className="hero-cta">
+            <a className="btn btn-accent" href="#work">{b.viewWork}</a>
+            <a className="btn btn-plain" href="/Zuhair-Saleh-CV.pdf" download>{b.cv}</a>
+          </div>
+        </section>
+
+        <section className="tile t-accent" aria-label={c.positioning}>
+          <p className="big-pos">{c.positioning}</p>
+          <p className="pos-stack" dir="ltr">Flutter · NestJS · Node.js · PostgreSQL</p>
+        </section>
+
+        <section className="tile t-dark t-reach" aria-label={b.nav.contact}>
+          <p className="label">{b.nav.contact}</p>
+          <a className="reach-mail" href={`mailto:${k.email}`} dir="ltr">{k.email}</a>
+          <CopyEmail email={k.email} label={b.copy} done={b.copied} />
+        </section>
+
+        <section className="tile apps" aria-label={b.productsTitle}>
+          <div className="apps-head">
+            <h2 className="tile-title">{b.productsTitle}</h2>
+            <p className="muted">{b.productsSub}</p>
+          </div>
+          <ul className="apps-grid">
+            {apps.map((a) => (
+              <li key={a.id}>
+                <Logo src={a.p.logo} light={a.p.tile === "light"} name={a.p.name} size={56} />
+                <span>{a.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="tile about" aria-labelledby="about-t">
+          <p className="label" id="about-t">{b.about}</p>
+          <p className="about-text">{c.statement}</p>
+          <dl className="about-facts">
+            {c.ui.about.facts.map(([x, y]) => (
+              <div key={x}><dt>{x}</dt><dd>{y}</dd></div>
+            ))}
+            <div><dt>{b.languages}</dt><dd>{c.languages.map((l) => `${l.name} · ${l.level}`).join(" / ")}</dd></div>
+          </dl>
+        </section>
+
+        {/* ---------- selected work ---------- */}
+        <header className="band" id="work">
+          <h2>{b.work}</h2>
+          <p className="muted">{b.workSub}</p>
+        </header>
+
+        {c.featured.map((p, i) => {
+          const d = diagramFor(p.id, c.dg);
+          return (
+            <article key={p.id} className={`tile proj proj-${i}`} style={{ ["--hue" as string]: p.hue }}>
+              <div className="proj-head">
+                <Logo src={p.logo} light={p.tile === "light"} name={p.name} size={52} />
+                <div className="proj-id">
+                  <h3>{p.name}{p.alt && <span className="alt">{p.alt}</span>}</h3>
+                  <span className="pill">{p.kind}</span>
+                </div>
+                <span className="proj-no">{pad(i + 1)}</span>
+              </div>
+              <p className="proj-lead">{p.lead}</p>
+              <p className="proj-sum">{p.summary}</p>
+              <figure className="proj-fig">
+                {d.node}
+                <figcaption>{d.caption}</figcaption>
+              </figure>
+              <details className="caps">
+                <summary>{b.specs} <span className="caps-n">{p.capabilities.length}</span><i aria-hidden="true" /></summary>
+                <ol>
+                  {p.capabilities.map((x) => <li key={x}>{x}</li>)}
+                </ol>
+              </details>
+              <ul className="chips" dir="ltr" aria-label={`${p.name} ${c.ui.projects.tech}`}>
+                {p.stack.map((s) => <li key={s}>{s}</li>)}
+              </ul>
+            </article>
+          );
+        })}
+
+        {/* ---------- more, stack, method ---------- */}
+        <section className="tile more" aria-labelledby="more-t">
+          <h2 className="tile-title" id="more-t">{b.more}</h2>
+          <ul className="more-list">
+            {c.other.map((p) => (
+              <li key={p.id}>
+                <Logo src={p.logo} light={p.tile === "light"} name={p.name} size={44} />
+                <div className="more-txt">
+                  <p className="more-name">{p.name}{p.alt && <span className="alt">{p.alt}</span>}</p>
+                  <p className="more-sum">{p.summary}</p>
+                </div>
+                <span className="pill pill-soft">{p.kind}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="tile stack" id="stack" aria-labelledby="stack-t">
+          <h2 className="tile-title" id="stack-t">{b.stack}</h2>
+          <div className="stack-groups">
+            {c.skills.map((g) => (
+              <div key={g.group}>
+                <p className="label">{g.group}</p>
+                <ul className="chips chips-lg" dir="ltr">
+                  {g.items.map((s) => <li key={s}>{s}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="tile method" aria-labelledby="method-t">
+          <div className="method-head">
+            <h2 className="tile-title" id="method-t">{b.method}</h2>
+            <p className="muted">{b.methodSub}</p>
+          </div>
+          <ol className="method-steps">
+            {c.anatomy.map((s, i) => (
+              <li key={s.label}>
+                <span className="step-n">{pad(i + 1)}</span>
+                <p className="step-l">{s.label}</p>
+                <p className="step-t">{s.title}</p>
+                <p className="step-tags" dir="ltr">{s.tags.slice(0, 3).join(" · ")}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ---------- experience & contact ---------- */}
+        <section className="tile exp" id="experience" aria-labelledby="exp-t">
+          <h2 className="tile-title" id="exp-t">{b.experience}</h2>
+          <ol className="exp-list">
+            {c.experience.map((e, i) => (
+              <li key={e.company}>
+                <span className="exp-n">{pad(i + 1)}</span>
+                <span className="exp-co">{e.company}</span>
+                <span className="exp-role">{e.role}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="tile links" aria-labelledby="links-t">
+          <h2 className="tile-title" id="links-t">{b.elsewhere}</h2>
+          <ul className="link-list">
+            <li><a href={k.github} target="_blank" rel="noopener noreferrer"><span>GitHub</span><span dir="ltr">apex28i</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href={k.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span dir="ltr">apex28dev</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href={`tel:${k.phone}`}><span>{b.phone}</span><span dir="ltr">{k.phoneDisplay}</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href={c.ui.nav.langHref}><span>{c.ui.nav.langName}</span><span>{c.ui.nav.lang}</span><i aria-hidden="true">↗</i></a></li>
+          </ul>
+        </section>
+
+        <section className="tile t-dark contact" id="contact" aria-labelledby="contact-t">
+          <h2 className="contact-title" id="contact-t">{b.contactTitle}</h2>
+          <p className="contact-lead">{b.contactLead}</p>
+          <a className="contact-mail" href={`mailto:${k.email}`} dir="ltr">{k.email}</a>
+          <div className="hero-cta">
+            <a className="btn btn-accent" href={`mailto:${k.email}`}>{b.nav.contact}</a>
+            <a className="btn btn-ghost" href="/Zuhair-Saleh-CV.pdf" download>{b.cv}</a>
+          </div>
+        </section>
       </main>
+
+      <footer className="foot">
+        <span>© 2026 {c.name}</span>
+        <span>{b.footer}</span>
+      </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );
