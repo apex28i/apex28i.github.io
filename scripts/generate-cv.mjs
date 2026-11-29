@@ -1,4 +1,4 @@
-// Generates public/Apex-CV.pdf from src/content/data.json.
+// Generates public/Apex-CV.pdf from src/content/en.json.
 // Plain text, standard fonts, single column: built to be read by ATS parsers.
 import PDFDocument from "pdfkit";
 import fs from "node:fs";
@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const data = JSON.parse(fs.readFileSync(path.join(root, "src/content/data.json"), "utf8"));
+const data = JSON.parse(fs.readFileSync(path.join(root, "src/content/en.json"), "utf8"));
 const out = path.join(root, "public/Apex-CV.pdf");
 
 const INK = "#111111";

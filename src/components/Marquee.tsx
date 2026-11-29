@@ -1,11 +1,11 @@
-import data from "@/content/data.json";
+import type { Content } from "@/content";
 
-export default function Marquee() {
-  const items = Array.from(new Set(data.skills.flatMap((s) => s.items)));
+export default function Marquee({ c }: { c: Content }) {
+  const items = Array.from(new Set(c.skills.flatMap((s) => s.items)));
   const half = Math.ceil(items.length / 2);
   const rows = [items.slice(0, half), items.slice(half).concat(items.slice(0, 2))];
   return (
-    <div className="marquee" aria-hidden="true">
+    <div className="marquee" aria-hidden="true" dir="ltr">
       {rows.map((row, r) => (
         <div key={r} className={`marquee-row ${r === 1 ? "rev" : ""}`}>
           <div className="marquee-track">

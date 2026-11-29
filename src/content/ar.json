@@ -1,0 +1,644 @@
+{
+  "name": "Apex",
+  "title": "مطوّر برمجيات Full-Stack",
+  "positioning": "موبايل + باك إند",
+  "tagline": "أبني تطبيقات الموبايل وأنظمة الباك إند، بخبرة تمتد عبر تطوير المنتجات والـ APIs وقواعد البيانات والتكاملات ومسارات النشر.",
+  "about": [
+    "مطوّر برمجيات Full-Stack أركّز على الموبايل والباك إند.",
+    "أعمالي تمتد عبر التجارة والنقل وإدارة المحلات والتعليم والحجوزات."
+  ],
+  "contact": {
+    "email": "Hamzelongo32wz@gmail.com",
+    "phone": "+9647763720852",
+    "phoneDisplay": "+964 776 372 0852",
+    "github": "https://github.com/apex28i",
+    "linkedin": "https://www.linkedin.com/in/apex28dev"
+  },
+  "skills": [
+    {
+      "group": "الموبايل",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Kotlin",
+        "Swift"
+      ]
+    },
+    {
+      "group": "اللغات",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "group": "الباك إند",
+      "items": [
+        "Node.js",
+        "NestJS"
+      ]
+    },
+    {
+      "group": "قواعد البيانات",
+      "items": [
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "group": "السحابة والنشر",
+      "items": [
+        "Firebase",
+        "Docker",
+        "CI/CD"
+      ]
+    },
+    {
+      "group": "الـ APIs والتعاون",
+      "items": [
+        "REST APIs",
+        "GraphQL",
+        "Git"
+      ]
+    }
+  ],
+  "featured": [
+    {
+      "id": "mabiaati",
+      "name": "مبيعاتي",
+      "lead": "منصة واحدة للمبيعات والعمولات وحركة الأموال.",
+      "summary": "منصة تجارة جملة وتجزئة تربط التجّار والمسوّقين والموردين، وتدعم بيع المنتجات والعمولات والأرباح والمحافظ وطلبات السحب والإحالات.",
+      "capabilities": [
+        "بنية باك إند معيارية (Modular)",
+        "تكاملات شحن عبر Webhooks، منها Hi Express وPrimeIQ",
+        "إشعارات Firebase Cloud Messaging",
+        "مصادقة OTP وإدارة الجلسات"
+      ],
+      "stack": [
+        "NestJS",
+        "Flutter",
+        "TypeScript",
+        "Prisma",
+        "MySQL",
+        "Firebase",
+        "Docker",
+        "Google Cloud"
+      ],
+      "hue": 268,
+      "alt": "Mabiaati",
+      "logo": "/logos/mabiaati.png",
+      "tile": "fill"
+    },
+    {
+      "id": "darahim-box",
+      "name": "درهم بوكس",
+      "lead": "توصيل مبني على عروض مرنة من السائقين وتتبّع مباشر.",
+      "summary": "منصة نقل وتوصيل تربط العملاء بالسائقين عبر العروض والعروض المقابلة، مع تتبّع مباشر للرحلات وإدارة الطلبات والعمليات المالية.",
+      "capabilities": [
+        "تتبّع الرحلات لحظيًا",
+        "دفتر محاسبة بالقيد المزدوج",
+        "مفاتيح Idempotency وسجلات تدقيق",
+        "رفع الملفات إلى S3 عبر روابط موقّعة مسبقًا",
+        "اختبارات تكامل وشاملة (E2E) واختبارات عقود"
+      ],
+      "stack": [
+        "Flutter",
+        "Backend APIs",
+        "Supabase Realtime",
+        "AWS S3",
+        "OpenAPI",
+        "Finon payments"
+      ],
+      "hue": 192,
+      "alt": "Darahim Box",
+      "logo": "/logos/darahim-box.png",
+      "tile": "light"
+    },
+    {
+      "id": "glambox",
+      "name": "Glambox",
+      "lead": "تجربة تسوّق عبر الموبايل لمنتجات التجميل والعناية بالبشرة.",
+      "summary": "متجر إلكتروني لمنتجات التجميل والعناية بالبشرة، فيه تصفّح المنتجات والسلة والطلبات وإدارة العناوين والدخول برقم الهاتف.",
+      "capabilities": [
+        "تطبيق Flutter بإدارة حالة عبر Cubit",
+        "API مبني بـ Express.js وPrisma مع لوحة تحكم Next.js",
+        "إصدارات Android AAB وiOS IPA (من v1.0.2 إلى 1.0.5)"
+      ],
+      "stack": [
+        "Flutter",
+        "Cubit",
+        "Express.js",
+        "TypeScript",
+        "Prisma",
+        "Next.js",
+        "REST APIs"
+      ],
+      "hue": 330,
+      "alt": "",
+      "logo": "/logos/glambox.png",
+      "tile": "fill"
+    },
+    {
+      "id": "raf",
+      "name": "رف",
+      "lead": "إدارة البيع والمحل في مكان واحد.",
+      "summary": "منصة ERP/POS للمحلات تغطي المبيعات والمخزون والعملاء والموردين والموظفين والصندوق والمصاريف والاشتراكات، ومبنية كنظام متعدد المستأجرين.",
+      "capabilities": [
+        "عقد OpenAPI مع عميل مولَّد عبر Orval",
+        "التحقق من البيانات بـ Zod",
+        "مصادقة JWT مع إلغاء التوكنات عبر Redis",
+        "دعم تطبيق سطح المكتب"
+      ],
+      "stack": [
+        "React",
+        "Express 5",
+        "Prisma",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "Tauri"
+      ],
+      "hue": 38,
+      "alt": "Raf",
+      "logo": "/logos/raf.png",
+      "tile": "fill"
+    }
+  ],
+  "other": [
+    {
+      "name": "ركاز",
+      "summary": "منصة نقل مدرسي مع تتبّع مباشر للحافلة وإشعارات لأولياء الأمور، تضم تطبيقًا للسائق وآخر لولي الأمر ولوحة إدارة.",
+      "stack": [
+        "React Native",
+        "Expo",
+        "React",
+        "Vite",
+        "NestJS"
+      ],
+      "alt": "Rakaz",
+      "logo": "/logos/rakaz.png",
+      "tile": "fill",
+      "id": "rakaz"
+    },
+    {
+      "name": "خطى",
+      "summary": "منصة تعليمية لمتابعة الطالبات تخدم المعلمات والإدارة وأولياء الأمور، مع سبورة ذكية للصف.",
+      "stack": [
+        "Next.js",
+        "NestJS",
+        "Prisma",
+        "MySQL",
+        "Flutter",
+        "Arabic RTL"
+      ],
+      "alt": "Khatta",
+      "logo": "/logos/khatta.png",
+      "tile": "fill",
+      "id": "khatta"
+    },
+    {
+      "name": "تاب",
+      "summary": "منصة تحصيل وفواتير لشركات السلع الاستهلاكية: المندوبون يحصّلون من العملاء، مع بوابة للعميل ونطاق فرعي لكل شركة. أُعدّ إصدار Android ووثائق Data Safety لـ Google Play.",
+      "stack": [
+        "Flutter",
+        "Backend services",
+        "Dashboard"
+      ],
+      "alt": "Tap",
+      "logo": "/logos/tap.png",
+      "tile": "fill",
+      "id": "tap"
+    },
+    {
+      "name": "ثبتلي",
+      "summary": "منصة حجوزات متعددة المزوّدين لوحدات الخدمة والورديات والخدمات الإضافية، مع دفتر عمولات واشتراكات وكوبونات وعروض وتذاكر دعم وروابط دفع.",
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "Localization"
+      ],
+      "alt": "Thabetly",
+      "logo": "/logos/thabetly.png",
+      "tile": "fill",
+      "id": "thabetly"
+    },
+    {
+      "name": "سكني+ / أسرة",
+      "summary": "منصة خدمات سكنية بمستودعات منفصلة للـ API ولوحة التحكم والموبايل. الـ API منشور على Render ولوحة التحكم على Vercel.",
+      "stack": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Docker",
+        "MySQL"
+      ],
+      "alt": "Sakani+ / Usra",
+      "logo": "/logos/usra.png",
+      "tile": "fill",
+      "id": "usra"
+    },
+    {
+      "name": "أساس",
+      "summary": "مكتبة طباعة رقمية: يرفع الطالب ملفه ويدفع ويستلم طلبه دون زيارة المكتبة. لوحة الإدارة والـ API جاهزان، وتطبيق الموبايل مخطط له.",
+      "stack": [
+        "NestJS",
+        "Prisma",
+        "MySQL",
+        "Next.js",
+        "Swagger"
+      ],
+      "alt": "Asas",
+      "logo": "/logos/asas.png",
+      "tile": "light",
+      "id": "asas"
+    }
+  ],
+  "experience": [
+    {
+      "company": "وطن السلطان",
+      "role": "شريك مؤسس"
+    },
+    {
+      "company": "Fyntra Tech",
+      "role": "رئيس قسم تطوير الموبايل"
+    },
+    {
+      "company": "Green Hills Tech",
+      "role": "مطوّر موبايل"
+    },
+    {
+      "company": "Kapita Tech",
+      "role": "مطوّر موبايل"
+    },
+    {
+      "company": "Divwall Solutions",
+      "role": "مطوّر تطبيقات موبايل"
+    }
+  ],
+  "languages": [
+    {
+      "name": "العربية",
+      "level": "اللغة الأم"
+    },
+    {
+      "name": "الإنجليزية",
+      "level": "متوسط"
+    }
+  ],
+  "statement": "أبني التطبيق الذي بين يديك والنظام الذي يقف خلفه. Flutter في الواجهة، وNestJS في الخلفية، وكل ما بينهما: الـ APIs والبيانات والمدفوعات والإشعارات والنشر.",
+  "rotating": [
+    "تطبيقات Flutter",
+    "واجهات NestJS البرمجية",
+    "تتبّعًا لحظيًا",
+    "محافظ ومدفوعات",
+    "Webhooks وتكاملات",
+    "Docker وCI/CD"
+  ],
+  "anatomy": [
+    {
+      "label": "التطبيق",
+      "title": "الجزء الذي يلمسه الناس.",
+      "text": "تطبيقات Flutter لـ Android وiOS، مع إدارة حالة واضحة عبر Cubit.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Cubit",
+        "Kotlin",
+        "Swift"
+      ]
+    },
+    {
+      "label": "الـ API",
+      "title": "عقد يمكن للتطبيق الوثوق به.",
+      "text": "خدمات NestJS وExpress خلف REST APIs، مع عقود OpenAPI وتحقق Zod حتى يتفق العميل والخادم على كل استجابة.",
+      "tags": [
+        "NestJS",
+        "Express",
+        "REST",
+        "GraphQL",
+        "OpenAPI",
+        "Zod"
+      ]
+    },
+    {
+      "label": "الهوية",
+      "title": "معرفة من يتصل.",
+      "text": "مصادقة OTP، وتجديد الجلسات، وJWT مع إلغاء التوكنات عبر Redis.",
+      "tags": [
+        "OTP",
+        "JWT",
+        "Sessions",
+        "Redis"
+      ]
+    },
+    {
+      "label": "البيانات",
+      "title": "طلبات وأموال حساباتها مضبوطة.",
+      "text": "Prisma فوق PostgreSQL وMySQL. دفتر بالقيد المزدوج، ومفاتيح Idempotency، وسجلات تدقيق للعمليات المالية.",
+      "tags": [
+        "PostgreSQL",
+        "MySQL",
+        "Prisma",
+        "Ledger",
+        "Audit logs"
+      ]
+    },
+    {
+      "label": "التكاملات",
+      "title": "أنظمة الآخرين.",
+      "text": "Webhooks للشحن مع Hi Express وPrimeIQ، وتكامل دفع مع Finon، ورفع ملفات إلى S3 بروابط موقّعة.",
+      "tags": [
+        "Webhooks",
+        "Finon",
+        "AWS S3"
+      ]
+    },
+    {
+      "label": "اللحظي",
+      "title": "أشياء تتحرك.",
+      "text": "تتبّع مباشر للرحلات عبر Supabase Realtime، وإشعارات Firebase Cloud Messaging.",
+      "tags": [
+        "Supabase Realtime",
+        "Firebase",
+        "FCM"
+      ]
+    },
+    {
+      "label": "النشر",
+      "title": "إلى العالم.",
+      "text": "Docker وCI/CD ونشر سحابي على Google Cloud وRender وVercel، مع إصدارات Android AAB وiOS IPA.",
+      "tags": [
+        "Docker",
+        "CI/CD",
+        "Google Cloud",
+        "Render",
+        "Vercel"
+      ]
+    }
+  ],
+  "phoneApps": [
+    [
+      "mabiaati",
+      "مبيعاتي"
+    ],
+    [
+      "darahim-box",
+      "درهم"
+    ],
+    [
+      "glambox",
+      "Glambox"
+    ],
+    [
+      "raf",
+      "رف"
+    ],
+    [
+      "tap",
+      "تاب"
+    ],
+    [
+      "rakaz",
+      "ركاز"
+    ],
+    [
+      "khatta",
+      "خطى"
+    ],
+    [
+      "thabetly",
+      "ثبتلي"
+    ],
+    [
+      "usra",
+      "أسرة"
+    ],
+    [
+      "asas",
+      "أساس"
+    ]
+  ],
+  "dg": {
+    "mabiaati": {
+      "caption": "مخطط معماري: كيف تتحرك الأموال",
+      "roles": [
+        "تاجر",
+        "مسوّق",
+        "مورّد"
+      ],
+      "boxes": [
+        [
+          "بيع",
+          "طلب"
+        ],
+        [
+          "عمولة",
+          "مكتسبة"
+        ],
+        [
+          "محفظة",
+          "رصيد"
+        ],
+        [
+          "سحب",
+          "طلب"
+        ]
+      ],
+      "loop": "مكافآت الإحالة"
+    },
+    "darahim-box": {
+      "caption": "مخطط معماري: العروض والتتبّع المباشر",
+      "offer": "عرض",
+      "counter": "عرض مقابل",
+      "live": "تتبّع مباشر"
+    },
+    "glambox": {
+      "caption": "مخطط معماري: تطبيق المتجر",
+      "side": [
+        "السلة",
+        "الطلبات",
+        "العناوين",
+        "دخول بالهاتف"
+      ]
+    },
+    "raf": {
+      "caption": "مخطط معماري: عزل المستأجرين",
+      "api": "API · OpenAPI · Zod",
+      "redis": "Redis · إلغاء",
+      "stores": [
+        "متجر أ",
+        "متجر ب",
+        "متجر ج"
+      ],
+      "modules": [
+        "نقطة بيع",
+        "مخزون",
+        "صندوق"
+      ]
+    }
+  },
+  "ui": {
+    "meta": {
+      "title": "Apex | مطوّر برمجيات Full-Stack",
+      "description": "Apex، مطوّر برمجيات Full-Stack (موبايل + باك إند). أبني تطبيقات الموبايل وأنظمة الباك إند، بخبرة تمتد عبر تطوير المنتجات والـ APIs وقواعد البيانات والتكاملات ومسارات النشر."
+    },
+    "nav": {
+      "about": "عنّي",
+      "anatomy": "كيف أبني",
+      "projects": "المشاريع",
+      "playground": "الطرفية",
+      "contact": "تواصل",
+      "cv": "تحميل السيرة",
+      "menuOpen": "فتح القائمة",
+      "menuClose": "إغلاق القائمة",
+      "lang": "English",
+      "langHref": "/",
+      "langName": "English version",
+      "palette": "فتح قائمة الأوامر",
+      "top": "Apex، العودة للأعلى"
+    },
+    "hero": {
+      "open": "متاح لفرص جديدة",
+      "build": "أبني",
+      "view": "استعرض المشاريع",
+      "cv": "تحميل السيرة الذاتية",
+      "contact": "تواصل",
+      "arrow": "←",
+      "scroll": "انتقل إلى قسم عنّي"
+    },
+    "about": {
+      "kicker": "01 / عنّي",
+      "facts": [
+        [
+          "الموبايل",
+          "Flutter، Kotlin، Swift"
+        ],
+        [
+          "الباك إند",
+          "Node.js، NestJS، REST، GraphQL"
+        ],
+        [
+          "النشر",
+          "Docker، CI/CD، Firebase"
+        ]
+      ]
+    },
+    "anatomy": {
+      "kicker": "02 / كيف أبني",
+      "title": "تشريح منتج.",
+      "lede": "تابع طلبًا واحدًا من الشاشة إلى الخادم ثم العودة. كل طبقة هنا بنيتها وأطلقتها فعلًا."
+    },
+    "skills": {
+      "kicker": "03 / المهارات",
+      "title": "أدواتي في البناء."
+    },
+    "projects": {
+      "kicker": "04 / مشاريع مختارة",
+      "title": "أربعة منتجات، من البداية للنهاية.",
+      "lede": "منصات بأدوار مستخدمين متعددة، وحركة أموال حقيقية، وتكاملات مع أطراف خارجية.",
+      "other": "أعمال أخرى",
+      "tech": "التقنيات"
+    },
+    "experience": {
+      "kicker": "05 / الخبرة",
+      "title": "أين عملت."
+    },
+    "playground": {
+      "kicker": "06 / الطرفية",
+      "title": "تحدّث مع الطرفية.",
+      "lede": "اكتب help لترى ما تعرفه. جرّب projects أو stack أو sudo hire-me.",
+      "placeholder": "اكتب أمرًا…",
+      "label": "أمر الطرفية"
+    },
+    "contact": {
+      "kicker": "07 / تواصل",
+      "title": "لنبنِ شيئًا متينًا.",
+      "lede": "أنا منفتح على الفرص المهنية. أسرع طريقة للتواصل هي البريد الإلكتروني.",
+      "email": "البريد",
+      "phone": "الهاتف",
+      "cv": "تحميل السيرة الذاتية (PDF بالإنجليزية)",
+      "copy": "نسخ البريد",
+      "copied": "تم النسخ ✓"
+    },
+    "footer": {
+      "built": "تصميم وتطوير Apex"
+    },
+    "palette": {
+      "placeholder": "اكتب أمرًا أو ابحث…",
+      "go": "انتقل إلى",
+      "section": "قسم",
+      "cv": "تحميل السيرة الذاتية",
+      "copy": "نسخ البريد الإلكتروني",
+      "mail": "إرسال بريد",
+      "mailHint": "يفتح تطبيق البريد",
+      "gh": "فتح GitHub",
+      "li": "فتح LinkedIn",
+      "lang": "التبديل إلى الإنجليزية",
+      "empty": "لا نتائج",
+      "nav": "↑↓ تنقّل",
+      "select": "↵ اختيار",
+      "close": "esc إغلاق",
+      "label": "قائمة الأوامر"
+    },
+    "term": {
+      "welcome": "طرفية Apex. اكتب help ثم اضغط Enter.",
+      "notFound": "الأمر غير موجود: {x}. اكتب help.",
+      "cv": "جارٍ تحميل السيرة الذاتية…",
+      "hire": "تم منح الصلاحية. جارٍ فتح تطبيق البريد…",
+      "lang": "جارٍ تبديل اللغة…",
+      "openUsage": "الاستخدام: open <project>  مثال: open raf",
+      "noProject": "لا يوجد مشروع باسم \"{x}\". جرّب: projects",
+      "projectsHint": "تلميح: اكتب open <name> للتفاصيل.",
+      "featured": "مختارة",
+      "other": "أخرى",
+      "help": [
+        [
+          "whoami",
+          "من أنا"
+        ],
+        [
+          "about",
+          "نبذة قصيرة"
+        ],
+        [
+          "skills",
+          "التقنيات حسب المجال"
+        ],
+        [
+          "projects",
+          "المشاريع المختارة والأخرى"
+        ],
+        [
+          "open <name>",
+          "تفاصيل مشروع واحد"
+        ],
+        [
+          "stack",
+          "الطبقات التي أبنيها"
+        ],
+        [
+          "experience",
+          "أين عملت"
+        ],
+        [
+          "contact",
+          "طرق التواصل"
+        ],
+        [
+          "cv",
+          "تحميل سيرتي الذاتية"
+        ],
+        [
+          "lang",
+          "تبديل اللغة"
+        ],
+        [
+          "clear",
+          "مسح الشاشة"
+        ]
+      ]
+    }
+  }
+}

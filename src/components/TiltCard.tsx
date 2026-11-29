@@ -27,7 +27,7 @@ export default function TiltCard({ children, className = "", style }: { children
     el.style.setProperty("--rx", "0deg");
   };
   return (
-    <article ref={ref} className={`tilt ${className}`} style={style} onPointerMove={move} onPointerLeave={leave}>
+    <article ref={ref} className={`tilt ${className}`} style={style} data-cursor="◆" onPointerMove={move} onPointerLeave={leave}>
       {children}
     </article>
   );

@@ -1,18 +1,12 @@
-/* Architecture sketches, drawn from each product's real capabilities. They are diagrams, not screenshots. */
+import type { Content } from "@/content";
 
-const ring = (r: number) => <circle r={r} className="d-pulse" />;
+/* Architecture sketches drawn from each product's real capabilities. Diagrams, not screenshots. */
+type DG = Content["dg"];
 
-export function MoneyFlow() {
-  const roles = ["Merchant", "Marketer", "Supplier"];
-  const boxes = [
-    ["Sale", "order"],
-    ["Commission", "earned"],
-    ["Wallet", "balance"],
-    ["Withdrawal", "request"],
-  ];
+function MoneyFlow({ d }: { d: DG["mabiaati"] }) {
   return (
-    <svg viewBox="0 0 480 300" role="img" aria-label="Money flow: merchants, marketers and suppliers feed a sale, which becomes commission, wallet balance and a withdrawal request">
-      {roles.map((r, i) => {
+    <svg viewBox="0 0 480 300" role="img" aria-label={d.caption}>
+      {d.roles.map((r, i) => {
         const x = 24 + i * 108;
         return (
           <g key={r}>
@@ -22,8 +16,8 @@ export function MoneyFlow() {
           </g>
         );
       })}
-      {boxes.map(([t, s], i) => (
-        <g key={t}>
+      {d.boxes.map(([t, s], i) => (
+        <g key={t + i}>
           <rect x={24 + i * 116} y="126" width="100" height="56" rx="14" className="d-box" />
           <text x={74 + i * 116} y="151" textAnchor="middle" className="d-text">{t}</text>
           <text x={74 + i * 116} y="168" textAnchor="middle" className="d-sub">{s}</text>
@@ -31,7 +25,7 @@ export function MoneyFlow() {
       ))}
       <path id="mf-main" d="M 74 154 H 422" className="d-line d-dash" />
       <path d="M 306 184 C 306 262, 74 262, 74 184" className="d-line d-dash" />
-      <text x="190" y="252" textAnchor="middle" className="d-sub">referral rewards</text>
+      <text x="190" y="252" textAnchor="middle" className="d-sub">{d.loop}</text>
       {[0, 1.3, 2.6].map((b) => (
         <circle key={b} r="5" className="d-dot">
           <animateMotion dur="4s" begin={`${b}s`} repeatCount="indefinite"><mpath href="#mf-main" /></animateMotion>
@@ -41,24 +35,24 @@ export function MoneyFlow() {
   );
 }
 
-export function RouteFlow() {
+function RouteFlow({ d }: { d: DG["darahim-box"] }) {
   return (
-    <svg viewBox="0 0 480 300" role="img" aria-label="A delivery route with driver offers, counter-offers and live tracking">
+    <svg viewBox="0 0 480 300" role="img" aria-label={d.caption}>
       <path id="rf-road" d="M 40 250 C 130 250, 120 150, 230 150 S 370 64, 440 58" className="d-road" />
       <path d="M 40 250 C 130 250, 120 150, 230 150 S 370 64, 440 58" className="d-line d-dash" />
       <circle cx="40" cy="250" r="8" className="d-box" />
       <rect x="432" y="50" width="16" height="16" rx="4" className="d-dot" />
       <g className="bubble" style={{ animationDelay: "0.2s" }}>
         <rect x="56" y="168" width="104" height="32" rx="16" className="d-chip" />
-        <text x="108" y="189" textAnchor="middle" className="d-sub">Offer</text>
+        <text x="108" y="189" textAnchor="middle" className="d-sub">{d.offer}</text>
       </g>
       <g className="bubble" style={{ animationDelay: "1.2s" }}>
         <rect x="236" y="196" width="140" height="32" rx="16" className="d-chip" />
-        <text x="306" y="217" textAnchor="middle" className="d-sub">Counter-offer</text>
+        <text x="306" y="217" textAnchor="middle" className="d-sub">{d.counter}</text>
       </g>
       <g className="bubble" style={{ animationDelay: "2.2s" }}>
         <rect x="276" y="22" width="130" height="32" rx="16" className="d-chip" />
-        <text x="341" y="43" textAnchor="middle" className="d-sub">Live tracking</text>
+        <text x="341" y="43" textAnchor="middle" className="d-sub">{d.live}</text>
       </g>
       <g>
         <circle r="7" className="d-dot" />
@@ -69,20 +63,15 @@ export function RouteFlow() {
   );
 }
 
-export function PhoneFlow() {
-  const side = [
-    ["Cart", 70],
-    ["Orders", 118],
-    ["Addresses", 166],
-    ["Phone auth", 214],
-  ] as const;
+function PhoneFlow({ d }: { d: DG["glambox"] }) {
+  const ys = [70, 118, 166, 214];
   return (
-    <svg viewBox="0 0 480 300" role="img" aria-label="A storefront app with cart, orders, addresses and phone authentication">
-      {side.map(([l, y]) => (
+    <svg viewBox="0 0 480 300" role="img" aria-label={d.caption}>
+      {d.side.map((l, i) => (
         <g key={l}>
-          <path d={`M 120 ${y} H 176`} className="d-line d-dash" />
-          <rect x="22" y={y - 15} width="98" height="30" rx="15" className="d-chip" />
-          <text x="71" y={y + 5} textAnchor="middle" className="d-sub">{l}</text>
+          <path d={`M 120 ${ys[i]} H 176`} className="d-line d-dash" />
+          <rect x="22" y={ys[i] - 15} width="98" height="30" rx="15" className="d-chip" />
+          <text x="71" y={ys[i] + 5} textAnchor="middle" className="d-sub">{l}</text>
         </g>
       ))}
       <rect x="176" y="14" width="150" height="272" rx="26" className="d-box" />
@@ -105,22 +94,21 @@ export function PhoneFlow() {
   );
 }
 
-export function TenantFlow() {
-  const stores = ["Store A", "Store B", "Store C"];
+function TenantFlow({ d }: { d: DG["raf"] }) {
   return (
-    <svg viewBox="0 0 480 300" role="img" aria-label="A multi-tenant system: one API serving isolated stores, with token revocation in Redis">
+    <svg viewBox="0 0 480 300" role="img" aria-label={d.caption}>
       <rect x="40" y="26" width="400" height="44" rx="14" className="d-box" />
-      <text x="240" y="53" textAnchor="middle" className="d-text">API · OpenAPI · Zod</text>
+      <text x="240" y="53" textAnchor="middle" className="d-text">{d.api}</text>
       <rect x="338" y="80" width="102" height="28" rx="14" className="d-chip" />
-      <text x="389" y="99" textAnchor="middle" className="d-sub">Redis · revoke</text>
-      {stores.map((s, i) => {
+      <text x="389" y="99" textAnchor="middle" className="d-sub">{d.redis}</text>
+      {d.stores.map((s, i) => {
         const x = 40 + i * 140;
         return (
           <g key={s}>
             <path id={`tf-${i}`} d={`M ${x + 60} 70 V 150`} className="d-line d-dash" />
             <rect x={x} y="150" width="120" height="120" rx="16" className="d-box d-iso" />
             <text x={x + 60} y="176" textAnchor="middle" className="d-text">{s}</text>
-            {["POS", "Inventory", "Cash"].map((m, k) => (
+            {d.modules.map((m, k) => (
               <text key={m} x={x + 60} y={202 + k * 20} textAnchor="middle" className="d-sub">{m}</text>
             ))}
             <circle r="4.5" className="d-dot">
@@ -133,10 +121,11 @@ export function TenantFlow() {
   );
 }
 
-export const diagrams: Record<string, { node: React.ReactNode; caption: string }> = {
-  mabiaati: { node: <MoneyFlow />, caption: "Architecture sketch: how money moves" },
-  "darahim-box": { node: <RouteFlow />, caption: "Architecture sketch: offers and live tracking" },
-  glambox: { node: <PhoneFlow />, caption: "Architecture sketch: the storefront app" },
-  raf: { node: <TenantFlow />, caption: "Architecture sketch: tenant isolation" },
-};
-void ring;
+export function diagramFor(id: string, dg: DG): { node: React.ReactNode; caption: string } {
+  switch (id) {
+    case "mabiaati": return { node: <MoneyFlow d={dg.mabiaati} />, caption: dg.mabiaati.caption };
+    case "darahim-box": return { node: <RouteFlow d={dg["darahim-box"]} />, caption: dg["darahim-box"].caption };
+    case "glambox": return { node: <PhoneFlow d={dg.glambox} />, caption: dg.glambox.caption };
+    default: return { node: <TenantFlow d={dg.raf} />, caption: dg.raf.caption };
+  }
+}

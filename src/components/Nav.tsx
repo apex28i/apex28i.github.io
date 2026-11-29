@@ -1,16 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { Content } from "@/content";
 
-const links = [
-  ["About", "#about"],
-  ["How I build", "#anatomy"],
-  ["Skills", "#skills"],
-  ["Projects", "#projects"],
-  ["Experience", "#experience"],
-  ["Contact", "#contact"],
-] as const;
-
-export default function Nav() {
+export default function Nav({ c }: { c: Content }) {
+  const n = c.ui.nav;
+  const links = [
+    [n.about, "#about"],
+    [n.anatomy, "#anatomy"],
+    [n.projects, "#projects"],
+    [n.playground, "#playground"],
+    [n.contact, "#contact"],
+  ] as const;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mac, setMac] = useState(false);
@@ -24,7 +24,7 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled ? "nav-scrolled" : ""} ${open ? "nav-open" : ""}`}>
       <div className="nav-inner">
-        <a href="#top" className="brand" aria-label="Apex, back to top">
+        <a href="#top" className="brand" aria-label={n.top}>
           <span className="brand-mark" aria-hidden="true" />
           Apex
         </a>
@@ -32,22 +32,18 @@ export default function Nav() {
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
+          <a className="lang" href={n.langHref} hrefLang={n.langHref === "/" ? "en" : "ar"} aria-label={n.langName}>{n.lang}</a>
           <button
             type="button"
             className="kbd-btn"
             onClick={() => { setOpen(false); window.dispatchEvent(new Event("open-palette")); }}
-            aria-label="Open command menu"
+            aria-label={n.palette}
           >
             <kbd>{mac ? "⌘" : "Ctrl"}</kbd><kbd>K</kbd>
           </button>
-          <a className="btn btn-sm btn-ghost" href="/Apex-CV.pdf" download>Download CV</a>
+          <a className="btn btn-sm btn-ghost" href="/Apex-CV.pdf" download>{n.cv}</a>
         </nav>
-        <button
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((o) => !o)}
-        >
+        <button className="nav-toggle" aria-expanded={open} aria-label={open ? n.menuClose : n.menuOpen} onClick={() => setOpen((o) => !o)}>
           <span /><span />
         </button>
       </div>

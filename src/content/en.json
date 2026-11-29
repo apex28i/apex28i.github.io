@@ -67,7 +67,6 @@
     {
       "id": "mabiaati",
       "name": "Mabiaati",
-      "arabic": "مبيعاتي",
       "lead": "One platform for sales, commissions and money movement.",
       "summary": "A wholesale and retail commerce platform connecting merchants, marketers and suppliers. It supports product sales, commissions, earnings, wallets, withdrawals and referrals.",
       "capabilities": [
@@ -86,12 +85,14 @@
         "Docker",
         "Google Cloud"
       ],
-      "hue": 268
+      "hue": 268,
+      "alt": "مبيعاتي",
+      "logo": "/logos/mabiaati.png",
+      "tile": "fill"
     },
     {
       "id": "darahim-box",
       "name": "Darahim Box",
-      "arabic": "درهم بوكس",
       "lead": "Delivery built around flexible driver offers and live tracking.",
       "summary": "A transportation and delivery platform connecting customers and drivers through bidding and counter-offers, with live trip tracking and order and financial operations.",
       "capabilities": [
@@ -109,12 +110,14 @@
         "OpenAPI",
         "Finon payments"
       ],
-      "hue": 192
+      "hue": 192,
+      "alt": "درهم بوكس",
+      "logo": "/logos/darahim-box.png",
+      "tile": "light"
     },
     {
       "id": "glambox",
       "name": "Glambox",
-      "arabic": "",
       "lead": "A mobile commerce experience for beauty and skincare shopping.",
       "summary": "A beauty and skincare e-commerce store with product browsing, cart, orders, address management and phone authentication.",
       "capabilities": [
@@ -131,12 +134,14 @@
         "Next.js",
         "REST APIs"
       ],
-      "hue": 330
+      "hue": 330,
+      "alt": "",
+      "logo": "/logos/glambox.png",
+      "tile": "fill"
     },
     {
       "id": "raf",
       "name": "Raf",
-      "arabic": "رف",
       "lead": "Retail sales and management workflows in one place.",
       "summary": "An ERP/POS platform for retail shops covering sales, inventory, customers, suppliers, employees, cash, expenses and subscriptions, built as a multi-tenant system.",
       "capabilities": [
@@ -154,13 +159,15 @@
         "Docker",
         "Tauri"
       ],
-      "hue": 38
+      "hue": 38,
+      "alt": "رف",
+      "logo": "/logos/raf.png",
+      "tile": "fill"
     }
   ],
   "other": [
     {
       "name": "Rakaz",
-      "arabic": "ركاز",
       "summary": "A school transportation platform with live bus tracking and parent notifications. Includes driver and parent applications plus an admin dashboard.",
       "stack": [
         "React Native",
@@ -168,11 +175,14 @@
         "React",
         "Vite",
         "NestJS"
-      ]
+      ],
+      "alt": "ركاز",
+      "logo": "/logos/rakaz.png",
+      "tile": "fill",
+      "id": "rakaz"
     },
     {
       "name": "Khatta",
-      "arabic": "خطى",
       "summary": "An educational and student-tracking platform for teachers, administrators and parents, including a classroom smart board.",
       "stack": [
         "Next.js",
@@ -181,31 +191,40 @@
         "MySQL",
         "Flutter",
         "Arabic RTL"
-      ]
+      ],
+      "alt": "خطى",
+      "logo": "/logos/khatta.png",
+      "tile": "fill",
+      "id": "khatta"
     },
     {
       "name": "Tap",
-      "arabic": "تاب",
       "summary": "A collection and invoicing platform for consumer-goods companies. Sales representatives collect payments from customers, with a customer portal and multi-tenant subdomains. Android release build and Google Play Data Safety documentation prepared.",
       "stack": [
         "Flutter",
         "Backend services",
         "Dashboard"
-      ]
+      ],
+      "alt": "تاب",
+      "logo": "/logos/tap.png",
+      "tile": "fill",
+      "id": "tap"
     },
     {
       "name": "Thabetly",
-      "arabic": "ثبتلي",
       "summary": "A multi-provider booking platform for service units, shifts and add-on services, with a commission ledger, subscriptions, coupons and offers, support tickets, and payment links.",
       "stack": [
         "Flutter",
         "Firebase",
         "Localization"
-      ]
+      ],
+      "alt": "ثبتلي",
+      "logo": "/logos/thabetly.png",
+      "tile": "fill",
+      "id": "thabetly"
     },
     {
       "name": "Sakani+ / Usra",
-      "arabic": "سكني+ / أسرة",
       "summary": "A residential services platform with separate API, dashboard and mobile repositories. API deployed on Render and dashboard on Vercel.",
       "stack": [
         "React",
@@ -214,11 +233,14 @@
         "shadcn/ui",
         "Docker",
         "MySQL"
-      ]
+      ],
+      "alt": "سكني+ / أسرة",
+      "logo": "/logos/usra.png",
+      "tile": "fill",
+      "id": "usra"
     },
     {
       "name": "Asas",
-      "arabic": "أساس",
       "summary": "A digital print library where students upload documents, pay, and collect print orders without visiting the print shop. Admin dashboard and API are built; the mobile app is planned.",
       "stack": [
         "NestJS",
@@ -226,7 +248,11 @@
         "MySQL",
         "Next.js",
         "Swagger"
-      ]
+      ],
+      "alt": "أساس",
+      "logo": "/logos/asas.png",
+      "tile": "light",
+      "id": "asas"
     }
   ],
   "experience": [
@@ -351,5 +377,268 @@
         "Vercel"
       ]
     }
-  ]
+  ],
+  "phoneApps": [
+    [
+      "mabiaati",
+      "Mabiaati"
+    ],
+    [
+      "darahim-box",
+      "Darahim"
+    ],
+    [
+      "glambox",
+      "Glambox"
+    ],
+    [
+      "raf",
+      "Raf"
+    ],
+    [
+      "tap",
+      "Tap"
+    ],
+    [
+      "rakaz",
+      "Rakaz"
+    ],
+    [
+      "khatta",
+      "Khatta"
+    ],
+    [
+      "thabetly",
+      "Thabetly"
+    ],
+    [
+      "usra",
+      "Usra"
+    ],
+    [
+      "asas",
+      "Asas"
+    ]
+  ],
+  "dg": {
+    "mabiaati": {
+      "caption": "Architecture sketch: how money moves",
+      "roles": [
+        "Merchant",
+        "Marketer",
+        "Supplier"
+      ],
+      "boxes": [
+        [
+          "Sale",
+          "order"
+        ],
+        [
+          "Commission",
+          "earned"
+        ],
+        [
+          "Wallet",
+          "balance"
+        ],
+        [
+          "Withdrawal",
+          "request"
+        ]
+      ],
+      "loop": "referral rewards"
+    },
+    "darahim-box": {
+      "caption": "Architecture sketch: offers and live tracking",
+      "offer": "Offer",
+      "counter": "Counter-offer",
+      "live": "Live tracking"
+    },
+    "glambox": {
+      "caption": "Architecture sketch: the storefront app",
+      "side": [
+        "Cart",
+        "Orders",
+        "Addresses",
+        "Phone auth"
+      ]
+    },
+    "raf": {
+      "caption": "Architecture sketch: tenant isolation",
+      "api": "API · OpenAPI · Zod",
+      "redis": "Redis · revoke",
+      "stores": [
+        "Store A",
+        "Store B",
+        "Store C"
+      ],
+      "modules": [
+        "POS",
+        "Inventory",
+        "Cash"
+      ]
+    }
+  },
+  "ui": {
+    "meta": {
+      "title": "Apex | Full-Stack Software Developer",
+      "description": "Apex, Full-Stack Software Developer (Mobile + Backend). I build mobile applications and backend systems, with experience across product development, APIs, databases, integrations, and deployment workflows."
+    },
+    "nav": {
+      "about": "About",
+      "anatomy": "How I build",
+      "projects": "Projects",
+      "playground": "Terminal",
+      "contact": "Contact",
+      "cv": "Download CV",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu",
+      "lang": "العربية",
+      "langHref": "/ar/",
+      "langName": "Arabic version",
+      "palette": "Open command menu",
+      "top": "Apex, back to top"
+    },
+    "hero": {
+      "open": "Open to opportunities",
+      "build": "I build",
+      "view": "View Projects",
+      "cv": "Download CV",
+      "contact": "Contact",
+      "arrow": "→",
+      "scroll": "Scroll to About"
+    },
+    "about": {
+      "kicker": "01 / About",
+      "facts": [
+        [
+          "Mobile",
+          "Flutter, Kotlin, Swift"
+        ],
+        [
+          "Backend",
+          "Node.js, NestJS, REST, GraphQL"
+        ],
+        [
+          "Delivery",
+          "Docker, CI/CD, Firebase"
+        ]
+      ]
+    },
+    "anatomy": {
+      "kicker": "02 / How I build",
+      "title": "Anatomy of a product.",
+      "lede": "Follow one request from the screen to the server and back. Every layer below is something I have built and shipped."
+    },
+    "skills": {
+      "kicker": "03 / Skills",
+      "title": "Tools I build with."
+    },
+    "projects": {
+      "kicker": "04 / Selected Projects",
+      "title": "Four products, end to end.",
+      "lede": "Platforms with several user roles, real money flows and third-party integrations.",
+      "other": "Other work",
+      "tech": "technology"
+    },
+    "experience": {
+      "kicker": "05 / Experience",
+      "title": "Where I've worked."
+    },
+    "playground": {
+      "kicker": "06 / Terminal",
+      "title": "Talk to the terminal.",
+      "lede": "Type help to see what it knows. Try projects, stack, or sudo hire-me.",
+      "placeholder": "type a command…",
+      "label": "Terminal command"
+    },
+    "contact": {
+      "kicker": "07 / Contact",
+      "title": "Let's build something solid.",
+      "lede": "I'm open to professional opportunities. The fastest way to reach me is by email.",
+      "email": "Email",
+      "phone": "Phone",
+      "cv": "Download CV (PDF)",
+      "copy": "Copy email",
+      "copied": "Copied ✓"
+    },
+    "footer": {
+      "built": "Designed and built by Apex"
+    },
+    "palette": {
+      "placeholder": "Type a command or search…",
+      "go": "Go to",
+      "section": "Section",
+      "cv": "Download CV",
+      "copy": "Copy email address",
+      "mail": "Send an email",
+      "mailHint": "Opens mail app",
+      "gh": "Open GitHub",
+      "li": "Open LinkedIn",
+      "lang": "Switch to Arabic",
+      "empty": "No results",
+      "nav": "↑↓ navigate",
+      "select": "↵ select",
+      "close": "esc close",
+      "label": "Command menu"
+    },
+    "term": {
+      "welcome": "Apex terminal. Type help and press Enter.",
+      "notFound": "command not found: {x}. Type help.",
+      "cv": "Downloading CV…",
+      "hire": "Permission granted. Opening your mail app…",
+      "lang": "Switching language…",
+      "openUsage": "usage: open <project>  e.g. open raf",
+      "noProject": "No project named \"{x}\". Try: projects",
+      "projectsHint": "Tip: open <name> for details.",
+      "featured": "Selected",
+      "other": "Other",
+      "help": [
+        [
+          "whoami",
+          "who I am"
+        ],
+        [
+          "about",
+          "a short intro"
+        ],
+        [
+          "skills",
+          "technologies by area"
+        ],
+        [
+          "projects",
+          "selected and other work"
+        ],
+        [
+          "open <name>",
+          "details for one project"
+        ],
+        [
+          "stack",
+          "the layers I build"
+        ],
+        [
+          "experience",
+          "where I've worked"
+        ],
+        [
+          "contact",
+          "how to reach me"
+        ],
+        [
+          "cv",
+          "download my CV"
+        ],
+        [
+          "lang",
+          "switch language"
+        ],
+        [
+          "clear",
+          "clear the screen"
+        ]
+      ]
+    }
+  }
 }

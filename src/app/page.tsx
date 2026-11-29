@@ -1,36 +1,16 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Reveal from "@/components/Reveal";
-import Marquee from "@/components/Marquee";
-import Anatomy from "@/components/Anatomy";
-import Ambient from "@/components/Ambient";
-import CommandPalette from "@/components/CommandPalette";
+import type { Metadata } from "next";
+import Site from "@/components/Site";
+import { content } from "@/content";
 
-export default function Home() {
-  return (
-    <>
-      <a className="skip" href="#main">Skip to content</a>
-      <Ambient />
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Marquee />
-        <About />
-        <Anatomy />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-      <Reveal />
-      <CommandPalette />
-    </>
-  );
+const c = content.en;
+export const metadata: Metadata = {
+  title: c.ui.meta.title,
+  description: c.ui.meta.description,
+  alternates: { canonical: "/", languages: { en: "/", ar: "/ar/" } },
+  openGraph: { title: c.ui.meta.title, description: c.ui.meta.description, type: "website", url: "/", locale: "en_US", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: c.ui.meta.title, description: c.ui.meta.description, images: ["/og.png"] },
+};
+
+export default function Page() {
+  return <Site locale="en" />;
 }
