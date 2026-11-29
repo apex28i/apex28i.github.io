@@ -393,7 +393,7 @@ html[data-scene="on"] .step.active { opacity: 1; }
   .hero-name .ch { transition: none; }
 }
 @media (max-width: 760px) {
-  html[data-scene="on"] .hero { align-items: flex-end; padding-top: 50svh; padding-bottom: 96px; }
+  html[data-scene="on"] .hero { align-items: flex-end; padding-top: calc(76px + 42svh); padding-bottom: 72px; min-height: 0; }
   html[data-scene="on"] .hero-name { font-size: clamp(56px, 17vw, 96px); margin-block: 16px 12px; }
 }
 
@@ -561,4 +561,15 @@ html[data-scene="on"] body { background: #0F1012; }
 }
 @media (prefers-reduced-motion: reduce) {
   .show-panel, .show-panel > * { animation: none; }
+}
+
+/* ---------- phone layout ---------- */
+/* The scene lives in its own box at the top of the page and scrolls away with it,
+   so page text never slides over the phone and icons. */
+.journey-compact { position: absolute; top: 72px; left: 0; right: 0; bottom: auto; height: 42svh; z-index: 0; overflow: hidden; }
+.journey-compact canvas { touch-action: pan-y; }
+@media (max-width: 760px) {
+  .nav-inner { background: #16171A; box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8); }
+  .nav-links { background: #16171A !important; }
+  .nav-links .lang { border: 0; border-radius: 0; padding: 14px 0; font-size: 18px; color: var(--muted) !important; border-bottom: 1px solid var(--line); text-align: start; }
 }

@@ -28,6 +28,8 @@ type State = {
   asp: number;
   mobile: boolean;
   sign: number;
+  /** compact = phone layout: the scene lives in its own box at the top of the page and does not follow scroll */
+  compact: boolean;
 };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -267,11 +269,12 @@ function Studio() {
 }
 
 /** Reads the page layout and turns scroll position into chapter time; moves the camera. */
-function Director({ st }: { st: React.MutableRefObject<State> }) {
+function Director({ st, compact }: { st: React.MutableRefObject<State>; compact: boolean }) {
   const L = useRef({ starts: [] as number[], steps: [] as number[], projs: [] as number[], max: 1 });
   const { camera, size } = useThree();
 
   useEffect(() => {
+    if (compact) return;
     const measure = () => {
       const sy = window.scrollY;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -298,9 +301,21 @@ function Director({ st }: { st: React.MutableRefObject<State> }) {
       ro.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [compact]);
 
   useFrame((state, dt) => {
+    if (compact) {
+      const s0 = st.current;
+      s0.T = 0;
+      s0.stepF = 0;
+      s0.projF = 0;
+      s0.asp = size.width / size.height;
+      s0.mobile = true;
+      s0.compact = true;
+      camera.position.set(0, 0, 9.5);
+      camera.lookAt(0, 0, -0.5);
+      return;
+    }
     const y = window.scrollY;
     const { starts, max } = L.current;
     let T = 0;
@@ -448,8 +463,8 @@ function Network({ st, c }: { st: React.MutableRefObject<State>; c: Content }) {
     const t = state.clock.elapsedTime;
     const vw0 = 2 * 9.5 * TAN * s.asp;
     const hx = s.mobile ? 0 : s.sign * vw0 * 0.235;
-    const hy = s.mobile ? 1.62 : 0;
-    const hs = s.mobile ? Math.min(0.56, vw0 / 7.4) : Math.min(1, (vw0 * 0.56) / 6.4);
+    const hy = s.compact ? 0 : s.mobile ? 1.62 : 0;
+    const hs = s.compact ? Math.min(1, vw0 / 6.2) : s.mobile ? Math.min(0.56, vw0 / 7.4) : Math.min(1, (vw0 * 0.56) / 6.4);
     const k = smooth(0.12, 0.8, s.T);
     g.position.set(lerp(hx, 0, k), lerp(hy, 0, k), 0);
     g.scale.setScalar(lerp(hs, 1, k));
@@ -629,16 +644,23 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
   const [on, setOn] = useState(false);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
+  const [compact, setCompact] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   const [dpr, setDpr] = useState(() => (typeof window === "undefined" ? 1 : Math.min(1.25, window.devicePixelRatio || 1)));
-  const st = useRef<State>({ T: 0, stepF: 0, projF: 0, asp: 1.6, mobile: false, sign: dir === "rtl" ? -1 : 1 });
+  const st = useRef<State>({ T: 0, stepF: 0, projF: 0, asp: 1.6, mobile: false, sign: dir === "rtl" ? -1 : 1, compact: false });
 
   useEffect(() => {
     setOn(document.documentElement.getAttribute("data-scene") === "on");
+    const mq = window.matchMedia("(max-width: 760px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Nothing is drawn after the anatomy section, so stop rendering there entirely.
+  // Full layout: nothing is drawn after the anatomy section, so stop rendering there.
   useEffect(() => {
-    if (!on) return;
+    if (!on || compact) return;
     let end = Infinity;
     const measure = () => {
       const el = document.getElementById("skills");
@@ -654,12 +676,21 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
       ro.disconnect();
       window.removeEventListener("scroll", check);
     };
-  }, [on]);
+  }, [on, compact]);
+
+  // Phone layout: the scene sits in the hero and renders only while it is on screen.
+  useEffect(() => {
+    if (!on || !compact || !box.current) return;
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "80px 0px" });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [on, compact]);
 
   if (!on) return null;
   return (
-    <div className={`journey ${ready ? "journey-ready" : ""} ${active ? "" : "journey-idle"}`} aria-hidden="true">
+    <div ref={box} className={`journey ${compact ? "journey-compact" : ""} ${ready ? "journey-ready" : ""} ${active ? "" : "journey-idle"}`} aria-hidden="true">
       <Canvas
+        key={compact ? "compact" : "full"}
         frameloop={active ? "always" : "never"}
         dpr={dpr}
         camera={{ position: [0, 0, 9.5], fov: 36, near: 0.1, far: 80 }}
@@ -668,14 +699,14 @@ export default function Journey({ c, dir }: { c: Content; dir: "ltr" | "rtl" }) 
         eventPrefix="client"
         onCreated={() => setReady(true)}
       >
-        <Director st={st} />
+        <Director st={st} compact={compact} />
         <Perf onSlow={() => setDpr(1)} />
         <Studio />
         <ambientLight intensity={0.4} />
         <directionalLight position={[3, 4, 5]} intensity={2.2} color="#f2e6cf" />
         <directionalLight position={[-4, -1, 3]} intensity={1.2} color="#9fb6cc" />
         <Network st={st} c={c} />
-        <Stack st={st} c={c} />
+        {!compact && <Stack st={st} c={c} />}
       </Canvas>
     </div>
   );
