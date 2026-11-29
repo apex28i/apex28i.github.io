@@ -106,7 +106,7 @@ function Index({ c }: { c: Content }) {
           const on = open === i;
           const id = `idx-${p.id}`;
           return (
-            <li key={p.id} className={`idx-item reveal ${on ? "open" : ""}`} data-reveal style={{ ["--d" as string]: `${i * 50}ms` }}>
+            <li key={p.id} className="idx-item reveal" data-open={on ? "true" : "false"} data-reveal style={{ ["--d" as string]: `${i * 50}ms` }}>
               <button type="button" className="idx-row" aria-expanded={on} aria-controls={id} onClick={() => setOpen(on ? -1 : i)}>
                 <span className="idx-no">{pad(i + 1)}</span>
                 <Logo src={p.logo} tile={p.tile} name={p.name} size="sm" />
