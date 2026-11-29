@@ -11,9 +11,7 @@ import Footer from "./Footer";
 import Reveal from "./Reveal";
 import Ambient from "./Ambient";
 import CommandPalette from "./CommandPalette";
-import Journey from "./JourneyLoader";
 import Cursor from "./Cursor";
-import SmoothScroll from "./SmoothScroll";
 
 export default function Site({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -33,7 +31,6 @@ export default function Site({ locale }: { locale: Locale }) {
     <div className="site" dir={dir} lang={locale}>
       <a className="skip" href="#main">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
       <Ambient />
-      <Journey c={c} dir={dir} />
       <Nav c={c} />
       <main id="main">
         <Hero c={c} />
@@ -48,7 +45,6 @@ export default function Site({ locale }: { locale: Locale }) {
       <Reveal />
       <CommandPalette c={c} />
       <Cursor />
-      <SmoothScroll />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );

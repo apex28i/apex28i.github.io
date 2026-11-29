@@ -87,7 +87,7 @@
       ],
       "hue": 32,
       "alt": "Mabiaati",
-      "logo": "/logos/mabiaati.png",
+      "logo": "/logos/mabiaati.webp",
       "tile": "fill",
       "kind": "تجارة"
     },
@@ -113,7 +113,7 @@
       ],
       "hue": 208,
       "alt": "Darahim Box",
-      "logo": "/logos/darahim-box.png",
+      "logo": "/logos/darahim-box.webp",
       "tile": "light",
       "kind": "نقل وتوصيل"
     },
@@ -138,7 +138,7 @@
       ],
       "hue": 350,
       "alt": "",
-      "logo": "/logos/glambox.png",
+      "logo": "/logos/glambox.webp",
       "tile": "fill",
       "kind": "متجر إلكتروني"
     },
@@ -164,7 +164,7 @@
       ],
       "hue": 150,
       "alt": "Raf",
-      "logo": "/logos/raf.png",
+      "logo": "/logos/raf.webp",
       "tile": "fill",
       "kind": "نقاط بيع وإدارة"
     }
@@ -181,7 +181,7 @@
         "NestJS"
       ],
       "alt": "Rakaz",
-      "logo": "/logos/rakaz.png",
+      "logo": "/logos/rakaz.webp",
       "tile": "fill",
       "id": "rakaz",
       "kind": "نقل مدرسي"
@@ -198,7 +198,7 @@
         "Arabic RTL"
       ],
       "alt": "Khatta",
-      "logo": "/logos/khatta.png",
+      "logo": "/logos/khatta.webp",
       "tile": "fill",
       "id": "khatta",
       "kind": "تعليم"
@@ -212,7 +212,7 @@
         "Dashboard"
       ],
       "alt": "Tap",
-      "logo": "/logos/tap.png",
+      "logo": "/logos/tap.webp",
       "tile": "fill",
       "id": "tap",
       "kind": "تحصيل وفواتير"
@@ -226,7 +226,7 @@
         "Localization"
       ],
       "alt": "Thabetly",
-      "logo": "/logos/thabetly.png",
+      "logo": "/logos/thabetly.webp",
       "tile": "fill",
       "id": "thabetly",
       "kind": "حجوزات"
@@ -243,7 +243,7 @@
         "MySQL"
       ],
       "alt": "Sakani+ / Usra",
-      "logo": "/logos/usra.png",
+      "logo": "/logos/usra.webp",
       "tile": "fill",
       "id": "usra",
       "kind": "خدمات سكنية"
@@ -259,7 +259,7 @@
         "Swagger"
       ],
       "alt": "Asas",
-      "logo": "/logos/asas.png",
+      "logo": "/logos/asas.webp",
       "tile": "light",
       "id": "asas",
       "kind": "خدمات طباعة"
@@ -521,7 +521,9 @@
         "منتجات",
         "دراسات حالة",
         "مناصب"
-      ]
+      ],
+      "toast": "فرصة جديدة",
+      "stage": "هاتف يعرض التطبيقات التي بنيتها"
     },
     "about": {
       "kicker": "01 / عنّي",

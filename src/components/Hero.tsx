@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Content } from "@/content";
-import HeroFallback from "./HeroFallback";
+import HeroPhone from "./HeroPhone";
 
 function Rotator({ items }: { items: string[] }) {
   const [i, setI] = useState(0);
   useEffect(() => {
-    if (document.documentElement.getAttribute("data-motion") === "reduce") return;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 2200);
+    const html = document.documentElement;
+    if (html.hasAttribute("data-lite") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI((n) => (n + 1) % items.length), 2400);
     return () => clearInterval(id);
   }, [items.length]);
   return (
@@ -21,14 +22,6 @@ export default function Hero({ c }: { c: Content }) {
   const h = c.ui.hero;
   return (
     <section id="top" className="hero">
-      <div className="hero-bg" aria-hidden="true">
-        <i className="aurora a1" />
-        <i className="aurora a2" />
-      </div>
-      <div className="hero-visual no-scene">
-        <HeroFallback />
-      </div>
-
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="eyebrow rise" style={{ ["--d" as string]: "0ms" }}>
@@ -52,8 +45,8 @@ export default function Hero({ c }: { c: Content }) {
           </p>
           <p className="hero-intro rise" style={{ ["--d" as string]: "290ms" }}>{c.tagline}</p>
           <div className="hero-cta rise" style={{ ["--d" as string]: "360ms" }}>
-            <a className="btn btn-primary" href="#projects" data-magnetic>{h.view}</a>
-            <a className="btn btn-ghost" href="/Zuhair-Saleh-CV.pdf" download data-magnetic>{h.cv}</a>
+            <a className="btn btn-primary" href="#projects">{h.view}</a>
+            <a className="btn btn-ghost" href="/Zuhair-Saleh-CV.pdf" download>{h.cv}</a>
             <a className="btn btn-link" href="#contact">{h.contact} <span aria-hidden="true">{h.arrow}</span></a>
           </div>
           <dl className="hero-facts rise" style={{ ["--d" as string]: "430ms" }}>
@@ -62,11 +55,10 @@ export default function Hero({ c }: { c: Content }) {
             ))}
           </dl>
         </div>
+        <div className="hero-stage-col">
+          <HeroPhone c={c} />
+        </div>
       </div>
-
-      <a className="scroll-cue" href="#about" aria-label={h.scroll}>
-        <span />
-      </a>
     </section>
   );
 }

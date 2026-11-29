@@ -75,7 +75,7 @@ export default function CommandPalette({ c }: { c: Content }) {
   };
 
   return (
-    <div className="cmd-overlay" onMouseDown={(e) => e.target === e.currentTarget && close()} data-lenis-prevent>
+    <div className="cmd-overlay" onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <div className="cmd" role="dialog" aria-modal="true" aria-label={p.label}>
         <input
           ref={input}

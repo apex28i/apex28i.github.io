@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-/** Scroll progress bar. Writes one transform on one element, nothing on the document root. */
+/** Scroll progress bar and the card spotlight. One transform on one element; nothing on the root. */
 export default function Ambient() {
   const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -12,7 +12,6 @@ export default function Ambient() {
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
-    // card spotlight: only the hovered card gets updated
     const move = (e: PointerEvent) => {
       const spot = (e.target as HTMLElement | null)?.closest?.<HTMLElement>("[data-spot]");
       if (!spot) return;
@@ -31,10 +30,5 @@ export default function Ambient() {
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
-  return (
-    <>
-      <div className="progress" ref={bar} aria-hidden="true" />
-      <div className="ambient no-scene" aria-hidden="true" />
-    </>
-  );
+  return <div className="progress" ref={bar} aria-hidden="true" />;
 }

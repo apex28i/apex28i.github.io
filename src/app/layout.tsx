@@ -13,20 +13,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0F1012", colorScheme: "dark" };
 
-/* Runs before first paint: sets language/direction for /ar, and decides once whether
-   the WebGL journey runs (motion allowed, WebGL available, not a very low-end device). */
+/* Runs before first paint: language and direction for /ar, and a "lite" flag for devices or
+   connections that should not run continuous animation (data saver, 2G, <=2 GB memory, <=2 cores). */
 const boot = `(function(){var d=document.documentElement;try{
 if(location.pathname.indexOf('/ar')===0){d.lang='ar';d.dir='rtl';}
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var c=document.createElement('canvas');var g=c.getContext('webgl2')||c.getContext('webgl');
-if(g){var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();}
-var cores=navigator.hardwareConcurrency;
-d.setAttribute('data-scene',(!rm&&g&&!(cores&&cores<=2))?'on':'off');
-d.setAttribute('data-motion',rm?'reduce':'ok');
-var seen=false;try{seen=!!sessionStorage.getItem('apex-intro')}catch(e){}
-if(rm||seen)d.classList.add('no-intro');
+var n=navigator,cn=n.connection||{};
+var lite=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'')||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
+if(lite)d.setAttribute('data-lite','1');
 d.classList.add('js');
-}catch(e){d.setAttribute('data-scene','off');d.classList.add('js','no-intro');}})();`;
+}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
