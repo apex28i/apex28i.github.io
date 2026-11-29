@@ -39,7 +39,7 @@ export default function Intro() {
     <div className={`intro ${done ? "intro-out" : ""}`} aria-hidden="true">
       <div className="intro-inner">
         <span className="intro-mark" />
-        <span className="intro-word">Apex</span>
+        <span className="intro-word">Zuhair Saleh</span>
         <span className="intro-num" ref={num}>000</span>
       </div>
       <div className="intro-bar"><i /></div>

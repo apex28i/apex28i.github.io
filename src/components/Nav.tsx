@@ -26,7 +26,7 @@ export default function Nav({ c }: { c: Content }) {
       <div className="nav-inner">
         <a href="#top" className="brand" aria-label={n.top}>
           <span className="brand-mark" aria-hidden="true" />
-          Apex
+          Zuhair Saleh
         </a>
         <nav aria-label="Primary" className="nav-links">
           {links.map(([label, href]) => (
@@ -41,7 +41,7 @@ export default function Nav({ c }: { c: Content }) {
           >
             <kbd>{mac ? "⌘" : "Ctrl"}</kbd><kbd>K</kbd>
           </button>
-          <a className="btn btn-sm btn-ghost" href="/Apex-CV.pdf" download>{n.cv}</a>
+          <a className="btn btn-sm btn-ghost" href="/Zuhair-Saleh-CV.pdf" download>{n.cv}</a>
         </nav>
         <button className="nav-toggle" aria-expanded={open} aria-label={open ? n.menuClose : n.menuOpen} onClick={() => setOpen((o) => !o)}>
           <span /><span />

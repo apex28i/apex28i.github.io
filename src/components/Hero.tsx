@@ -35,8 +35,12 @@ export default function Hero({ c }: { c: Content }) {
             <span className="dot" /> {h.open}
           </p>
           <h1 className="hero-name rise" style={{ ["--d" as string]: "80ms" }}>
-            {"Apex".split("").map((ch, i) => (
-              <span key={i} className="ch" style={{ ["--i" as string]: i }}>{ch}</span>
+            {c.name.split(" ").map((word, w) => (
+              <span key={w} className="hn-line">
+                {word.split("").map((ch, i) => (
+                  <span key={i} className="ch">{ch}</span>
+                ))}
+              </span>
             ))}
           </h1>
           <p className="hero-role rise" style={{ ["--d" as string]: "160ms" }}>
@@ -49,7 +53,7 @@ export default function Hero({ c }: { c: Content }) {
           <p className="hero-intro rise" style={{ ["--d" as string]: "290ms" }}>{c.tagline}</p>
           <div className="hero-cta rise" style={{ ["--d" as string]: "360ms" }}>
             <a className="btn btn-primary" href="#projects" data-magnetic>{h.view}</a>
-            <a className="btn btn-ghost" href="/Apex-CV.pdf" download data-magnetic>{h.cv}</a>
+            <a className="btn btn-ghost" href="/Zuhair-Saleh-CV.pdf" download data-magnetic>{h.cv}</a>
             <a className="btn btn-link" href="#contact">{h.contact} <span aria-hidden="true">{h.arrow}</span></a>
           </div>
         </div>

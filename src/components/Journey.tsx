@@ -139,7 +139,7 @@ function drawHome(x: CanvasRenderingContext2D, w: number, h: number, t: number, 
   x.stroke();
   x.fillStyle = "#ffffff";
   x.font = "700 54px system-ui, sans-serif";
-  x.fillText("Apex", 58, 152);
+  x.fillText("Zuhair", 58, 152);
   x.fillStyle = "#aaa79f";
   x.font = "500 22px ui-monospace, Menlo, monospace";
   x.fillText(tagline, 60, 194);

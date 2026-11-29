@@ -4,7 +4,7 @@ export default function Footer({ c }: { c: Content }) {
   return (
     <footer className="footer">
       <div className="wrap footer-in">
-        <span>© {new Date().getFullYear()} Apex · {c.ui.footer.built}</span>
+        <span>© {new Date().getFullYear()} {c.name} · {c.ui.footer.built}</span>
         <span className="footer-links">
           <a href={c.contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={c.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>

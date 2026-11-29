@@ -30,7 +30,7 @@ export default function Contact({ c }: { c: Content }) {
           ))}
         </ul>
         <div className="contact-cta">
-          <a className="btn btn-primary" href="/Apex-CV.pdf" download data-magnetic>{u.cv}</a>
+          <a className="btn btn-primary" href="/Zuhair-Saleh-CV.pdf" download data-magnetic>{u.cv}</a>
           <CopyEmail email={k.email} label={u.copy} done={u.copied} />
         </div>
       </div>

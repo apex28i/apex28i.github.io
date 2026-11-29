@@ -12,7 +12,7 @@ export function goTo(hash: string) {
 
 export function downloadCv() {
   const a = document.createElement("a");
-  a.href = "/Apex-CV.pdf";
-  a.download = "Apex-CV.pdf";
+  a.href = "/Zuhair-Saleh-CV.pdf";
+  a.download = "Zuhair-Saleh-CV.pdf";
   a.click();
 }

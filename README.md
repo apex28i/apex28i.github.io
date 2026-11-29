@@ -1,6 +1,6 @@
-# Apex Portfolio
+# Zuhair Saleh Portfolio
 
-Personal portfolio and CV site for **Apex**, Full-Stack Software Developer (Mobile + Backend).
+Personal portfolio and CV site for **Zuhair Saleh**, Full-Stack Software Developer (Mobile + Backend).
 Live at https://apex28i.github.io/ (English) and https://apex28i.github.io/ar/ (Arabic).
 
 **Stack:** Next.js 15 (static export), React 19, TypeScript, three.js with react-three-fiber, Lenis (smooth scroll), plain CSS, pdfkit for the CV.
@@ -15,7 +15,7 @@ npm run dev        # http://localhost:3000 and http://localhost:3000/ar
 ## Build and deploy
 
 ```bash
-npm run build      # regenerates public/Apex-CV.pdf, then exports the static site to ./out
+npm run build      # regenerates public/Zuhair-Saleh-CV.pdf, then exports the static site to ./out
 npm run start      # preview ./out locally
 npm run lint       # type check
 ```

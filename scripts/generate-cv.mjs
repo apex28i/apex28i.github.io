@@ -1,4 +1,4 @@
-// Generates public/Apex-CV.pdf from src/content/en.json.
+// Generates public/Zuhair-Saleh-CV.pdf from src/content/en.json.
 // Plain text, standard fonts, single column: built to be read by ATS parsers.
 import PDFDocument from "pdfkit";
 import fs from "node:fs";
@@ -7,11 +7,11 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "src/content/en.json"), "utf8"));
-const out = path.join(root, "public/Apex-CV.pdf");
+const out = path.join(root, "public/Zuhair-Saleh-CV.pdf");
 
 const INK = "#111111";
 const MUTED = "#555555";
-const ACCENT = "#4a2fc4";
+const ACCENT = "#1F2A44";
 
 const doc = new PDFDocument({
   size: "A4",
@@ -86,4 +86,4 @@ body(data.languages.map((l) => `${l.name} (${l.level})`).join("   |   "));
 
 doc.end();
 doc.on("end", () => {});
-console.log("CV written to public/Apex-CV.pdf");
+console.log("CV written to public/Zuhair-Saleh-CV.pdf");

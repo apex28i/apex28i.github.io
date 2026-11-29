@@ -1,5 +1,5 @@
 {
-  "name": "Apex",
+  "name": "Zuhair Saleh",
   "title": "Full-Stack Software Developer",
   "positioning": "Mobile + Backend",
   "tagline": "I build mobile applications and backend systems, with experience across product development, APIs, databases, integrations, and deployment workflows.",
@@ -491,8 +491,8 @@
   },
   "ui": {
     "meta": {
-      "title": "Apex | Full-Stack Software Developer",
-      "description": "Apex, Full-Stack Software Developer (Mobile + Backend). I build mobile applications and backend systems, with experience across product development, APIs, databases, integrations, and deployment workflows."
+      "title": "Zuhair Saleh | Full-Stack Software Developer",
+      "description": "Zuhair Saleh, Full-Stack Software Developer (Mobile + Backend). I build mobile applications and backend systems, with experience across product development, APIs, databases, integrations, and deployment workflows."
     },
     "nav": {
       "about": "About",
@@ -506,7 +506,7 @@
       "langHref": "/ar/",
       "langName": "Arabic version",
       "palette": "Open command menu",
-      "top": "Apex, back to top",
+      "top": "Zuhair Saleh, back to top",
       "experience": "Experience"
     },
     "hero": {
@@ -569,7 +569,7 @@
       "copied": "Copied ✓"
     },
     "footer": {
-      "built": "Designed and built by Apex"
+      "built": "Designed and built by Zuhair Saleh"
     },
     "palette": {
       "placeholder": "Type a command or search…",

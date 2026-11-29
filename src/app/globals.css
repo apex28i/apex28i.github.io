@@ -348,7 +348,9 @@ html[data-scene="on"] .no-scene { display: none !important; }
 html[data-scene="on"] .hero-bg .aurora.a1 { opacity: 0.32; }
 
 /* ---------- hero name ---------- */
-.hero-name { font-family: var(--font-display), system-ui, sans-serif; display: flex; width: fit-content; direction: ltr; }
+.hero-name { font-family: var(--font-display), system-ui, sans-serif; display: flex; flex-direction: column; width: fit-content; direction: ltr; font-size: clamp(64px, 10.5vw, 150px); line-height: 0.88; }
+.hn-line { display: block; white-space: nowrap; }
+[dir="rtl"] .hn-line { text-align: right; }
 .hero-name .ch { display: inline-block; background: inherit; -webkit-background-clip: text; background-clip: text; transition: transform 0.4s cubic-bezier(.2,.7,.2,1); }
 .hero-name .ch:hover { transform: translateY(-8px) rotate(-3deg); }
 html.js:not(.no-intro) .hero .rise { animation-delay: calc(var(--d, 0ms) + 1.45s); }
@@ -360,7 +362,7 @@ html.no-intro .intro, html:not(.js) .intro { display: none; }
 .intro-inner { display: flex; align-items: center; gap: 18px; direction: ltr; }
 .intro-mark { width: 26px; height: 32px; background: linear-gradient(160deg, #A8865A 0 50%, #1F2A44 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); animation: spin 1.2s cubic-bezier(.6,0,.4,1) infinite; }
 @keyframes spin { to { transform: rotateY(360deg); } }
-.intro-word { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: clamp(42px, 7vw, 80px); letter-spacing: -0.05em; background: linear-gradient(180deg, #111111 45%, #1F2A44); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.intro-word { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: clamp(34px, 6vw, 72px); white-space: nowrap; letter-spacing: -0.05em; background: linear-gradient(180deg, #111111 45%, #1F2A44); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .intro-num { font-family: var(--font-mono), monospace; font-size: 14px; color: var(--muted); align-self: flex-end; padding-bottom: 14px; min-width: 3ch; }
 .intro-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(17,17,17,.06); }
 .intro-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); animation: bar 1s cubic-bezier(.4,0,.2,1) forwards; transform-origin: left; transform: scaleX(0); }
@@ -422,7 +424,7 @@ html[data-scene="on"] .step.active { opacity: 1; }
 }
 @media (max-width: 760px) {
   html[data-scene="on"] .hero { align-items: flex-end; padding-top: 50svh; padding-bottom: 96px; }
-  html[data-scene="on"] .hero-name { font-size: clamp(64px, 20vw, 110px); margin-block: 16px 12px; }
+  html[data-scene="on"] .hero-name { font-size: clamp(56px, 17vw, 96px); margin-block: 16px 12px; }
 }
 
 /* ---------- v3.1: living colour backdrop (CSS version when the WebGL journey is off) ---------- */
