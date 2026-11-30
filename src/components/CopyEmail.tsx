@@ -7,7 +7,7 @@ export default function CopyEmail({ email, label, done }: { email: string; label
     try {
       await navigator.clipboard.writeText(email);
       setOk(true);
-      window.dispatchEvent(new CustomEvent("bot", { detail: "copy" }));
+      window.dispatchEvent(new CustomEvent("koki", { detail: { type: "copy" } }));
       setTimeout(() => setOk(false), 1800);
     } catch {
       window.location.href = `mailto:${email}`;

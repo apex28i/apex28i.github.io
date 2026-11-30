@@ -44,6 +44,7 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 | Cursor and magnetic buttons | `src/components/Cursor.tsx` |
 | Experience: companies and roles, right under the hero | `src/components/Companies.tsx` |
 | Architecture sketches on project cards | `src/components/Diagrams.tsx` |
+| Koki, the site robot: engine, 100 moves, lines (EN/AR), drawing, styles, beeps | `src/components/koki/` |
 | CV generator | `scripts/generate-cv.mjs` |
 
 
@@ -53,6 +54,16 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 - Animations pause while the hero is off screen.
 - A script in `src/app/layout.tsx` sets `data-lite` for data saver, 2G, 2 GB memory or fewer, or 2 CPU cores or fewer; in that mode nothing in the hero animates. `prefers-reduced-motion` does the same.
 - App icons are 128 px WebP (about 35 KB for all ten). Transferred weight is about 0.57 MB before compression.
+
+## Koki
+
+Koki is the robot companion. He roams the side margins (the bottom edge on phones), sits on cards, follows the cursor on double-tap, can be dragged, plays a catch-the-star game, changes costume per section and talks in both languages.
+
+- `moves.ts`: the 100 moves, each a mix of body, head and arm motion, face, effect and props from `koki.css`. Add a move by adding a line.
+- `text.ts`: everything he says, English and Arabic. Lines are about Koki or about the site, never claims about Zuhair's work.
+- `Koki.tsx`: the engine. It writes data attributes and transforms directly; React only renders the speech bubble.
+- Visitors' progress (moves seen, stars, sound on/off, hidden) is kept in `localStorage` under `koki.*`.
+- Open the site with `?koki=debug` to get `window.__koki` (`play(i)`, `command(name)`, `spawnStar()`, `sit()`) for checking moves.
 
 ## Notes
 

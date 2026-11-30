@@ -12,7 +12,7 @@ import Reveal from "./Reveal";
 import Ambient from "./Ambient";
 import CommandPalette from "./CommandPalette";
 import Cursor from "./Cursor";
-import Bot from "./Bot";
+import Koki from "./koki/Koki";
 
 export default function Site({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -44,9 +44,9 @@ export default function Site({ locale }: { locale: Locale }) {
       </main>
       <Footer c={c} />
       <Reveal />
-      <CommandPalette c={c} />
+      <CommandPalette c={c} locale={locale} />
       <Cursor />
-      <Bot c={c} />
+      <Koki lang={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );

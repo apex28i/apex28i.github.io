@@ -23,13 +23,17 @@ function Showcase({ c }: { c: Content }) {
   const list = c.featured;
   const p = list[sel];
   const d = diagramFor(p.id, c.dg);
+  const choose = (n: number) => {
+    setSel(n);
+    if (n !== sel) window.dispatchEvent(new CustomEvent("koki", { detail: { type: "project", name: list[n].name, kind: list[n].kind } }));
+  };
 
   const onKey = (e: React.KeyboardEvent) => {
     const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
     if (!next) return;
     e.preventDefault();
     const n = (sel + next + list.length) % list.length;
-    setSel(n);
+    choose(n);
     tabs.current[n]?.focus();
   };
 
@@ -48,7 +52,7 @@ function Showcase({ c }: { c: Content }) {
             tabIndex={i === sel ? 0 : -1}
             className={`show-tab ${i === sel ? "on" : ""}`}
             style={{ ["--hue" as string]: x.hue }}
-            onClick={() => setSel(i)}
+            onClick={() => choose(i)}
           >
             <span className="show-no">{String(i + 1).padStart(2, "0")}</span>
             <Logo src={x.logo} tile={x.tile} name={x.name} size="sm" />
@@ -107,7 +111,7 @@ function Index({ c }: { c: Content }) {
           const id = `idx-${p.id}`;
           return (
             <li key={p.id} className="idx-item reveal" data-open={on ? "true" : "false"} data-reveal style={{ ["--d" as string]: `${i * 50}ms` }}>
-              <button type="button" className="idx-row" aria-expanded={on} aria-controls={id} onClick={() => setOpen(on ? -1 : i)}>
+              <button type="button" className="idx-row" aria-expanded={on} aria-controls={id} onClick={() => { setOpen(on ? -1 : i); if (!on) window.dispatchEvent(new CustomEvent("koki", { detail: { type: "idx", name: p.name } })); }}>
                 <span className="idx-no">{pad(i + 1)}</span>
                 <Logo src={p.logo} tile={p.tile} name={p.name} size="sm" />
                 <span className="idx-name">

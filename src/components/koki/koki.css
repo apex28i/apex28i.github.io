@@ -1,0 +1,314 @@
+/* Koki, the site robot.
+   The engine (Koki.tsx) writes state as data attributes on .bot:
+     data-eyes / data-mouth / data-brow / data-blush   which face parts show
+     data-b / data-hd / data-a / data-fx              body, head and arm motion, floating effect
+     data-hat / data-wear / data-hold / data-neck     props
+     data-pose = fly | walk | sit | follow | drag      data-moving, data-h (l|r), data-v (t|b)
+   Every animation is transform or opacity. Lite mode and reduced motion switch them all off. */
+
+.bot { position: fixed; left: 0; top: 0; z-index: 70; width: 100px; pointer-events: none; will-change: transform; opacity: 0; --ms: 1800ms; }
+.bot[data-ready] { opacity: 1; }
+.bot[data-hidden] { display: none; }
+.bot-btn { pointer-events: auto; position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.bot[data-pose="drag"] .bot-btn, html.has-cursor .bot[data-pose="drag"] .bot-btn { cursor: grabbing; }
+html.has-cursor .bot-btn { cursor: grab; }
+.bot-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+.bot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bot svg * { transform-box: fill-box; }
+.bot svg .k-head, .bot svg .k-arm, .bot svg .k-leg { transform-box: view-box; } /* pivots in drawing coordinates */
+.bot-act, .bot-lean, .bot-float { display: block; }
+.bot-act { transform-origin: 50% 70%; }
+.bot-lean { transform-origin: 50% 90%; transition: transform 0.45s cubic-bezier(.2, .8, .2, 1); }
+.bot-float { animation: k-bob 3.2s ease-in-out infinite; }
+.bot-shadow { display: block; width: 46%; height: 9px; margin: 0 auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 169, 120, 0.4), transparent); animation: k-shadow 3.2s ease-in-out infinite; }
+@keyframes k-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes k-shadow { 0%, 100% { transform: scaleX(1); opacity: 0.9; } 50% { transform: scaleX(0.72); opacity: 0.5; } }
+
+/* ── always-on details ── */
+.k-led { animation: k-led 2.4s ease-in-out infinite; }
+.k-core { animation: k-led 3.2s ease-in-out infinite; }
+@keyframes k-led { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.k-flame { transform-origin: 50% 0; animation: k-flame 0.45s ease-in-out infinite alternate; }
+@keyframes k-flame { from { transform: scaleY(0.65); opacity: 0.6; } to { transform: scaleY(1.1); opacity: 1; } }
+.bot[data-moving] .k-flame, .bot[data-pose="drag"] .k-flame, .bot[data-pose="follow"] .k-flame, .bot[data-b="rocket"] .k-flame { animation: k-boost 0.16s linear infinite alternate; }
+@keyframes k-boost { from { transform: scaleY(1.3); } to { transform: scaleY(1.9); } }
+.k-look { transition: transform 0.2s ease-out; }
+.k-eye { transform-origin: center; animation: k-blink 4.6s infinite; }
+@keyframes k-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+.k-head { transform-box: view-box; transform-origin: 50px 70px; transition: transform 0.4s cubic-bezier(.2, .8, .2, 1); }
+.bot-btn:hover .k-head { transform: rotate(-6deg); }
+.k-arm { transform-box: view-box; transition: transform 0.35s cubic-bezier(.2, .8, .2, 1); }
+/* shoulders, fixed so held props do not move the pivot */
+.k-arm-l { transform-origin: 21.5px 78px; }
+.k-arm-r { transform-origin: 78.5px 78px; }
+.bot-btn:hover .k-arm-r { transform: rotate(-40deg); }
+.k-steam { animation: k-steam 1.6s ease-in-out infinite; }
+@keyframes k-steam { 0%, 100% { opacity: 0.2; transform: translateY(1px); } 50% { opacity: 0.8; transform: translateY(-2px); } }
+.k-flag-cloth { transform-origin: 0 50%; animation: k-flag 0.6s ease-in-out infinite alternate; }
+@keyframes k-flag { to { transform: skewY(-8deg) scaleX(0.92); } }
+.k-halo { animation: k-halo 2s ease-in-out infinite; }
+@keyframes k-halo { 50% { transform: translateY(-2px); } }
+.k-spiral { transform-origin: center; animation: k-spin 0.9s linear infinite; }
+@keyframes k-spin { to { transform: rotate(360deg); } }
+
+/* ── face parts: hidden unless named by the engine ── */
+.k-e, .k-m, .k-brow, .k-blush, .k-wear, .k-hat, .k-hold, .k-neck, .k-legs { opacity: 0; transition: opacity 0.16s ease; }
+.k-e, .k-m { transition: opacity 0.16s ease, transform 0.3s ease; }
+.bot[data-eyes="open"] .k-e-open, .bot[data-eyes="half"] .k-e-half, .bot[data-eyes="happy"] .k-e-happy, .bot[data-eyes="shut"] .k-e-shut,
+.bot[data-eyes="laugh"] .k-e-laugh, .bot[data-eyes="wow"] .k-e-wow, .bot[data-eyes="love"] .k-e-love, .bot[data-eyes="star"] .k-e-star,
+.bot[data-eyes="dizzy"] .k-e-dizzy, .bot[data-eyes="wink"] .k-e-wink,
+.bot[data-mouth="smile"] .k-m-smile, .bot[data-mouth="big"] .k-m-big, .bot[data-mouth="o"] .k-m-o, .bot[data-mouth="flat"] .k-m-flat,
+.bot[data-mouth="frown"] .k-m-frown, .bot[data-mouth="smirk"] .k-m-smirk, .bot[data-mouth="wavy"] .k-m-wavy, .bot[data-mouth="tongue"] .k-m-tongue,
+.bot[data-brow="sad"] .k-brow-sad, .bot[data-brow="angry"] .k-brow-angry { opacity: 1; }
+.bot[data-blush] .k-blush, .bot-btn:hover .k-blush { opacity: 0.6; }
+.bot[data-mood="think"] .k-e-open { transform: translate(-2.5px, -3px); }
+.bot[data-mood="think"] .k-m-smirk { transform: translateX(3px); }
+.bot[data-mood="think"] .k-led { animation-duration: 0.6s; }
+.bot[data-mood="sleep"] .bot-float, .bot[data-mood="sleep"] .bot-shadow { animation-duration: 5.5s; }
+.bot[data-mood="sleep"] .k-led, .bot[data-mood="sleep"] .k-core { animation: none; opacity: 0.25; }
+.bot[data-mood="sleep"] .k-flame { animation: none; transform: scaleY(0.4); opacity: 0.35; }
+.bot[data-mood="sleep"] .k-head { transform: rotate(8deg) translateY(1px); }
+.bot[data-mood="sad"] .k-head { transform: rotate(6deg) translateY(2px); }
+
+/* ── props ── */
+.bot[data-hat="night"] .k-hat-night, .bot[data-hat="party"] .k-hat-party, .bot[data-hat="crown"] .k-hat-crown, .bot[data-hat="cap"] .k-hat-cap,
+.bot[data-hat="top"] .k-hat-top, .bot[data-hat="chef"] .k-hat-chef, .bot[data-hat="phones"] .k-hat-phones, .bot[data-hat="halo"] .k-hat-halo,
+.bot[data-hat="beanie"] .k-hat-beanie,
+.bot[data-wear="glasses"] .k-wear-glasses, .bot[data-wear="shades"] .k-wear-shades,
+.bot[data-neck="tie"] .k-neck-tie,
+.bot[data-hold="coffee"] .k-hold-coffee, .bot[data-hold="wrench"] .k-hold-wrench, .bot[data-hold="envelope"] .k-hold-envelope,
+.bot[data-hold="magnifier"] .k-hold-magnifier, .bot[data-hold="flag"] .k-hold-flag, .bot[data-hold="balloon"] .k-hold-balloon,
+.bot[data-hold="wand"] .k-hold-wand, .bot[data-hold="mic"] .k-hold-mic, .bot[data-hold="book"] .k-hold-book, .bot[data-hold="rose"] .k-hold-rose,
+.bot[data-hold="trophy"] .k-hold-trophy, .bot[data-hold="icecream"] .k-hold-icecream { opacity: 1; }
+.bot[data-hold]:not([data-a]) .k-arm-r { transform: rotate(-28deg); }
+.bot[data-hat="phones"] .k-led, .bot[data-hat="top"] .k-led, .bot[data-hat="chef"] .k-led, .bot[data-hat="night"] .k-led, .bot[data-hat="beanie"] .k-led, .bot[data-hat="cap"] .k-led { opacity: 0; animation: none; }
+
+/* ── poses: sitting and walking use legs instead of the thruster ── */
+.bot[data-pose="sit"] .k-legs, .bot[data-pose="walk"] .k-legs { opacity: 1; }
+.bot[data-pose="sit"] .k-thruster, .bot[data-pose="walk"] .k-thruster { opacity: 0; }
+.bot[data-pose="sit"] .bot-float { animation: none; }
+.bot[data-pose="sit"] .bot-shadow, .bot[data-pose="walk"] .bot-shadow { opacity: 0; }
+.k-leg { transform-box: view-box; }
+.k-leg-l { transform-origin: 40.5px 102px; }
+.k-leg-r { transform-origin: 59.5px 102px; }
+.bot[data-pose="sit"] .k-leg-l { animation: k-kick 0.9s ease-in-out infinite alternate; }
+.bot[data-pose="sit"] .k-leg-r { animation: k-kick 0.9s ease-in-out infinite alternate-reverse; }
+@keyframes k-kick { from { transform: rotate(-22deg); } to { transform: rotate(18deg); } }
+.bot[data-pose="walk"] .bot-float { animation: k-step 0.36s ease-in-out infinite alternate; }
+.bot[data-pose="walk"] .k-leg-l { animation: k-stride 0.36s ease-in-out infinite alternate; }
+.bot[data-pose="walk"] .k-leg-r { animation: k-stride 0.36s ease-in-out infinite alternate-reverse; }
+.bot[data-pose="walk"] .k-arm-l { animation: k-stride 0.36s ease-in-out infinite alternate-reverse; }
+.bot[data-pose="walk"] .k-arm-r { animation: k-stride 0.36s ease-in-out infinite alternate; }
+@keyframes k-step { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes k-stride { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+.bot[data-pose="drag"] .k-arm-l { transform: rotate(55deg); }
+.bot[data-pose="drag"] .k-arm-r { transform: rotate(-55deg); }
+
+/* ── body moves (data-b) ── */
+.bot[data-b="hop"] .bot-act { animation: k-hop 0.5s ease-out 2; }
+.bot[data-b="jump"] .bot-act { animation: k-jump 0.85s cubic-bezier(.3, .7, .3, 1); }
+.bot[data-b="flip"] .bot-act { animation: k-flip 0.9s cubic-bezier(.4, 0, .2, 1); }
+.bot[data-b="frontflip"] .bot-act { animation: k-frontflip 0.9s cubic-bezier(.4, 0, .2, 1); }
+.bot[data-b="spin"] .bot-act { animation: k-spinY 0.8s cubic-bezier(.5, 0, .3, 1); }
+.bot[data-b="roll"] .bot-act { animation: k-roll 1s cubic-bezier(.4, 0, .2, 1); }
+.bot[data-b="wiggle"] .bot-act { animation: k-wiggle 0.65s ease-in-out; }
+.bot[data-b="groove"] .bot-act { animation: k-groove 0.45s ease-in-out infinite alternate; }
+.bot[data-b="bounce"] .bot-act { animation: k-bounce 0.3s ease-in-out infinite alternate; }
+.bot[data-b="shiver"] .bot-act { animation: k-shiver 0.08s linear infinite alternate; }
+.bot[data-b="stretch"] .bot-act { animation: k-stretch var(--ms) ease-in-out; }
+.bot[data-b="squish"] .bot-act { animation: k-squish 0.8s cubic-bezier(.3, 1.5, .5, 1); }
+.bot[data-b="moon"] .bot-act { animation: k-moon 0.9s ease-in-out infinite; }
+.bot[data-b="float"] .bot-act { animation: k-float var(--ms) ease-in-out; }
+.bot[data-b="peek"] .bot-act { animation: k-peek var(--ms) ease-in-out; }
+.bot[data-b="pop"] .bot-act { animation: k-pop 0.65s cubic-bezier(.3, 1.6, .5, 1); }
+.bot[data-b="pulse"] .bot-act { animation: k-pulse 0.6s ease-in-out infinite; }
+.bot[data-b="sway"] .bot-act { animation: k-sway 0.8s ease-in-out infinite alternate; }
+.bot[data-b="drill"] .bot-act { animation: k-spinY 0.3s linear infinite; }
+.bot[data-b="boing"] .bot-act { animation: k-boing 1s ease-out; }
+.bot[data-b="tremble"] .bot-act { animation: k-tremble 0.1s linear infinite alternate; }
+.bot[data-b="zigzag"] .bot-act { animation: k-zigzag 1.2s ease-in-out; }
+.bot[data-b="orbit"] .bot-act { animation: k-orbit 1.2s linear; }
+.bot[data-b="grow"] .bot-act { animation: k-grow var(--ms) cubic-bezier(.3, 1.4, .5, 1); }
+.bot[data-b="shrink"] .bot-act { animation: k-shrink var(--ms) cubic-bezier(.3, 1.4, .5, 1); }
+.bot[data-b="swing"] .bot-act { transform-origin: 50% -40%; animation: k-swing 0.8s ease-in-out infinite alternate; }
+.bot[data-b="dash"] .bot-act { animation: k-dash 0.75s cubic-bezier(.3, .8, .3, 1); }
+.bot[data-b="bow"] .bot-act { transform-origin: 50% 100%; animation: k-bow var(--ms) ease-in-out; }
+.bot[data-b="flipside"] .bot-act { animation: k-flipside var(--ms) ease-in-out; }
+.bot[data-b="rocket"] .bot-act { animation: k-rocket var(--ms) cubic-bezier(.5, 0, .3, 1); }
+.bot[data-b="sneeze"] .bot-act { animation: k-sneeze 1s ease-out; }
+.bot[data-b="hiccup"] .bot-act { animation: k-hiccup 0.5s ease-out 3; }
+@keyframes k-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px); } }
+@keyframes k-jump { 0%, 100% { transform: none; } 18% { transform: translateY(3px) scale(1.08, 0.9); } 45% { transform: translateY(-30px) scale(0.95, 1.06); } 72% { transform: translateY(0) scale(1.05, 0.95); } }
+@keyframes k-flip { 0% { transform: translateY(0) rotate(0); } 15% { transform: translateY(4px) scale(1.06, 0.92) rotate(0); } 50% { transform: translateY(-40px) rotate(-200deg); } 100% { transform: translateY(0) rotate(-360deg); } }
+@keyframes k-frontflip { 0% { transform: translateY(0) rotate(0); } 15% { transform: translateY(4px) scale(1.06, 0.92) rotate(0); } 50% { transform: translateY(-40px) rotate(200deg); } 100% { transform: translateY(0) rotate(360deg); } }
+@keyframes k-spinY { 0% { transform: none; } 50% { transform: translateY(-12px) rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+@keyframes k-roll { 0% { transform: none; } 50% { transform: translate(14px, -30px) rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes k-wiggle { 0%, 100% { transform: none; } 20% { transform: rotate(-11deg) scale(1.04); } 40% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+@keyframes k-groove { from { transform: translateX(-6px) rotate(-8deg); } to { transform: translate(6px, -5px) rotate(8deg); } }
+@keyframes k-bounce { from { transform: translateY(0) scale(1.04, 0.96); } to { transform: translateY(-14px) scale(0.97, 1.03); } }
+@keyframes k-shiver { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
+@keyframes k-stretch { 0%, 100% { transform: none; } 40%, 70% { transform: scale(0.9, 1.22); } }
+@keyframes k-squish { 0%, 100% { transform: none; } 30% { transform: scale(1.3, 0.7); } 60% { transform: scale(0.9, 1.1); } }
+@keyframes k-moon { 0% { transform: translateX(14px) rotate(-4deg); } 50% { transform: translateX(-14px) rotate(-8deg); } 100% { transform: translateX(14px) rotate(-4deg); } }
+@keyframes k-float { 0%, 100% { transform: none; } 35%, 70% { transform: translateY(-26px); } }
+@keyframes k-peek { 0%, 100% { transform: none; } 25%, 60% { transform: translateY(46px) scale(0.9); } }
+@keyframes k-pop { 0%, 100% { transform: none; } 40% { transform: scale(1.35); } }
+@keyframes k-pulse { 0%, 50%, 100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1.03); } 40% { transform: scale(1.08); } }
+@keyframes k-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes k-boing { 0%, 100% { transform: none; } 15% { transform: scale(1.2, 0.75); } 35% { transform: scale(0.85, 1.2) translateY(-14px); } 55% { transform: scale(1.1, 0.9); } 75% { transform: scale(0.96, 1.05); } }
+@keyframes k-tremble { from { transform: rotate(-2.5deg) translateX(-1px); } to { transform: rotate(2.5deg) translateX(1px); } }
+@keyframes k-zigzag { 0%, 100% { transform: none; } 20% { transform: translate(-16px, -10px); } 40% { transform: translate(16px, -20px); } 60% { transform: translate(-16px, -30px); } 80% { transform: translate(10px, -14px); } }
+@keyframes k-orbit { 0% { transform: translate(0, 0); } 12.5% { transform: translate(10px, -4px); } 25% { transform: translate(14px, -14px); } 37.5% { transform: translate(10px, -24px); } 50% { transform: translate(0, -28px); } 62.5% { transform: translate(-10px, -24px); } 75% { transform: translate(-14px, -14px); } 87.5% { transform: translate(-10px, -4px); } 100% { transform: translate(0, 0); } }
+@keyframes k-grow { 0%, 100% { transform: none; } 25%, 75% { transform: scale(1.32); } }
+@keyframes k-shrink { 0%, 100% { transform: none; } 25%, 75% { transform: scale(0.6); } }
+@keyframes k-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes k-dash { 0%, 100% { transform: none; } 35% { transform: translateX(44px) skewX(-12deg); } 60% { transform: translateX(40px); } }
+@keyframes k-bow { 0%, 100% { transform: none; } 30%, 65% { transform: rotate(24deg); } }
+@keyframes k-flipside { 0%, 100% { transform: none; } 25%, 75% { transform: scaleX(-1); } }
+@keyframes k-rocket { 0%, 100% { transform: none; } 15% { transform: translateY(4px) scale(1.06, 0.92); } 50% { transform: translateY(-120px); } 70% { transform: translateY(-120px); } }
+@keyframes k-sneeze { 0%, 100% { transform: none; } 45% { transform: scale(1.06, 0.96) rotate(-7deg) translateX(-3px); } 55% { transform: rotate(10deg) translateX(10px) scale(0.95); } }
+@keyframes k-hiccup { 0%, 100% { transform: none; } 20% { transform: translateY(-9px) scale(0.96, 1.05); } }
+
+/* ── head moves (data-hd) ── */
+.bot[data-hd="nod"] .k-head { animation: k-nod 0.35s ease-in-out infinite alternate; }
+.bot[data-hd="no"] .k-head { animation: k-no 0.28s ease-in-out infinite alternate; }
+.bot[data-hd="tilt"] .k-head { transform: rotate(-13deg); }
+.bot[data-hd="bang"] .k-head { animation: k-bang 0.22s ease-in-out infinite alternate; }
+.bot[data-hd="look"] .k-head { animation: k-turn 1.6s ease-in-out; }
+.bot[data-hd="look"] .k-e-open { animation: k-glance 1.6s ease-in-out; }
+.bot[data-hd="spin"] .k-head { transform-origin: 50px 45px; animation: k-spin 0.9s cubic-bezier(.5, 0, .3, 1); }
+.bot[data-hd="bobble"] .k-head { animation: k-bobble 0.4s ease-in-out infinite alternate; }
+.bot[data-hd="pop"] .k-head { animation: k-headpop 1.1s cubic-bezier(.3, 1.3, .5, 1); }
+@keyframes k-nod { from { transform: translateY(0); } to { transform: translateY(3px) rotate(2deg); } }
+@keyframes k-no { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes k-bang { from { transform: none; } to { transform: rotate(14deg) translateY(3px); } }
+@keyframes k-turn { 0%, 100% { transform: none; } 25%, 40% { transform: rotate(-5deg); } 65%, 80% { transform: rotate(5deg); } }
+@keyframes k-glance { 0%, 100% { transform: none; } 25%, 40% { transform: translate(-4.5px, 0); } 65%, 80% { transform: translate(4.5px, -1px); } }
+@keyframes k-bobble { from { transform: rotate(-7deg) translateX(-1px); } to { transform: rotate(7deg) translateX(1px); } }
+@keyframes k-headpop { 0%, 100% { transform: none; } 30%, 70% { transform: translateY(-24px) rotate(-10deg); } }
+
+/* ── arm moves (data-a). Right arm: negative = out and up, positive = across the body. Left arm the other way round. ── */
+.bot[data-a="wave"] .k-arm-r { animation: k-wave-r 1.8s ease-in-out; }
+.bot[data-a="wavel"] .k-arm-l { animation: k-wave-l 1.8s ease-in-out; }
+.bot[data-a="wave2"] .k-arm-r { animation: k-wave-r 1.8s ease-in-out; }
+.bot[data-a="wave2"] .k-arm-l { animation: k-wave-l 1.8s ease-in-out; }
+.bot[data-a="cheer"] .k-arm-l { animation: k-hold-l var(--ms) ease; --r: 150deg; }
+.bot[data-a="cheer"] .k-arm-r { animation: k-hold-r var(--ms) ease; --r: -150deg; }
+.bot[data-a="swing"] .k-arm-l { animation: k-swing-l 0.45s ease-in-out infinite alternate; }
+.bot[data-a="swing"] .k-arm-r { animation: k-swing-r 0.45s ease-in-out infinite alternate; }
+.bot[data-a="robot"] .k-arm-l { animation: k-robot-l 0.8s steps(1) infinite; }
+.bot[data-a="robot"] .k-arm-r { animation: k-robot-r 0.8s steps(1) infinite; }
+.bot[data-a="shrug"] .k-arm-l { animation: k-hold-l var(--ms) ease; --r: 70deg; }
+.bot[data-a="shrug"] .k-arm-r { animation: k-hold-r var(--ms) ease; --r: -70deg; }
+.bot[data-a="facepalm"] .k-arm-r { animation: k-hold-r var(--ms) ease; --r: 150deg; }
+.bot[data-a="scratch"] .k-arm-r { animation: k-scratch var(--ms) ease-in-out; }
+.bot[data-a="salute"] .k-arm-r { animation: k-hold-r var(--ms) cubic-bezier(.3, 1.4, .5, 1); --r: 162deg; }
+.bot[data-a="flex"] .k-arm-l { animation: k-flex-l var(--ms) ease-in-out; }
+.bot[data-a="flex"] .k-arm-r { animation: k-flex-r var(--ms) ease-in-out; }
+.bot[data-a="clap"] .k-arm-l { animation: k-clap-l 0.18s ease-in-out infinite alternate; }
+.bot[data-a="clap"] .k-arm-r { animation: k-clap-r 0.18s ease-in-out infinite alternate; }
+.bot[data-a="flap"] .k-arm-l { animation: k-flap-l 0.22s ease-in-out infinite alternate; }
+.bot[data-a="flap"] .k-arm-r { animation: k-flap-r 0.22s ease-in-out infinite alternate; }
+.bot[data-a="swim"] .k-arm-l { animation: k-round-l 0.9s linear infinite; }
+.bot[data-a="swim"] .k-arm-r { animation: k-round-r 0.9s linear infinite 0.45s; }
+.bot[data-a="windmill"] .k-arm-r { animation: k-round-r 0.55s linear infinite; }
+.bot[data-a="propeller"] .k-arm-l { animation: k-round-l 0.4s linear infinite; }
+.bot[data-a="propeller"] .k-arm-r { animation: k-round-r 0.4s linear infinite; }
+.bot[data-a="ymca"] .k-arm-l { animation: k-ymca-l var(--ms) steps(1) infinite; }
+.bot[data-a="ymca"] .k-arm-r { animation: k-ymca-r var(--ms) steps(1) infinite; }
+.bot[data-a="conduct"] .k-arm-r { animation: k-conduct 0.3s ease-in-out infinite alternate; }
+.bot[data-a="hug"] .k-arm-l { animation: k-hold-l var(--ms) ease; --r: -42deg; }
+.bot[data-a="hug"] .k-arm-r { animation: k-hold-r var(--ms) ease; --r: 42deg; }
+.bot[data-a="pointup"] .k-arm-r { animation: k-hold-r var(--ms) cubic-bezier(.3, 1.4, .5, 1); --r: -172deg; }
+.bot[data-a="point"] .k-arm-r { animation: k-hold-r var(--ms) cubic-bezier(.3, 1.4, .5, 1); --r: -92deg; }
+.bot[data-a="pointl"] .k-arm-l { animation: k-hold-l var(--ms) cubic-bezier(.3, 1.4, .5, 1); --r: 92deg; }
+@keyframes k-wave-r { 0% { transform: rotate(0); } 15%, 45%, 75% { transform: rotate(-158deg); } 30%, 60% { transform: rotate(-122deg); } 100% { transform: rotate(0); } }
+@keyframes k-wave-l { 0% { transform: rotate(0); } 15%, 45%, 75% { transform: rotate(158deg); } 30%, 60% { transform: rotate(122deg); } 100% { transform: rotate(0); } }
+@keyframes k-hold-l { 0%, 100% { transform: rotate(0); } 15%, 85% { transform: rotate(var(--r)); } }
+@keyframes k-hold-r { 0%, 100% { transform: rotate(0); } 15%, 85% { transform: rotate(var(--r)); } }
+@keyframes k-swing-l { from { transform: rotate(20deg); } to { transform: rotate(155deg); } }
+@keyframes k-swing-r { from { transform: rotate(-155deg); } to { transform: rotate(-20deg); } }
+@keyframes k-robot-l { 0% { transform: rotate(90deg); } 25% { transform: rotate(0); } 50% { transform: rotate(-60deg); } 75% { transform: rotate(0); } }
+@keyframes k-robot-r { 0% { transform: rotate(0); } 25% { transform: rotate(-90deg); } 50% { transform: rotate(0); } 75% { transform: rotate(60deg); } }
+@keyframes k-scratch { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(172deg); } 25%, 45%, 65% { transform: rotate(178deg); } 35%, 55%, 75% { transform: rotate(168deg); } 85% { transform: rotate(172deg); } }
+@keyframes k-flex-l { 0%, 100% { transform: rotate(0); } 15%, 45%, 75% { transform: rotate(100deg); } 30%, 60%, 85% { transform: rotate(84deg); } }
+@keyframes k-flex-r { 0%, 100% { transform: rotate(0); } 15%, 45%, 75% { transform: rotate(-100deg); } 30%, 60%, 85% { transform: rotate(-84deg); } }
+@keyframes k-clap-l { from { transform: rotate(-10deg); } to { transform: rotate(-45deg); } }
+@keyframes k-clap-r { from { transform: rotate(10deg); } to { transform: rotate(45deg); } }
+@keyframes k-flap-l { from { transform: rotate(40deg); } to { transform: rotate(110deg); } }
+@keyframes k-flap-r { from { transform: rotate(-40deg); } to { transform: rotate(-110deg); } }
+@keyframes k-round-l { to { transform: rotate(360deg); } }
+@keyframes k-round-r { to { transform: rotate(-360deg); } }
+@keyframes k-ymca-l { 0% { transform: rotate(150deg); } 25% { transform: rotate(-160deg); } 50% { transform: rotate(130deg); } 75% { transform: rotate(170deg); } }
+@keyframes k-ymca-r { 0% { transform: rotate(-150deg); } 25% { transform: rotate(160deg); } 50% { transform: rotate(-30deg); } 75% { transform: rotate(-170deg); } }
+@keyframes k-conduct { from { transform: rotate(-110deg); } to { transform: rotate(-60deg); } }
+
+/* ── floating effects (data-fx) ── */
+.k-fx { position: absolute; top: 4px; left: 50%; pointer-events: none; font-weight: 700; line-height: 1; }
+.k-fx i { position: absolute; left: 0; top: 0; font-style: normal; opacity: 0; }
+.k-fx i:nth-child(1) { --dx: -36px; }
+.k-fx i:nth-child(2) { --dx: 28px; }
+.k-fx i:nth-child(3) { --dx: -6px; }
+.k-fx i:nth-child(4) { --dx: 42px; }
+.bot[data-fx="notes"] .k-fx-notes i, .bot[data-fx="hearts"] .k-fx-hearts i, .bot[data-fx="stars"] .k-fx-stars i, .bot[data-fx="question"] .k-fx-question i,
+.bot[data-fx="bang"] .k-fx-bang i, .bot[data-fx="sweat"] .k-fx-sweat i, .bot[data-fx="bubbles"] .k-fx-bubbles i, .bot[data-fx="lightning"] .k-fx-lightning i,
+.bot[data-fx="confetti"] .k-fx-confetti i { animation: k-rise 1.1s ease-out infinite; }
+.k-fx i:nth-child(2) { animation-delay: 0.28s !important; }
+.k-fx i:nth-child(3) { animation-delay: 0.56s !important; }
+.k-fx i:nth-child(4) { animation-delay: 0.84s !important; }
+@keyframes k-rise { 0% { opacity: 0; transform: translate(0, 26px) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -34px) scale(1.1) rotate(-12deg); } }
+.k-fx-notes { color: var(--accent); font-size: 17px; }
+.k-fx-hearts { color: #EF8B7E; font-size: 16px; }
+.k-fx-stars { color: #F5D98B; font-size: 15px; }
+.k-fx-question, .k-fx-bang { color: var(--text); font-size: 20px; font-family: var(--font-mono), monospace; }
+.k-fx-sweat { color: #7FB7E8; font-size: 14px; }
+.k-fx-bubbles { color: rgba(170, 215, 255, 0.8); font-size: 14px; }
+.k-fx-lightning { color: #F5D98B; font-size: 18px; }
+.k-fx-confetti i { width: 6px; height: 9px; border-radius: 1px; }
+.k-fx-confetti i:nth-child(1) { background: #EF8B7E; }
+.k-fx-confetti i:nth-child(2) { background: #F5D98B; }
+.k-fx-confetti i:nth-child(3) { background: #7FB7E8; }
+.k-fx-confetti i:nth-child(4) { background: #8FD19E; }
+.k-fx-zzz { margin-left: 22px; font-family: var(--font-mono), monospace; color: var(--accent); font-size: 15px; }
+.k-fx-zzz i:nth-child(2) { font-size: 12px; }
+.k-fx-zzz i:nth-child(3) { font-size: 10px; }
+.bot[data-mood="sleep"] .k-fx-zzz i, .bot[data-fx="zzz"] .k-fx-zzz i { animation: k-z 2.4s ease-in infinite; }
+@keyframes k-z { 0% { opacity: 0; transform: translate(0, 10px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(16px, -30px); } }
+/* dizzy stars circling the head */
+.k-orbit { position: absolute; left: 50%; top: 14px; width: 0; height: 0; pointer-events: none; opacity: 0; }
+.k-orbit i { position: absolute; left: -5px; top: -5px; font-style: normal; color: #F5D98B; font-size: 12px; }
+.bot[data-mood="dizzy"] .k-orbit { opacity: 1; animation: k-orbit-spin 1.1s linear infinite; }
+.k-orbit i:nth-child(1) { transform: translate(30px, 0); }
+.k-orbit i:nth-child(2) { transform: translate(-30px, 0); }
+.k-orbit i:nth-child(3) { transform: translate(0, -8px); }
+@keyframes k-orbit-spin { from { transform: scaleY(0.35) rotate(0); } to { transform: scaleY(0.35) rotate(360deg); } }
+
+/* ── speech bubble ── */
+.bot-say { position: absolute; bottom: calc(100% + 2px); right: 4px; width: max-content; max-width: 250px; padding: 10px 14px; border-radius: 16px 16px 5px 16px; background: #1D1E22; border: 1px solid var(--line-2); color: var(--text); font-size: 13.5px; line-height: 1.45; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); pointer-events: none; opacity: 0; transform: translateY(8px) scale(0.94); transform-origin: 90% 100%; transition: opacity 0.22s ease, transform 0.32s cubic-bezier(.2, 1.3, .4, 1); }
+.bot[data-h="l"] .bot-say { right: auto; left: 4px; border-radius: 16px 16px 16px 5px; transform-origin: 10% 100%; }
+.bot[data-v="t"] .bot-say { bottom: auto; top: calc(100% + 4px); transform: translateY(-8px) scale(0.94); transform-origin: 90% 0; border-radius: 16px 5px 16px 16px; }
+.bot[data-v="t"][data-h="l"] .bot-say { transform-origin: 10% 0; border-radius: 5px 16px 16px 16px; }
+.site[lang="ar"] .bot-say { font-family: var(--font-ar), sans-serif; }
+.bot .bot-say.on { opacity: 1; transform: none; }
+
+/* ── the catch-the-star mini game ── */
+.k-star { position: fixed; left: 0; top: 0; z-index: 69; transform: var(--p); width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: none; filter: drop-shadow(0 0 10px rgba(245, 217, 139, 0.7)); -webkit-tap-highlight-color: transparent; }
+.k-star[data-on] { display: block; animation: k-star-in 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+.k-star svg { width: 100%; height: 100%; animation: k-twinkle 1.4s ease-in-out infinite; }
+.k-star[data-caught] { animation: k-star-out 0.4s ease-in forwards; }
+html.has-cursor .k-star { cursor: pointer; }
+@keyframes k-star-in { from { transform: var(--p) scale(0) rotate(-90deg); } to { transform: var(--p) scale(1); } }
+@keyframes k-star-out { to { transform: var(--p) scale(0) rotate(180deg); opacity: 0; } }
+@keyframes k-twinkle { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
+
+@media (max-width: 760px) {
+  .bot { width: 74px; }
+  .bot-say { max-width: 210px; font-size: 12.5px; padding: 8px 12px; }
+}
+@media print { .bot, .k-star { display: none !important; } }
+html[data-lite] .bot, html[data-lite] .bot *, html[data-lite] .k-star, html[data-lite] .k-star * { animation: none !important; }
+html[data-lite] .bot, html[data-lite] .bot-lean { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .bot, .bot *, .k-star, .k-star * { animation: none !important; }
+  .bot, .bot-lean { transition: none !important; }
+}

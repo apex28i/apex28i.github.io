@@ -2,10 +2,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Content } from "@/content";
 import { goTo, downloadCv } from "@/lib/scroll";
+import { PALETTE } from "./koki/text";
+import type { Locale } from "@/content";
+
+const koki = (cmd: string) => () => window.dispatchEvent(new CustomEvent("koki", { detail: { type: "cmd", cmd } }));
 
 type Item = { id: string; label: string; hint: string; run: () => void };
 
-export default function CommandPalette({ c }: { c: Content }) {
+export default function CommandPalette({ c, locale }: { c: Content; locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
@@ -13,6 +17,7 @@ export default function CommandPalette({ c }: { c: Content }) {
   const opener = useRef<HTMLElement | null>(null);
   const p = c.ui.palette;
   const n = c.ui.nav;
+  const k10 = PALETTE[locale];
 
   const close = useCallback(() => {
     setOpen(false);
@@ -32,13 +37,20 @@ export default function CommandPalette({ c }: { c: Content }) {
       sec("experience", c.ui.experience.kicker.split("/ ")[1] ?? "Experience"),
       sec("contact", n.contact),
       { id: "cv", label: p.cv, hint: "PDF", run: downloadCv },
-      { id: "copy", label: p.copy, hint: k.email, run: () => { navigator.clipboard?.writeText(k.email).then(() => window.dispatchEvent(new CustomEvent("bot", { detail: "copy" }))); } },
+      { id: "copy", label: p.copy, hint: k.email, run: () => { navigator.clipboard?.writeText(k.email).then(() => window.dispatchEvent(new CustomEvent("koki", { detail: { type: "copy" } }))); } },
       { id: "mail", label: p.mail, hint: p.mailHint, run: () => { window.location.href = `mailto:${k.email}`; } },
       { id: "gh", label: p.gh, hint: "apex28i", run: () => { window.open(k.github, "_blank", "noopener,noreferrer"); } },
       { id: "li", label: p.li, hint: "apex28dev", run: () => { window.open(k.linkedin, "_blank", "noopener,noreferrer"); } },
       { id: "lang", label: p.lang, hint: n.lang, run: () => { window.location.href = n.langHref; } },
+      { id: "k-move", label: k10.move, hint: k10.moveHint, run: koki("move") },
+      { id: "k-dance", label: k10.dance, hint: k10.group, run: koki("dance") },
+      { id: "k-follow", label: k10.follow, hint: k10.group, run: koki("follow") },
+      { id: "k-star", label: k10.star, hint: "⭐", run: koki("star") },
+      { id: "k-sound", label: k10.sound, hint: "🔊", run: koki("sound") },
+      { id: "k-nap", label: k10.nap, hint: "zZz", run: koki("nap") },
+      { id: "k-hide", label: k10.hide, hint: k10.group, run: koki("hide") },
     ];
-  }, [c, p, n]);
+  }, [c, p, n, k10]);
 
   const shown = items.filter((i) => (i.label + " " + i.hint).toLowerCase().includes(q.trim().toLowerCase()));
 
