@@ -148,13 +148,13 @@ export default function Koki({ lang }: { lang: Lang }) {
       if (!seen.has(i)) { seen.add(i); store.set("koki.seen", JSON.stringify([...seen])); }
     };
     const byName = (n: string) => play(MOVE[n]);
-    /** A random move, never one of the last dozen. */
+    /** A random move, never one of the last few. */
     const recent: number[] = [];
     const randomMove = () => {
       let i = 0;
       do { i = Math.floor(Math.random() * MOVES.length); } while (recent.includes(i));
       recent.push(i);
-      if (recent.length > 12) recent.shift();
+      if (recent.length > Math.min(5, MOVES.length - 2)) recent.shift();
       return i;
     };
     const nextTrick = () => {
@@ -213,7 +213,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       if (dist < 4) return 0;
       if (still) { place(to.x, to.y); return 0; }
       const walk = Math.abs(dy) < 24 && to.y > vh() - size().h - 60 && dist < 520;
-      const ms = (walk ? Math.max(1200, dist * 7) : Math.max(1100, Math.min(4200, dist * 3.4))) / speed;
+      const ms = (walk ? Math.max(1000, dist * 6.5) : Math.max(800, Math.min(2800, dist * 2.6))) / speed;
       el.style.transition = `transform ${ms}ms ${walk ? "linear" : "cubic-bezier(.45, .05, .3, 1)"}`;
       moving = true;
       el.dataset.moving = "";
@@ -357,7 +357,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       asleep = false;
       baseFace = "idle";
       face("happy", 1400);
-      if (say) { byName("Big stretch"); talk(L(T.wake), 2400, 2); }
+      if (say) { byName("Hello wave"); talk(L(T.wake), 2400, 2); }
     }
     const poke = () => wake();
     const sleep = () => {
@@ -408,7 +408,7 @@ export default function Koki({ lang }: { lang: Lang }) {
         beep("star");
         byName("Jump for joy");
         talk(L(T.starGot, { n: stars }), 2800, 3);
-        if (stars === 5) { setBase(); later(() => { byName("King Koki"); talk(L(T.starCrown), 3600, 3); }, 2900); }
+        if (stars === 5) { setBase(); later(() => { byName("Champion"); talk(L(T.starCrown), 3600, 3); }, 2900); }
       }, ms + 40);
     };
 
@@ -440,19 +440,18 @@ export default function Koki({ lang }: { lang: Lang }) {
     const free = () => !hovering && !dragging && !following && !asleep && !chasing && !hidden && !document.hidden;
     const roam = () => {
       if (still) return;
-      if (!free() || seat || now() < holdUntil) { later(roam, 900); return; }
-      if (moving) { later(roam, 400); return; }
+      if (!free() || seat || now() < holdUntil || moving) { later(roam, 1500); return; }
       const s = spot();
       const ms = go(s.x, s.y);
-      later(roam, ms + rnd(200, 1100));
+      later(roam, ms + rnd(9000, 18000)); // fly somewhere, then stay a while
     };
-    later(roam, 6200);
+    later(roam, 9000);
     const tricks = () => {
-      later(tricks, rnd(2600, 5200));
-      if (still || !free() || playing) return;
+      later(tricks, rnd(9000, 16000));
+      if (still || !free() || playing || moving) return;
       play(randomMove());
     };
-    later(tricks, 7000);
+    later(tricks, 12000);
     const chatter = () => {
       later(chatter, rnd(8000, 13000));
       if (!free() || now() - lastTalk < 6500) return;
@@ -522,7 +521,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       if (seat && !seatRaf) seatRaf = requestAnimationFrame(followSeat);
       if (!saidBottom && window.scrollY + vh() >= document.documentElement.scrollHeight - 60) {
         saidBottom = true;
-        later(() => { byName("Celebrate"); talk(L(T.bottom), 3200, 2); }, 300);
+        later(() => { byName("Party time"); talk(L(T.bottom), 3200, 2); }, 300);
       }
       if (still || moving || dragging || following || seat) return;
       if (!fine) setLook(0, Math.sign(dy) * 2.6);
@@ -551,8 +550,6 @@ export default function Koki({ lang }: { lang: Lang }) {
         if (!still && !playing && first) {
           if (id === "contact") byName("Groove");
           else if (id === "about") byName("Hello wave");
-          else if (id === "skills") byName("Fix it");
-          else if (id === "experience") byName("Salute");
         }
       }
     }, { rootMargin: "-45% 0px -50% 0px" });
@@ -621,7 +618,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       hidden = v;
       store.set("koki.hidden", v ? "1" : "0");
       if (v) { setFollow(false); hideStar(); setOn(false); el.dataset.hidden = ""; }
-      else { el.removeAttribute("data-hidden"); const s = home(); place(s.x, s.y); byName("Surprise!"); talk(L(T.shown), 2600, 3); }
+      else { el.removeAttribute("data-hidden"); const s = home(); place(s.x, s.y); byName("Jump for joy"); talk(L(T.shown), 2600, 3); }
     };
     function command(cmd: string) {
       if (cmd === "hide") return setHidden(!hidden);
@@ -695,7 +692,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       lastPoke = now();
       const dizzy = shakes.filter((t) => now() - t < 1500).length >= 5;
       if (dizzy) { perform({ en: "", ar: "", ms: 2600, b: "tremble", face: "dizzy" }); talk(L(T.dizzy), 2800, 3); beep("sad"); }
-      else { byName("Wiggle"); talk(L(T.drop), 2400, 3); }
+      else { byName("Spin"); talk(L(T.drop), 2400, 3); }
     };
     listen(b, "pointerup", release);
     listen(b, "pointercancel", release);

@@ -44,7 +44,7 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 | Cursor and magnetic buttons | `src/components/Cursor.tsx` |
 | Experience: companies and roles, right under the hero | `src/components/Companies.tsx` |
 | Architecture sketches on project cards | `src/components/Diagrams.tsx` |
-| Koki, the site robot: engine, 100 moves, lines (EN/AR), drawing, styles, beeps | `src/components/koki/` |
+| Koki, the site robot: engine, moves, lines (EN/AR), drawing, styles, beeps | `src/components/koki/` |
 | CV generator | `scripts/generate-cv.mjs` |
 
 
@@ -57,9 +57,9 @@ Project logos are in `public/logos/` and referenced by the `logo` field of each 
 
 ## Koki
 
-Koki is the robot companion. He roams the side margins (the bottom edge on phones), sits on cards, follows the cursor on double-tap, can be dragged, plays a catch-the-star game, changes costume per section and talks in both languages.
+Koki is the robot companion. Now and then he flies to a new spot in the side margins (the bottom edge on phones) and rests there; he sits on cards, follows the cursor on double-tap, can be dragged, plays a catch-the-star game, changes costume per section and talks in both languages.
 
-- `moves.ts`: the 100 moves, each a mix of body, head and arm motion, face, effect and props from `koki.css`. Add a move by adding a line.
+- `moves.ts`: his moves (the dances and a few favourites), each a mix of body, head and arm motion, face, effect and props from `koki.css`. Add a move by adding a line.
 - `text.ts`: everything he says, English and Arabic. Lines are about Koki or about the site, never claims about Zuhair's work.
 - `Koki.tsx`: the engine. It writes data attributes and transforms directly; React only renders the speech bubble.
 - Visitors' progress (moves seen, stars, sound on/off, hidden) is kept in `localStorage` under `koki.*`.

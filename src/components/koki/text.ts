@@ -84,7 +84,7 @@ export const T = {
     ["Beep. Just checking my battery. 87%. We're good.", "بيب. أفحص بطاريتي. 87٪. تمام."],
     ["Is it just me or is this site really smooth?", "هل أنا فقط أم الموقع سلس جدًا؟"],
     ["Try dragging me somewhere new.", "جرّب تسحبني لمكان جديد."],
-    ["I practise my moves when nobody's looking.", "أتمرن على حركاتي لما محد يشوفني."],
+    ["I practise my dance moves when nobody's looking.", "أتمرن على رقصاتي لما محد يشوفني."],
     ["Do you like my thruster? I polished it.", "عجبك محرّكي؟ لمّعته اليوم."],
     ["Fun fact: my name has two Ks. Twice the K.", "معلومة: اسمي فيه حرفين K. ضعف الـK."],
     ["If you see a star ⭐, tap it. I'll catch it.", "إذا شفت نجمة ⭐ اضغطها، وأنا أمسكها."],
@@ -94,7 +94,6 @@ export const T = {
     ["My antenna picks up good vibes only 📡", "إريلي يلقط الطاقة الإيجابية بس 📡"],
     ["Sometimes I just float here and think about CSS.", "أحيانًا أطفو هنا وأفكر بالـCSS."],
     ["I'm 100% bug free. Mostly. Probably.", "أنا خالي من الأخطاء 100٪. غالبًا. يمكن."],
-    ["Stars caught so far: {y} ⭐", "النجوم التي أمسكناها: {y} ⭐"],
     ["You've scrolled about {z} screens. Impressive!", "نزلت تقريبًا {z} شاشات. ممتاز!"],
     ["Hmm hmm hmm ♪ just humming.", "همم همم ♪ أدندن بس."],
   ),
@@ -165,7 +164,7 @@ export const T = {
   ),
   tapExtra: P(
     ["Hehe!", "هههه!"], ["Again? OK!", "مرة ثانية؟ ماشي!"], ["Watch this!", "شوف هاي!"], ["Beep boop ♪", "بيب بوب ♪"],
-    ["That tickles!", "دغدغتني!"], ["Ta-da! ✨", "تادا! ✨"], ["I've got 100 of these.", "عندي 100 من هاي."],
+    ["That tickles!", "دغدغتني!"], ["Ta-da! ✨", "تادا! ✨"],
   ),
 
   grab: P(["Wheee! 🎢", "ووووي! 🎢"], ["Up we go!", "نطير!"], ["Where are we going?", "وين رايحين؟"]),
@@ -203,8 +202,8 @@ export const T = {
 };
 
 export const PALETTE = {
-  en: { group: "Koki", move: "Koki: surprise me", moveHint: "100 moves", dance: "Koki: dance!", follow: "Koki: follow my cursor", star: "Koki: play catch the star", sound: "Koki: sound on / off", nap: "Koki: take a nap", hide: "Koki: hide / show" },
-  ar: { group: "كوكي", move: "كوكي: فاجئني", moveHint: "100 حركة", dance: "كوكي: ارقص!", follow: "كوكي: اتبع المؤشر", star: "كوكي: لعبة النجمة", sound: "كوكي: تشغيل / إيقاف الصوت", nap: "كوكي: نام شوية", hide: "كوكي: إخفاء / إظهار" },
+  en: { group: "Koki", move: "Koki: surprise me", moveHint: "Random move", dance: "Koki: dance!", follow: "Koki: follow my cursor", star: "Koki: play catch the star", sound: "Koki: sound on / off", nap: "Koki: take a nap", hide: "Koki: hide / show" },
+  ar: { group: "كوكي", move: "كوكي: فاجئني", moveHint: "حركة عشوائية", dance: "كوكي: ارقص!", follow: "كوكي: اتبع المؤشر", star: "كوكي: لعبة النجمة", sound: "كوكي: تشغيل / إيقاف الصوت", nap: "كوكي: نام شوية", hide: "كوكي: إخفاء / إظهار" },
 };
 
 export const pick = (pool: Pool, lang: Lang, vars: Record<string, string | number> = {}) => {
