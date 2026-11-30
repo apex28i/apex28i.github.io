@@ -35,7 +35,6 @@ const HOVERS: [string, string][] = [
   ['a[href^="mailto:"], .contact-cta .btn-ghost', "email"], ['a[href*="github.com"]', "github"], ['a[href*="linkedin.com"]', "linkedin"],
   [".lang", "lang"], [".idx-row", "index"], [".chips li", "chip"], [".nav-links a", "nav"],
 ];
-const IDLE = MOVES.map((m, i) => (m.idle ? i : -1)).filter((i) => i >= 0);
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const store = {
@@ -143,24 +142,47 @@ export default function Koki({ lang }: { lang: Lang }) {
       playT = later(stop, mv.ms);
       beep(mv.b === "jump" || mv.b === "rocket" || mv.b === "flip" ? "jump" : mv.face === "sad" ? "sad" : "happy");
     };
-    const play = (i: number, announce = false) => {
+    const play = (i: number) => {
       wake(false);
       perform(MOVES[i]);
-      const first = !seen.has(i);
-      seen.add(i);
-      if (first) store.set("koki.seen", JSON.stringify([...seen]));
-      if (announce) {
-        const mv = MOVES[i];
-        talk(fill(T.move[lang], { n: i + 1, x: lang === "ar" ? mv.ar : mv.en, y: seen.size }), Math.max(2200, mv.ms + 600), 2);
-        if (first && seen.size === MOVES.length) later(() => talk(L(T.allMoves), 5000, 3), mv.ms + 700);
-      }
+      if (!seen.has(i)) { seen.add(i); store.set("koki.seen", JSON.stringify([...seen])); }
     };
     const byName = (n: string) => play(MOVE[n]);
-    const nextTrick = () => {
-      const fresh = MOVES.map((_, i) => i).filter((i) => !seen.has(i));
-      const list = fresh.length ? fresh : MOVES.map((_, i) => i);
-      play(list[Math.floor(Math.random() * list.length)], true);
+    /** A random move, never one of the last dozen. */
+    const recent: number[] = [];
+    const randomMove = () => {
+      let i = 0;
+      do { i = Math.floor(Math.random() * MOVES.length); } while (recent.includes(i));
+      recent.push(i);
+      if (recent.length > 12) recent.shift();
+      return i;
     };
+    const nextTrick = () => {
+      play(randomMove());
+      const r = Math.random();
+      if (r < 0.35) talk(L(T.tapExtra), 2000);
+      else if (r < 0.75) later(() => talk(chat(), 4800, 2), 500);
+    };
+
+    /* ── chatter: mostly about Zuhair, picked from shuffled decks so lines do not repeat until a pool is used up ── */
+    const decks = new Map<Pool, Pool>();
+    const deal = (pool: Pool, vars: Record<string, string | number> = {}) => {
+      let d = decks.get(pool);
+      if (!d || !d.length) { d = [...pool].sort(() => Math.random() - 0.5); decks.set(pool, d); }
+      return fill(d.pop()![lang], vars);
+    };
+    let currentSec = "top";
+    const SECTION_POOL: Record<string, Pool> = { experience: T.zXp, projects: T.zWork, skills: T.zStack, anatomy: T.zStack, contact: T.zPitch, about: T.zAbout, top: T.zAbout };
+    function chat() {
+      const r = Math.random();
+      if (r < 0.16) {
+        const pool = night && Math.random() < 0.3 ? T.museNight : morning && Math.random() < 0.25 ? T.museMorning : T.muse;
+        return deal(pool, { y: stars, z: Math.max(1, Math.round(scrolled / vh())) });
+      }
+      if (r < 0.6) return deal(SECTION_POOL[currentSec] ?? T.zAbout);
+      const mix = Math.random();
+      return deal(mix < 0.4 ? T.zPitch : mix < 0.7 ? T.zWork : mix < 0.85 ? T.zAbout : T.zXp);
+    }
 
     /* ── position and travel ── */
     const pos = { x: 0, y: 0 };
@@ -172,6 +194,7 @@ export default function Koki({ lang }: { lang: Lang }) {
     const place = (x: number, y: number) => {
       pos.x = x; pos.y = y;
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      if (moving) return; // mid-flight: sideLoop tracks the real position
       const { w } = size();
       el.dataset.h = x + w / 2 < vw() / 2 ? "l" : "r";
       el.dataset.v = y < 190 ? "t" : "b";
@@ -190,7 +213,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       if (dist < 4) return 0;
       if (still) { place(to.x, to.y); return 0; }
       const walk = Math.abs(dy) < 24 && to.y > vh() - size().h - 60 && dist < 520;
-      const ms = (walk ? Math.max(900, dist * 6.5) : Math.max(700, Math.min(2400, dist * 2.4))) / speed;
+      const ms = (walk ? Math.max(1200, dist * 7) : Math.max(1100, Math.min(4200, dist * 3.4))) / speed;
       el.style.transition = `transform ${ms}ms ${walk ? "linear" : "cubic-bezier(.45, .05, .3, 1)"}`;
       moving = true;
       el.dataset.moving = "";
@@ -203,6 +226,7 @@ export default function Koki({ lang }: { lang: Lang }) {
         moving = false;
         el.removeAttribute("data-moving");
         el.style.transition = "";
+        place(pos.x, pos.y); // same spot; refreshes the bubble side now that he has landed
         if (el.dataset.pose === "walk") setPose("fly");
         if (lean.current) lean.current.style.transform = "";
         setLook(0, 0);
@@ -410,42 +434,54 @@ export default function Koki({ lang }: { lang: Lang }) {
       }, still ? 0 : 900);
     }, still ? 200 : 1000);
 
-    /* ── idle life ── */
-    let hovering = false, dragging = false;
+    /* ── life: always on the move, random moves on the way, lots of talking ── */
+    let hovering = false, dragging = false, holdUntil = 0;
     const busy = () => hovering || dragging || following || asleep || playing || moving || chasing || hidden || document.hidden;
-    const life = () => {
-      later(life, rnd(5500, 9500));
-      if (hidden || document.hidden) return;
-      if (now() > nextStarAt && !asleep && !dragging) { nextStarAt = now() + rnd(90000, 150000); spawnStar(); return; }
-      if (busy()) return;
-      if (seat) {
-        if (now() > seatUntil) { standUp(); const s = spot(); go(s.x, s.y); }
-        else if (!still && Math.random() < 0.35) play(IDLE[Math.floor(Math.random() * IDLE.length)]);
-        return;
-      }
-      const r = Math.random();
-      if (!still && r < 0.36) { const s = spot(); go(s.x, s.y); }
-      else if (!still && r < 0.5 && sit()) { /* sitting */ }
-      else if (!still && r < 0.78) play(IDLE[Math.floor(Math.random() * IDLE.length)]);
-      else if (now() - lastTalk > 25000) {
-        const pool = night && Math.random() < 0.3 ? T.museNight : morning && Math.random() < 0.2 ? T.museMorning : T.muse;
-        talk(L(pool, { x: seen.size, y: stars, z: Math.max(1, Math.round(scrolled / vh())) }), 4200);
-        face("happy", 1500);
-      }
+    const free = () => !hovering && !dragging && !following && !asleep && !chasing && !hidden && !document.hidden;
+    const roam = () => {
+      if (still) return;
+      if (!free() || seat || now() < holdUntil) { later(roam, 900); return; }
+      if (moving) { later(roam, 400); return; }
+      const s = spot();
+      const ms = go(s.x, s.y);
+      later(roam, ms + rnd(200, 1100));
     };
-    later(life, 8000);
+    later(roam, 6200);
+    const tricks = () => {
+      later(tricks, rnd(2600, 5200));
+      if (still || !free() || playing) return;
+      play(randomMove());
+    };
+    later(tricks, 7000);
+    const chatter = () => {
+      later(chatter, rnd(8000, 13000));
+      if (!free() || now() - lastTalk < 6500) return;
+      talk(chat(), 4800);
+    };
+    later(chatter, 11000);
+    // While flying, keep the speech bubble on the side of the screen with room, based on where Koki actually is right now.
+    const sideLoop = window.setInterval(() => {
+      if (!moving) return;
+      const r = el.getBoundingClientRect();
+      el.dataset.h = r.left + r.width / 2 < vw() / 2 ? "l" : "r";
+      el.dataset.v = r.top < 190 ? "t" : "b";
+    }, 250);
+    const starLoop = window.setInterval(() => {
+      if (now() > nextStarAt && free()) { nextStarAt = now() + rnd(90000, 150000); spawnStar(); }
+    }, 10000);
     const napTimer = window.setInterval(() => {
       if (hidden) return;
-      if (!asleep && !dragging && !following && now() - lastPoke > 40000 && !document.hidden) sleep();
-      else if (asleep && !dreamed && now() - lastPoke > 52000) { dreamed = true; talk(L(T.dream), 3000); }
+      if (!asleep && !dragging && !following && now() - lastPoke > 90000 && !document.hidden) sleep();
+      else if (asleep && !dreamed && now() - lastPoke > 102000) { dreamed = true; talk(L(T.dream), 3000); }
     }, 4000);
 
     /* ── pointer: eyes, follow, hover reactions ── */
     const lastHover: Record<string, number> = {};
     let pointAtT = 0;
     const pointAt = (target: Element) => {
-      if (busy() || now() - pointAtT < 25000 || seat) return;
+      if (!free() || now() - pointAtT < 25000 || seat) return;
       pointAtT = now();
+      holdUntil = now() + 5200;
       const r = target.getBoundingClientRect();
       const { w, h } = size();
       const right = r.right + w + 16 < vw();
@@ -503,6 +539,7 @@ export default function Koki({ lang }: { lang: Lang }) {
         if (!e.isIntersecting) continue;
         const id = e.target.id;
         secP = COSTUME[id] ?? {};
+        currentSec = id;
         applyProps();
         if (asleep || hidden) continue;
         const first = !greeted.has(id);
@@ -511,7 +548,7 @@ export default function Koki({ lang }: { lang: Lang }) {
         greeted.add(id);
         talk(L(T.sections[id]), 3600, 2);
         face(SECTION_FACE[id] ?? "happy", 2600);
-        if (!still && !busy() && first) {
+        if (!still && !playing && first) {
           if (id === "contact") byName("Groove");
           else if (id === "about") byName("Hello wave");
           else if (id === "skills") byName("Fix it");
@@ -590,7 +627,7 @@ export default function Koki({ lang }: { lang: Lang }) {
       if (cmd === "hide") return setHidden(!hidden);
       if (hidden) setHidden(false);
       if (cmd === "move") { wake(false); nextTrick(); }
-      else if (cmd === "dance") { wake(false); play(MOVE["Disco"], true); }
+      else if (cmd === "dance") { wake(false); play(MOVE["Disco"]); }
       else if (cmd === "follow") setFollow(!following);
       else if (cmd === "star") { wake(false); spawnStar(); }
       else if (cmd === "sound") { const v = !soundOn(); setSound(v); talk(L(v ? T.soundOn : T.soundOff), 2400, 3); if (v) beep("happy"); }
@@ -683,6 +720,8 @@ export default function Koki({ lang }: { lang: Lang }) {
     return () => {
       timers.forEach(clearTimeout);
       clearInterval(napTimer);
+      clearInterval(starLoop);
+      clearInterval(sideLoop);
       clearTimeout(settle); clearTimeout(resizeT); clearTimeout(selT);
       cancelAnimationFrame(raf); cancelAnimationFrame(fRaf); cancelAnimationFrame(seatRaf);
       io.disconnect();
