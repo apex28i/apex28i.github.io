@@ -1,62 +1,41 @@
-"use client";
-import { useEffect, useState } from "react";
 import type { Content } from "@/content";
-import HeroPhone from "./HeroPhone";
+import Layers from "./Layers";
+import Logo from "./Logo";
 
-function Rotator({ items }: { items: string[] }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const html = document.documentElement;
-    if (html.hasAttribute("data-lite") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 2400);
-    return () => clearInterval(id);
-  }, [items.length]);
-  return (
-    <span className="rotator">
-      <span key={i} className="rotator-word">{items[i]}</span>
-    </span>
-  );
-}
-
-export default function Hero({ c }: { c: Content }) {
+export default function Hero({ c, rtl }: { c: Content; rtl: boolean }) {
   const h = c.ui.hero;
+  const all = [...c.featured, ...c.other];
   return (
     <section id="top" className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow rise" style={{ ["--d" as string]: "0ms" }}>
-            <span className="dot" /> {h.open}
-          </p>
-          <h1 className="hero-name rise" style={{ ["--d" as string]: "80ms" }}>
-            {c.name.split(" ").map((word, w) => (
-              <span key={w} className="hn-line">
-                {word.split("").map((ch, i) => (
-                  <span key={i} className="ch">{ch}</span>
-                ))}
-              </span>
-            ))}
-          </h1>
-          <p className="hero-role rise" style={{ ["--d" as string]: "160ms" }}>
-            <span className="role-title">{c.title}</span>
-            <span className="accent">{c.positioning}</span>
-          </p>
-          <p className="hero-line rise" style={{ ["--d" as string]: "230ms" }}>
-            <span className="prompt" aria-hidden="true">&gt;</span> {h.build} <Rotator items={c.rotating} />
-          </p>
-          <p className="hero-intro rise" style={{ ["--d" as string]: "290ms" }}>{c.tagline}</p>
-          <div className="hero-cta rise" style={{ ["--d" as string]: "360ms" }}>
-            <a className="btn btn-primary" href="#projects">{h.view}</a>
-            <a className="btn btn-ghost" href="/Zuhair-Saleh-CV.pdf" download>{h.cv}</a>
-            <a className="btn btn-link" href="#contact">{h.contact} <span aria-hidden="true">{h.arrow}</span></a>
+      <div className="wrap">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="open-tag"><i aria-hidden="true" />{h.open}</p>
+            <h1>
+              {h.lines.map((l, i) => (
+                <span key={l} className={i > 1 ? "blue" : ""} style={{ ["--i" as string]: i }}>{l} </span>
+              ))}
+            </h1>
+            <p className="hero-role">{c.title} · {c.positioning}</p>
+            <p className="hero-intro">{c.tagline}</p>
+            <div className="hero-cta">
+              <a className="btn btn-blue" href="#projects">{h.view}</a>
+              <a className="link" href={`mailto:${c.contact.email}`}>{h.email}</a>
+            </div>
           </div>
-          <dl className="hero-facts rise" style={{ ["--d" as string]: "430ms" }}>
-            {[c.phoneApps.length, c.featured.length, c.experience.length].map((n, i) => (
-              <div key={i}><dt>{h.facts[i]}</dt><dd>{String(n).padStart(2, "0")}</dd></div>
-            ))}
-          </dl>
+          <Layers c={c} rtl={rtl} />
         </div>
-        <div className="hero-stage-col">
-          <HeroPhone c={c} />
+
+        <div className="products">
+          <p>{c.ui.products}</p>
+          <ul>
+            {all.map((p) => (
+              <li key={p.id}>
+                <Logo p={p} />
+                <span>{p.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

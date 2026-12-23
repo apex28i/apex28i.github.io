@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria, Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Geist({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-ar", display: "swap", preload: false });
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display", display: "swap" });
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", display: "swap" });
+const arHead = Alexandria({ subsets: ["arabic", "latin"], weight: "700", variable: "--font-ar-head", display: "swap", preload: false });
+const arText = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ar", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://apex28i.github.io"),
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#0F1012", colorScheme: "dark" };
-
+export const viewport: Viewport = { themeColor: "#F6F7F3", colorScheme: "light" };
 /* Runs before first paint: language and direction for /ar, and a "lite" flag for devices or
    connections that should not run continuous animation (data saver, 2G, <=2 GB memory, <=2 cores). */
 const boot = `(function(){var d=document.documentElement;try{
@@ -25,13 +26,13 @@ d.classList.add('js');
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable} ${arabic.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${arHead.variable} ${arText.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body>
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}.intro{display:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
       </body>

@@ -3,10 +3,6 @@
   "title": "Full-Stack Software Developer",
   "positioning": "Mobile + Backend",
   "tagline": "I build mobile applications and backend systems, with experience across product development, APIs, databases, integrations, and deployment workflows.",
-  "about": [
-    "I'm a full-stack software developer focused on mobile and backend. I build real products end to end: the app people hold in their hands, and the API, data model and integrations that sit behind it.",
-    "My work spans commerce, logistics, retail operations, education and booking platforms. Most of it involves several user roles, payments or wallets, notifications, and third-party services that have to work together reliably."
-  ],
   "contact": {
     "email": "Hamzelongo32wz@gmail.com",
     "phone": "+9647763720852",
@@ -89,7 +85,9 @@
       "alt": "مبيعاتي",
       "logo": "/logos/mabiaati.webp",
       "tile": "fill",
-      "kind": "Commerce"
+      "kind": "Commerce",
+      "card": "A wholesale and retail commerce platform connecting merchants, marketers and suppliers. Product sales, commissions, wallets, withdrawals and referrals.",
+      "tags": "NestJS · Flutter · Prisma · MySQL · Firebase · Docker"
     },
     {
       "id": "darahim-box",
@@ -115,7 +113,9 @@
       "alt": "درهم بوكس",
       "logo": "/logos/darahim-box.webp",
       "tile": "light",
-      "kind": "Logistics"
+      "kind": "Logistics",
+      "card": "Connects customers and drivers through bidding and counter-offers, with live trip tracking and order and financial operations.",
+      "tags": "Flutter · Supabase Realtime · AWS S3 · OpenAPI · Finon"
     },
     {
       "id": "glambox",
@@ -140,7 +140,10 @@
       "alt": "",
       "logo": "/logos/glambox.webp",
       "tile": "fill",
-      "kind": "E-commerce"
+      "kind": "E-commerce",
+      "card": "A beauty and skincare store with browsing, cart, orders, address management and phone authentication.",
+      "tags": "Flutter · Cubit · Express.js · Prisma · Next.js",
+      "leadCard": "A mobile commerce experience for beauty and skincare."
     },
     {
       "id": "raf",
@@ -166,7 +169,10 @@
       "alt": "رف",
       "logo": "/logos/raf.webp",
       "tile": "fill",
-      "kind": "ERP / POS"
+      "kind": "ERP / POS",
+      "card": "An ERP/POS platform for retail shops: sales, inventory, customers, suppliers, cash and subscriptions, built as a multi-tenant system.",
+      "tags": "React · Express 5 · Prisma · MySQL · Redis · Tauri",
+      "leadCard": "Retail sales and management in one place."
     }
   ],
   "other": [
@@ -184,7 +190,9 @@
       "logo": "/logos/rakaz.webp",
       "tile": "fill",
       "id": "rakaz",
-      "kind": "School transport"
+      "kind": "School transport",
+      "short": "Live bus tracking and parent notifications, with driver and parent apps.",
+      "tags": "React Native · NestJS"
     },
     {
       "name": "Khatta",
@@ -201,7 +209,9 @@
       "logo": "/logos/khatta.webp",
       "tile": "fill",
       "id": "khatta",
-      "kind": "Education"
+      "kind": "Education",
+      "short": "Student tracking for teachers and parents, with a classroom smart board.",
+      "tags": "Next.js · NestJS · Flutter"
     },
     {
       "name": "Tap",
@@ -215,7 +225,9 @@
       "logo": "/logos/tap.webp",
       "tile": "fill",
       "id": "tap",
-      "kind": "Collections & invoicing"
+      "kind": "Collections & invoicing",
+      "short": "Sales reps collect payments, with a customer portal and multi-tenant subdomains.",
+      "tags": "Flutter · Backend"
     },
     {
       "name": "Thabetly",
@@ -229,7 +241,9 @@
       "logo": "/logos/thabetly.webp",
       "tile": "fill",
       "id": "thabetly",
-      "kind": "Bookings"
+      "kind": "Bookings",
+      "short": "Multi-provider booking with a commission ledger, subscriptions and payment links.",
+      "tags": "Flutter · Firebase"
     },
     {
       "name": "Sakani+ / Usra",
@@ -246,7 +260,9 @@
       "logo": "/logos/usra.webp",
       "tile": "fill",
       "id": "usra",
-      "kind": "Residential services"
+      "kind": "Residential services",
+      "short": "Separate API, dashboard and mobile repositories, API deployed on Render.",
+      "tags": "React · Docker · MySQL"
     },
     {
       "name": "Asas",
@@ -262,7 +278,9 @@
       "logo": "/logos/asas.webp",
       "tile": "light",
       "id": "asas",
-      "kind": "Printing services"
+      "kind": "Printing services",
+      "short": "Students upload documents, pay and collect print orders. Mobile app planned.",
+      "tags": "NestJS · Next.js"
     }
   ],
   "experience": [
@@ -297,15 +315,6 @@
       "level": "Intermediate"
     }
   ],
-  "statement": "I build the app in your hands and the system behind it. Flutter on the front, NestJS on the back, and everything in between: APIs, data, payments, notifications and deployment.",
-  "rotating": [
-    "Flutter apps",
-    "NestJS APIs",
-    "Realtime tracking",
-    "Wallets and payments",
-    "Webhooks and integrations",
-    "Docker and CI/CD"
-  ],
   "anatomy": [
     {
       "label": "App",
@@ -317,7 +326,9 @@
         "Cubit",
         "Kotlin",
         "Swift"
-      ]
+      ],
+      "short": "The part people touch.",
+      "chips": "Flutter · Cubit"
     },
     {
       "label": "API",
@@ -330,7 +341,9 @@
         "GraphQL",
         "OpenAPI",
         "Zod"
-      ]
+      ],
+      "short": "A contract the app can trust.",
+      "chips": "NestJS · Zod"
     },
     {
       "label": "Identity",
@@ -341,7 +354,9 @@
         "JWT",
         "Sessions",
         "Redis"
-      ]
+      ],
+      "short": "Knowing who is calling.",
+      "chips": "OTP · JWT"
     },
     {
       "label": "Data",
@@ -353,7 +368,9 @@
         "Prisma",
         "Ledger",
         "Audit logs"
-      ]
+      ],
+      "short": "Orders and money that add up.",
+      "chips": "Prisma · Ledger"
     },
     {
       "label": "Integrations",
@@ -363,7 +380,9 @@
         "Webhooks",
         "Finon",
         "AWS S3"
-      ]
+      ],
+      "short": "Other people’s systems.",
+      "chips": "Webhooks · S3"
     },
     {
       "label": "Realtime",
@@ -373,7 +392,9 @@
         "Supabase Realtime",
         "Firebase",
         "FCM"
-      ]
+      ],
+      "short": "Things that move.",
+      "chips": "Supabase · FCM"
     },
     {
       "label": "Delivery",
@@ -385,54 +406,13 @@
         "Google Cloud",
         "Render",
         "Vercel"
-      ]
+      ],
+      "short": "Out the door.",
+      "chips": "Docker · CI/CD"
     }
-  ],
-  "phoneApps": [
-    [
-      "mabiaati",
-      "Mabiaati"
-    ],
-    [
-      "darahim-box",
-      "Darahim"
-    ],
-    [
-      "glambox",
-      "Glambox"
-    ],
-    [
-      "raf",
-      "Raf"
-    ],
-    [
-      "tap",
-      "Tap"
-    ],
-    [
-      "rakaz",
-      "Rakaz"
-    ],
-    [
-      "khatta",
-      "Khatta"
-    ],
-    [
-      "thabetly",
-      "Thabetly"
-    ],
-    [
-      "usra",
-      "Usra"
-    ],
-    [
-      "asas",
-      "Asas"
-    ]
   ],
   "dg": {
     "mabiaati": {
-      "caption": "Architecture sketch: how money moves",
       "roles": [
         "Merchant",
         "Marketer",
@@ -459,22 +439,19 @@
       "loop": "referral rewards"
     },
     "darahim-box": {
-      "caption": "Architecture sketch: offers and live tracking",
       "offer": "Offer",
       "counter": "Counter-offer",
       "live": "Live tracking"
     },
     "glambox": {
-      "caption": "Architecture sketch: the storefront app",
-      "side": [
-        "Cart",
-        "Orders",
-        "Addresses",
-        "Phone auth"
-      ]
+      "app": "Flutter app",
+      "appNote": "Cart · Orders · Addresses",
+      "api": "Express.js + Prisma API",
+      "apiNote": "REST · phone auth",
+      "dash": "Next.js dashboard",
+      "dashNote": "store management"
     },
     "raf": {
-      "caption": "Architecture sketch: tenant isolation",
       "api": "API · OpenAPI · Zod",
       "redis": "Redis · revoke",
       "stores": [
@@ -496,8 +473,8 @@
     },
     "nav": {
       "about": "About",
-      "anatomy": "How I build",
-      "projects": "Projects",
+      "anatomy": "Anatomy",
+      "projects": "Work",
       "contact": "Contact",
       "cv": "Download CV",
       "menuOpen": "Open menu",
@@ -511,93 +488,96 @@
     },
     "hero": {
       "open": "Open to opportunities",
-      "build": "I build",
-      "view": "View Projects",
-      "cv": "Download CV",
-      "contact": "Contact",
-      "arrow": "→",
-      "scroll": "Scroll to About",
-      "facts": [
-        "Products",
-        "Case studies",
-        "Positions"
+      "lines": [
+        "The app in",
+        "your hand.",
+        "And the system",
+        "behind it."
       ],
-      "toast": "New opportunity",
-      "stage": "A phone showing the apps I have built"
-    },
-    "about": {
-      "kicker": "01 / About",
-      "facts": [
-        [
-          "Mobile",
-          "Flutter, Kotlin, Swift"
-        ],
-        [
-          "Backend",
-          "Node.js, NestJS, REST, GraphQL"
-        ],
-        [
-          "Delivery",
-          "Docker, CI/CD, Firebase"
-        ]
-      ]
+      "view": "See the work",
+      "email": "Email me",
+      "layers": [
+        "App",
+        "API",
+        "Data",
+        "Delivery"
+      ],
+      "stage": "One product in four layers: app, API, data and delivery"
     },
     "anatomy": {
-      "kicker": "02 / How I build",
-      "title": "Anatomy of a product.",
-      "lede": "Follow one request from the screen to the server and back. Every layer below is something I have built and shipped."
-    },
-    "skills": {
-      "kicker": "03 / Skills",
-      "title": "Tools I build with."
+      "title": "Follow one request.",
+      "lede": "From the screen to the server and back. Every layer below is something I have built and shipped."
     },
     "projects": {
-      "kicker": "04 / Selected Projects",
       "title": "Four products, end to end.",
       "lede": "Platforms with several user roles, real money flows and third-party integrations.",
       "other": "Other work",
-      "tech": "technology",
-      "otherLede": "Smaller platforms and products. Select one to read more.",
-      "count": "{n} projects",
-      "open": "Show details"
+      "otherCount": "Six more products",
+      "tech": "technology"
     },
     "experience": {
-      "kicker": "05 / Experience",
-      "title": "Where I've worked."
+      "title": "Where I’ve worked."
     },
     "contact": {
-      "kicker": "05 / Contact",
-      "title": "Let's build something solid.",
+      "title": "Let’s build something solid.",
       "lede": "I'm open to professional opportunities. The fastest way to reach me is by email.",
-      "email": "Email",
       "phone": "Phone",
       "cv": "Download CV (PDF)",
       "copy": "Copy email",
-      "copied": "Copied ✓"
+      "copied": "Copied"
     },
     "footer": {
-      "built": "Designed and built by Zuhair Saleh",
-      "top": "Back to top",
-      "reach": "Get in touch",
-      "elsewhere": "Elsewhere"
+      "top": "Back to top"
     },
-    "palette": {
-      "placeholder": "Type a command or search…",
-      "go": "Go to",
-      "section": "Section",
-      "cv": "Download CV",
-      "copy": "Copy email address",
-      "mail": "Send an email",
-      "mailHint": "Opens mail app",
-      "gh": "Open GitHub",
-      "li": "Open LinkedIn",
-      "lang": "Switch to Arabic",
-      "empty": "No results",
-      "nav": "↑↓ navigate",
-      "select": "↵ select",
-      "close": "esc close",
-      "label": "Command menu"
+    "products": "Ten products",
+    "tools": {
+      "title": "Tools",
+      "sep": ", ",
+      "groups": [
+        [
+          "Mobile",
+          [
+            "Flutter",
+            "Dart",
+            "Kotlin",
+            "Swift"
+          ]
+        ],
+        [
+          "Languages",
+          [
+            "TypeScript",
+            "JavaScript",
+            "Python"
+          ]
+        ],
+        [
+          "Backend",
+          [
+            "Node.js",
+            "NestJS",
+            "REST",
+            "GraphQL"
+          ]
+        ],
+        [
+          "Databases",
+          [
+            "PostgreSQL",
+            "MongoDB"
+          ]
+        ],
+        [
+          "Cloud & delivery",
+          [
+            "Firebase",
+            "Docker",
+            "CI/CD",
+            "Git"
+          ]
+        ]
+      ]
     },
-    "companies": "Experience at"
+    "brand": "Zuhair Saleh"
   }
 }

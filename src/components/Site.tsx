@@ -1,18 +1,11 @@
 import { content, dirOf, type Locale } from "@/content";
 import Nav from "./Nav";
 import Hero from "./Hero";
-import Companies from "./Companies";
-import About from "./About";
-import Anatomy from "./Anatomy";
-import Skills from "./Skills";
-import Projects from "./Projects";
+import Work from "./Work";
+import RequestPath from "./RequestPath";
+import Experience from "./Experience";
 import Contact from "./Contact";
-import Footer from "./Footer";
 import Reveal from "./Reveal";
-import Ambient from "./Ambient";
-import CommandPalette from "./CommandPalette";
-import Cursor from "./Cursor";
-import Koki from "./koki/Koki";
 
 export default function Site({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -31,22 +24,15 @@ export default function Site({ locale }: { locale: Locale }) {
   return (
     <div className="site" dir={dir} lang={locale}>
       <a className="skip" href="#main">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
-      <Ambient />
       <Nav c={c} />
       <main id="main">
-        <Hero c={c} />
-        <Companies c={c} />
-        <About c={c} />
-        <Anatomy c={c} />
-        <Skills c={c} />
-        <Projects c={c} />
-        <Contact c={c} />
+        <Hero c={c} rtl={dir === "rtl"} />
+        <Work c={c} rtl={dir === "rtl"} />
+        <RequestPath c={c} />
+        <Experience c={c} />
       </main>
-      <Footer c={c} />
+      <Contact c={c} />
       <Reveal />
-      <CommandPalette c={c} locale={locale} />
-      <Cursor />
-      <Koki lang={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );
